@@ -306,6 +306,39 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 31 — BCP33476 premise corrected: a FOURTH document class (certified rezoning survey), raster capture starved, dimension-read route indicated
+* **Premise correction:** PLR 7914-0142 has NO 254-lot sheet. p15 is a
+  certified BCLS rezoning survey (Murray & Assoc, Aug 2014, 1:750,
+  metric): lots 119+120 of BCP33476 consolidated into Blocks A
+  (0.236 ha) + B (990.2 m2), with ~11 context lots (118, 121-130).
+  The "254 parcels ✓" of iteration 28 was the plan-KEY validation
+  (the whole phase plan in PMBC), not sheet coverage. The scale test
+  moves to whichever PLR attaches a full phase plan. p14 is the
+  Douglas NCP zoning map (native vector, 2909 paths — context only);
+  p10 is a 7-lot vector concept sheet.
+* **Document-class taxonomy grows:** proposal drawing / registered-plan
+  schedule / PRE-registration blank-number form / **certified rezoning
+  survey** (extraction-regime survey data on a small site: printed
+  metric bearings+distances every course, only 2 printed areas).
+* **Raster capture starved (documented, not tuned further):** light
+  rescan + bearing labels ON the lines (OCR-masked → >60 px holes;
+  bridge capped by the ~94 px lane width) + drawing split into
+  disconnected components (heavy subject outline vs light context).
+  Best attempt 116 segs / 4 faces ≥25 u2 — cannot anchor 254-parcel
+  fabric. plat2json gained `--roi` (explicit crop override; the
+  largest-CC auto-crop clipped to the heavy blocks — 21 segs).
+* **Banked:** BCP33476 fabric snapshot, 254 Subdivision parcels,
+  corpus/surrey_plr/PLR_7914-0142-00.p15.fabric.BCP33476.json.
+  No 2360 m2 parcel in fabric → the consolidation is registered under
+  a different plan; identity must rest on neighbours 118/121-130.
+* **Route decision pending:** this class wants the DIMENSION-READ
+  (COGO) route — VLM-read the printed courses (metric DMS + metres),
+  cogo_assemble closure per block, identity via fabric pose fit.
+  ~10 courses/block, closure is the gate; the imperial-tuned read
+  prompts need a metric variant. Right-sized as its own work block.
+Next: dimension-read leg for p15 (or Kevin's call); 0125 blind golden;
+0138 p15 drift case (needs dash-dot capture); year-scale probe.
+
 ## Iteration 30 — rotated-page sweep; 0125 fingerprint-resolved to EPP60196 (no VLM needed, no capture needed)
 * **Rotated-page census (post-fix):** 90 corpus pages carry /Rotate.
   Among manifest site_pages: 0109 p14 (fixed, iter 29); 0110 p16 is a

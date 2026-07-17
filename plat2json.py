@@ -761,6 +761,12 @@ def main():
                     help="write ALL post-repair chains (pre min-len cut, plan "
                          "units, kept/rescued/corridor_frac) to this JSON for "
                          "autopsy")
+    ap.add_argument("--roi", default=None,
+                    help="drawing ROI as x0,y0,x1,y1 page fractions; overrides "
+                         "the largest-CC auto-crop. Use when the drawing is "
+                         "several disconnected components (heavy subject "
+                         "outline + light context lots) and the auto-crop "
+                         "clips to one of them (BCP33476 rezoning sheet)")
     args = ap.parse_args()
 
     try:
@@ -820,11 +826,16 @@ def main():
     if not boxes:
         sys.exit("no linework found — is this a vector plat?")
 
-    boxes.sort(reverse=True)
-    _, px, py, pw, ph = boxes[0]  # largest non-border linework CC = the parcel
-    m = int(0.04 * max(pw, ph))
-    x0, y0 = max(0, px - m), max(0, py - m)
-    x1, y1 = min(W, px + pw + m), min(H, py + ph + m)
+    if args.roi:
+        fx0, fy0, fx1, fy1 = (float(v) for v in args.roi.split(","))
+        x0, y0 = int(fx0 * W), int(fy0 * H)
+        x1, y1 = int(fx1 * W), int(fy1 * H)
+    else:
+        boxes.sort(reverse=True)
+        _, px, py, pw, ph = boxes[0]  # largest non-border linework CC = the parcel
+        m = int(0.04 * max(pw, ph))
+        x0, y0 = max(0, px - m), max(0, py - m)
+        x1, y1 = min(W, px + pw + m), min(H, py + ph + m)
 
     cor = None
     if args.rescue_corridor:
