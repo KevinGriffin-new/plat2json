@@ -52,6 +52,20 @@ roi[y0:y1, x0:x1] = bw[y0:y1, x0:x1]
 
 # stroke-width filter: heavy border strokes survive a deep erosion
 er = cv2.erode(roi, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)), iterations=2)
+# text-blob rejection: bold TEXT also survives the erosion, but erodes to
+# COMPACT blobs (letters ~15-25 px, aspect ~1) while heavy linework erodes to
+# elongated traces (dashes 15-30 px long but thin). Letting text blobs into
+# the band lets the close() weld them onto boundary lines — that is what
+# fused the 3.014 m jog on BCP33476 p15 (STATUS iter 32 last-mile (a)).
+# Keep a component iff it is long OR elongated; drop compact glyphs.
+n_cc, lab, stats, _ = cv2.connectedComponentsWithStats(er, 8)
+keep = np.zeros_like(er)
+for ci in range(1, n_cc):
+    _, _, w, h, _ = stats[ci]
+    mx, mn = max(w, h), max(1, min(w, h))
+    if mx >= 40 or mx / mn >= 2.2:
+        keep[lab == ci] = 255
+er = keep
 heavy = cv2.dilate(er, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)), iterations=3)
 # bridge the dash gaps
 heavy = cv2.morphologyEx(heavy, cv2.MORPH_CLOSE,

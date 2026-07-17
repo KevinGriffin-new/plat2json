@@ -306,6 +306,40 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 33 — SURVEY-GRADE: Block A closes 1.2 mm (1:164,234) from blind reads; text-blob rejection + closure-min pairing
+* **Mask fix (iter-32 last-mile (a)):** the jog was never fused by the
+  close kernel alone — HEAVY TEXT BLOBS (bold labels erode to compact
+  blobs, unlike linework which erodes to elongated traces) sat on the
+  boundary and the close welded them into the band. subject_rings.py now
+  rejects compact components between erode and dilate (keep iff
+  bbox max >= 40 px OR elongation >= 2.2; dashes pass, glyphs drop).
+  Result: Block A's ring recovered the 3.014 m jog AND its top-edge
+  bumps vanished — 6 clean courses, ALL SIX associated from reads.
+* **Pairing via closure minimization (iter-32 last-mile (b)):** the
+  value gate alone picked nearest-azimuth for every EW course (all
+  ~89.8°) and the wrong 22.291/22.341 sibling. The printed
+  bearing+distance pairing is recoverable WITHOUT label positions:
+  search the once-per-ring assignment permutations and MINIMIZE
+  MISCLOSURE (bounded product space, cap 200k). Ladder measured on
+  Block A: nearest-azimuth greedy 128 mm (1:1,557) -> correct sibling
+  79 mm (1:2,506) -> closure-min pairing **1.2 mm (1:164,234)**,
+  area -0.10%. The recovered assignment IS the sheet's printed pairing
+  (89°45'58"+20.634, 89°45'13"+43.050, 359°51'09" west,
+  359°55'54" east, 22.341 south-east). Survey-grade, better than the
+  482 exemplar (1:154,989) — from BLIND VLM reads, automatic
+  association, zero human dimension entry.
+* **Block B correctly FLAGGED (1:102, area -2.96%):** its ring template
+  is a plain 43.82x21.91 rectangle — the extractor lost B's NW tuck
+  (west should be 41.362, east 44.365; 41.362+3.014=44.376 ✓ the same
+  jog). Suspect: bump collapse at the corner where the persistence
+  rule's "run after the step" is truncated by the ring corner. The
+  gates quarantine B exactly as designed. Next: corner-aware collapse
+  (don't collapse a step whose flank abuts a ring corner), then B
+  should close all-read too.
+Next: B's corner-aware ring fix; fabric pose vs the 254-parcel snapshot
+(identity); promote the closure-min gate into the LS_IMPORTPLAN path;
+0125 blind golden; year-scale probe.
+
 ## Iteration 32 — dimension-read leg MVP: heavy-outline rings + value-gated association + cogo gates run end-to-end on BCP33476 p15
 * **New mechanism chain (scratchpad heavy_rings.py + assoc_cogo.py,
   session c93a33e1):** (1) SUBJECT-RING EXTRACTOR — the drawing

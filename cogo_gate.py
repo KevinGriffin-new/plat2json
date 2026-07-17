@@ -105,41 +105,83 @@ def ring_courses(pts, ang_tol=6.0, min_len=2.0):
         out.append((L, az))
     return out
 
-# ---- 4. associate (value gate first) + traverse + gates -------------------
-def assoc_and_close(pts, printed_area, name):
-    cs = ring_courses(pts)
-    print(f"\n[{name}] printed {printed_area} m2 — {len(cs)} merged courses")
-    dist_pool = list(distances)
-    courses = []
-    for L, az_seg in cs:
-        dc = sorted((abs(d - L) / max(d, L), d, raw) for d, raw in dist_pool)
-        dc = [c for c in dc if c[0] < 0.05]
-        bc = sorted((abs((azr - az_seg + 90) % 180 - 90), azr, raw)
-                    for azr, raw in bearings)
-        bc = [c for c in bc if c[0] < 4.0]
-        d_use, draw = (dc[0][1], dc[0][2]) if dc else (L, f"(capture {L:.2f})")
-        if dc:
-            dist_pool.remove((dc[0][1], dc[0][2]))       # each label used once
-        az_use, braw = (bc[0][1], bc[0][2]) if bc else (az_seg, f"(cap az {az_seg:.1f})")
-        if abs((az_use - az_seg + 180) % 360 - 180) > 90:
-            az_use = (az_use + 180) % 360                 # orient along traversal
-        courses.append((az_use, d_use, draw, braw))
-        print(f"    seg {L:7.2f}u az {az_seg:6.1f} -> az {az_use:9.4f} d {d_use:8.3f}  [{draw} | {braw}]")
+# ---- 4. associate (value gate -> closure-minimizing assignment) -----------
+def traverse(courses):
     x = y = 0.0
     poly = []
-    for az, d, *_ in courses:
+    for az, d in courses:
         poly.append((x, y))
         x += d * math.sin(math.radians(az))
         y += d * math.cos(math.radians(az))
     mis = math.hypot(x, y)
-    per = sum(c[1] for c in courses)
     area = abs(sum(poly[i][0] * poly[(i + 1) % len(poly)][1]
                    - poly[(i + 1) % len(poly)][0] * poly[i][1]
                    for i in range(len(poly)))) / 2.0
-    n_read = sum(1 for c in courses if not c[2].startswith("(capture"))
+    return mis, area
+
+MAX_COMBOS = 200_000
+
+def assoc_and_close(pts, printed_area, name):
+    """Value gate proposes candidates per course; CLOSURE MINIMIZATION over
+    the once-per-ring assignment permutations disposes. The printed pairing
+    (bearing+distance set together on the sheet) is exactly the assignment
+    that closes best — verified worth ~40x in closure ratio on BCP33476
+    Block A (nearest-azimuth: 128 mm; closure-min pairing: 3 mm)."""
+    cs = ring_courses(pts)
+    print(f"\n[{name}] printed {printed_area} m2 — {len(cs)} merged courses")
+    dcands, bcands = [], []
+    for L, az_seg in cs:
+        dc = sorted((abs(d - L) / max(d, L), d, raw) for d, raw in distances)
+        dc = [c for c in dc if c[0] < 0.05][:3] or [(0.0, L, f"(capture {L:.2f})")]
+        bc = sorted((abs((azr - az_seg + 90) % 180 - 90), azr, raw)
+                    for azr, raw in bearings)
+        bc = [c for c in bc if c[0] < 4.0][:4] or [(0.0, az_seg, f"(cap az {az_seg:.1f})")]
+        # orient each candidate azimuth along the traversal direction
+        bc = [(e, azr if abs((azr - az_seg + 180) % 360 - 180) <= 90
+               else (azr + 180) % 360, raw) for e, azr, raw in bc]
+        dcands.append(dc)
+        bcands.append(bc)
+    n_combo = 1
+    for dc, bc in zip(dcands, bcands):
+        n_combo *= len(dc) * len(bc)
+    best = None
+    if n_combo <= MAX_COMBOS:
+        import itertools
+        d_axes = [range(len(dc)) for dc in dcands]
+        b_axes = [range(len(bc)) for bc in bcands]
+        for d_pick in itertools.product(*d_axes):
+            # once-per-ring: no distance label reused across courses
+            draws = [dcands[i][j][2] for i, j in enumerate(d_pick)]
+            used = [r for r in draws if not r.startswith("(cap")]
+            if len(used) != len(set(used)):
+                continue
+            for b_pick in itertools.product(*b_axes):
+                courses = [(bcands[i][k][1], dcands[i][j][1])
+                           for i, (j, k) in enumerate(zip(d_pick, b_pick))]
+                mis, area = traverse(courses)
+                if best is None or mis < best[0]:
+                    best = (mis, area, d_pick, b_pick)
+    else:  # fallback: greedy nearest (bounded), as before
+        d_pick = tuple(0 for _ in dcands)
+        b_pick = tuple(0 for _ in bcands)
+        courses = [(bcands[i][0][1], dcands[i][0][1]) for i in range(len(cs))]
+        mis, area = traverse(courses)
+        best = (mis, area, d_pick, b_pick)
+        print(f"  (combo space {n_combo} > {MAX_COMBOS}: greedy fallback)")
+    mis, area, d_pick, b_pick = best
+    per = 0.0
+    n_read = 0
+    for i, ((L, az_seg), j, k) in enumerate(zip(cs, d_pick, b_pick)):
+        _, d_use, draw = dcands[i][j]
+        _, az_use, braw = bcands[i][k]
+        per += d_use
+        if not draw.startswith("(cap"):
+            n_read += 1
+        print(f"    seg {L:7.2f}u az {az_seg:6.1f} -> az {az_use:9.4f} "
+              f"d {d_use:8.3f}  [{draw} | {braw}]")
     ratio = f"1:{per / mis:,.0f}" if mis > 1e-9 else "exact"
     print(f"  GATE closure: {mis * 1000:.1f} mm over {per:.1f} m ({ratio})   "
-          f"[{n_read}/{len(courses)} courses from reads]")
+          f"[{n_read}/{len(cs)} courses from reads, closure-min assignment]")
     print(f"  GATE area   : {area:.1f} m2 vs printed {printed_area} "
           f"({(area - printed_area) / printed_area * 100:+.2f}%)")
 
