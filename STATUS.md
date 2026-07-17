@@ -306,6 +306,42 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 29 — "hatch-erasure" dissolved: the north row was killed by /Rotate text-mask displacement, not shading; fix closes 8 more lots (25→33)
+* **Diagnosis (stage autopsy before mechanism-building):** pixel probes
+  showed the north row's gray fill is a rescan halftone that mostly
+  binarizes to BACKGROUND — the shading was innocent. A stage-by-stage
+  band autopsy (otsu → mask-text → comp-filter ink counts) found
+  mask-text erasing 97 boxes at WRONG positions: page 14 carries
+  /Rotate 90, and get_text("words") reports UNROTATED coords while
+  get_pixmap renders the rotated view. Misplaced masks cut the row's
+  side lines into sub-min_len fragments — the "shredded" look.
+  Iteration 28's hatch theory was a false attribution; no hatch-erasure
+  mechanism exists or is needed.
+* **Fix (plat2json.py mask-text):** transform each word rect by
+  page.rotation_matrix before painting. Identity at rot 0, so the 592
+  unrotated corpus pages are provably byte-identical; 88+2 corpus pages
+  are rotated and were ALL silently mis-masked until now. NOTE:
+  assoc_study.py:294 had already documented this exact gotcha
+  (county_test) — a coordinate-space lesson learned in one module must
+  be swept across sibling call-sites immediately.
+* **Result (iter-21/28 protocol, exactly one corridor round):** raw
+  capture 20 consensus lots (was 17); corridor round-1 **33 consensus
+  lots** (banked was 25), **19/19 printed areas matched**, RMS 1.35 m,
+  rot 0.11° ≡ grid, scale 1.565 m/unit (matches banked 1.564). Open set
+  29 → **7 + Road**: 029-172-{381,187,322,349,250,331}, 029-171-989.
+  The north row is closed; this round-1 supersedes iteration 28's
+  banked 25-lot capture.
+* **Scoring gotcha re-learned:** fabric_compare's closing tolerances are
+  absolute in plan units — scoring a --plot-scale 250 capture against
+  the 1000-unit banked protocol collapsed faces 79→7 and mis-anchored
+  (2.3x scale, −5.5° rot). When a new capture scores worse, control-run
+  the BANKED artifact through today's harness before debugging the
+  capture.
+Next: BCP33476 end-to-end (254 parcels, scale test); fingerprint-resolve
+the 0125 plan; year-scale probe. New: per-ring autopsy of the 7 remaining
+EPP27233 opens (obs #169 recipe); other rotated-page corpus captures are
+worth re-probing now that masks land correctly.
+
 ## Iteration 28 — EPP27233 corridor round (19/19, RMS 0.50); corpus staged to 31 reports with fabric-validated plan keys
 * **EPP27233 corridor round:** consensus 17→25 lots, RMS 0.50 m,
   rot −0.01° ≡ grid, mean pair-IoU 0.93; golden re-read 17→19 lots,

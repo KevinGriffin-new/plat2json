@@ -791,7 +791,14 @@ def main():
     if args.mask_text:
         ox, oy = page.rect.x0, page.rect.y0
         pad = 2
+        # get_text("words") coords are in UNROTATED page space; the pixmap is the
+        # ROTATED view. On /Rotate pages the untransformed boxes land in the wrong
+        # place and erase linework instead of labels (EPP27233's "hatch-shredded"
+        # north row was 97 misplaced masks). rotation_matrix is identity at rot 0.
+        rot = page.rotation_matrix
         for wx0, wy0, wx1, wy1, *_ in page.get_text("words"):
+            r = fitz.Rect(wx0, wy0, wx1, wy1) * rot
+            wx0, wy0, wx1, wy1 = r.normalize()
             X0, Y0 = max(0, int((wx0 - ox) * sc) - pad), max(0, int((wy0 - oy) * sc) - pad)
             X1, Y1 = min(W, int((wx1 - ox) * sc) + pad), min(H, int((wy1 - oy) * sc) + pad)
             if X1 > X0 and Y1 > Y0:
