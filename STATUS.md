@@ -336,8 +336,22 @@ snapshot + identification provenance).
   cogo_assemble closure per block, identity via fabric pose fit.
   ~10 courses/block, closure is the gate; the imperial-tuned read
   prompts need a metric variant. Right-sized as its own work block.
-Next: dimension-read leg for p15 (or Kevin's call); 0125 blind golden;
-0138 p15 drift case (needs dash-dot capture); year-scale probe.
+* **Dimension-read route VALIDATED same-day (blind read banked):**
+  prep_plan tiled p15 (12 tiles, 300 dpi, tile 1100/overlap 200);
+  vlm_read on workstation-lewis (7B, max-side 896, stock local prompt)
+  → 43 labels, **100% recall on the subject blocks' courses**: all 9
+  distances and all 6 azimuths present. The 359°-azimuth leading-digit
+  truncation (359→35) appeared twice, both times healed by
+  overlapping-tile duplicates. Noise = lot numbers tagged as distances
+  + street/SRW names as bearings (the known ignore-list hardening
+  item). Sanity: east/west side delta 56.370-53.382 ≈ the printed
+  3.014 jog. Raw banked at
+  eval/harness/_sources/bcp33476_rezoning/_vlm_reads.json.
+  REMAINING BUILD for closure: label→segment ASSOCIATION on a raster
+  sheet (vlm_read banks values, not positions) + metric cogo_assemble
+  closure per block — the next work block.
+Next: association + cogo closure for bcp33476_rezoning; 0125 blind
+golden; 0138 p15 drift case (needs dash-dot capture); year-scale probe.
 
 ## Iteration 30 — rotated-page sweep; 0125 fingerprint-resolved to EPP60196 (no VLM needed, no capture needed)
 * **Rotated-page census (post-fix):** 90 corpus pages carry /Rotate.
