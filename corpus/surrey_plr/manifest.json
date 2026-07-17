@@ -258,6 +258,16 @@
    "rot_tol": null,
    "no_mirror": true,
    "confidence": "none"
+  },
+  "resolved_plan": {
+   "plan": "EPP60196",
+   "pages": [
+    16,
+    27
+   ],
+   "method": "area-multiset retrieval (bbox sweep, 28/30 within 2%, next candidate 14/30)",
+   "date": "2026-07-17",
+   "note": "printed EPP36953/EPP36053 are SRW refs (read correctly; absent from PMBC); registered plan number not printed on the proposal sheet. Snapshot: PLR_7914-0125-00.p16.fabric.EPP60196.json. Blind VLM printed-areas golden NOT yet banked."
   }
  },
  "7914-0126-00": {

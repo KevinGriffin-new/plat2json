@@ -306,6 +306,47 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 30 — rotated-page sweep; 0125 fingerprint-resolved to EPP60196 (no VLM needed, no capture needed)
+* **Rotated-page census (post-fix):** 90 corpus pages carry /Rotate.
+  Among manifest site_pages: 0109 p14 (fixed, iter 29); 0110 p16 is a
+  classify false positive (architect context site plan); 0118 p19-21
+  are architect duplex site plans (marginal); 0138 p15 is a ~50-lot
+  CitiWest PRELIMINARY LOT LAYOUT — strong new drift-regime extraction
+  candidate (orient prior already HIGH, rot 90); 0142 p10 is a 7-lot
+  concept sketch with TRUE line-hatching (the hatch disease exists in
+  the corpus after all — just not on EPP27233). BCP33476 is on 0142 p15,
+  rot 0 — untouched by the mask bug.
+* **0125 identity: EPP60196.** Iteration 28's "one misread to resolve"
+  was doubly wrong: p16/p27 are the SAME WSP Phase-I proposal drawing
+  (filed as Appendix II and Schedule A), the VLM read the printed
+  EPP36953 CORRECTLY — it is an SRW reference absent from PMBC (0 hits
+  even among Interest rows; likely assigned-but-never-registered) — and
+  the registered plan number is printed nowhere on the sheet. Resolution
+  came from iteration 22's fingerprint rung, capture-free: PMBC bbox
+  sweep at 164 St/25 Ave (3865 parcels, 241 interests) → group by
+  PLAN_NUMBER → area-multiset match against 30 sheet areas (human-read,
+  provisional): EPP60196 28/30 within 2% over 39 parcels; next specific
+  candidate 14/30 (BCP49118's 26/30 is base-rate noise from 121
+  parcels). Corroboration: lots 2/3 EXACT (1240.0/1322.3 m2),
+  PARCEL_START_DATE 2016-07-14 vs June-2015 proposal, extent 295x198 m,
+  39-vs-36 parcels = registration drift (the 5586.7 m2 phase-II
+  remainder re-cut). Snapshot + identification provenance banked at
+  corpus/surrey_plr/PLR_7914-0125-00.p16.fabric.EPP60196.json;
+  manifest resolved_plan set. NOT yet done: the blind VLM printed-areas
+  golden (sheet multiset was human-read for retrieval only — do not
+  reuse it as the golden; golden-blindness discipline).
+* **New capture-disease entry (real this time): dash-dot proposed-lot
+  linework.** 0125 p16 stalls are drawn dash-dot (proposal convention);
+  plat2json closes 20 faces (perimeter/roads), raster_lots gets 16
+  segments in the block ROI — dashes die at the component filter and
+  dash_trains only partially rebuilds. Affects proposal drawings
+  (drift regime) broadly, e.g. 0138 p15. Distinct from (and unlike)
+  the phantom hatch disease.
+Next: blind VLM golden for 0125/EPP60196 (grid single-answer reads —
+faces unavailable until dash-dot capture lands); BCP33476 end-to-end;
+0138 p15 as a drift-regime case; dash-dot capture mechanism; year-scale
+probe.
+
 ## Iteration 29 — "hatch-erasure" dissolved: the north row was killed by /Rotate text-mask displacement, not shading; fix closes 8 more lots (25→33)
 * **Diagnosis (stage autopsy before mechanism-building):** pixel probes
   showed the north row's gray fill is a rescan halftone that mostly
