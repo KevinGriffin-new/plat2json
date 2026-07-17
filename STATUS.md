@@ -306,6 +306,44 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 32 — dimension-read leg MVP: heavy-outline rings + value-gated association + cogo gates run end-to-end on BCP33476 p15
+* **New mechanism chain (scratchpad heavy_rings.py + assoc_cogo.py,
+  session c93a33e1):** (1) SUBJECT-RING EXTRACTOR — the drawing
+  convention "subject parcel = heavy (dashed) border" is machine-usable:
+  erode(2)/dilate(3) stroke-width filter isolates the heavy band,
+  close(15) bridges dashes, inner contours -> rings; (2) MANHATTAN
+  REGULARIZATION (grid-aligned sheets: classify contour edges H/V, snap
+  runs to medians) + half-band outward offset (per-edge normal via
+  interior test — centroid heuristics misfire at notches); (3) BUMP
+  COLLAPSE with the PERSISTENCE discriminator: a text-blob bump is
+  short-along-edge and RETURNS to the prior level, a genuine jog's new
+  level PERSISTS — depth thresholds cannot separate them (bumps 2.4-3.6m
+  vs jog 3.014m), persistence does; (4) VALUE-GATED association (skill
+  rule: distance gates by length, azimuth mod 180 by direction,
+  once-per-ring pools, no positions needed on a 15-label sheet);
+  (5) the closure + printed-area gates.
+* **Results (hybrid traverse, read values where associated, capture
+  lengths elsewhere):** Block A 6 courses, closure 465 mm / 198 m
+  (1:426), area -1.98% vs printed 0.236 ha; Block B 6 courses, closure
+  793 mm (1:168), area -4.88% vs printed 990.2 m2; B's three labelled
+  sides all associated correctly (44.365 / 22.291 / 41.362).
+  Raster-grade, NOT yet survey-grade — the gates are doing their job.
+* **Last-mile defects (both understood):** (a) the close(15) morphology
+  still fuses Block A's 3.014 m jog with block-B-corner texts, so A's
+  south side stays one 42.6 m course and cannot split into
+  20.634 + 22.341; (b) A's fragmented top (a residual 2.8 m step)
+  frees 43.050 which the south then steals — value-plausible
+  mis-association the area gate cannot see. Fix path: preserve the jog
+  at mask level (directional close, or erase text blobs before the
+  close), then A traverses all-read -> expect mm closure; add the
+  read-pairing constraint (a bearing+distance printed together attach
+  to the same course).
+* 359-truncation heal codified: promote 35°M'S" to 359°M'S" only when a
+  359-prefixed raw exists on the sheet (sibling evidence, not blanket).
+Next: harden + promote heavy_rings/assoc_cogo into the repo (the gate
+belongs between capture and LS_IMPORTPLAN per the skill); jog-preserving
+morphology; pairing constraint; then fabric pose for identity.
+
 ## Iteration 31 — BCP33476 premise corrected: a FOURTH document class (certified rezoning survey), raster capture starved, dimension-read route indicated
 * **Premise correction:** PLR 7914-0142 has NO 254-lot sheet. p15 is a
   certified BCLS rezoning survey (Murray & Assoc, Aug 2014, 1:750,
