@@ -119,7 +119,7 @@ def traverse(courses):
                    for i in range(len(poly)))) / 2.0
     return mis, area
 
-MAX_COMBOS = 200_000
+MAX_COMBOS = 1_500_000
 
 def assoc_and_close(pts, printed_area, name):
     """Value gate proposes candidates per course; CLOSURE MINIMIZATION over
@@ -131,8 +131,25 @@ def assoc_and_close(pts, printed_area, name):
     print(f"\n[{name}] printed {printed_area} m2 — {len(cs)} merged courses")
     dcands, bcands = [], []
     for L, az_seg in cs:
-        dc = sorted((abs(d - L) / max(d, L), d, raw) for d, raw in distances)
-        dc = [c for c in dc if c[0] < 0.05][:3] or [(0.0, L, f"(capture {L:.2f})")]
+        # singles: (err, value, display, uses) — uses tracks label consumption
+        dc = sorted((abs(d - L) / max(d, L), d, raw, (raw,))
+                    for d, raw in distances)
+        dc = [c for c in dc if c[0] < 0.05][:3]
+        # SPLIT COURSES: surveyors split one straight course into two printed
+        # values at a point held for the ADJACENT parcel (corner monument on
+        # the line) — B's west side prints 3.014 + 41.362 on one straight
+        # line. Offer label PAIRS whose sum gates on the course length.
+        pairs = []
+        dl = list(distances)
+        for i1 in range(len(dl)):
+            for i2 in range(i1 + 1, len(dl)):
+                s = dl[i1][0] + dl[i2][0]
+                err = abs(s - L) / max(s, L)
+                if err < 0.04:
+                    pairs.append((err, s, f"{dl[i1][1]}+{dl[i2][1]}",
+                                  (dl[i1][1], dl[i2][1])))
+        dc += sorted(pairs)[:3]
+        dc = dc or [(0.0, L, f"(capture {L:.2f})", ())]
         bc = sorted((abs((azr - az_seg + 90) % 180 - 90), azr, raw)
                     for azr, raw in bearings)
         bc = [c for c in bc if c[0] < 4.0][:4] or [(0.0, az_seg, f"(cap az {az_seg:.1f})")]
@@ -151,8 +168,7 @@ def assoc_and_close(pts, printed_area, name):
         b_axes = [range(len(bc)) for bc in bcands]
         for d_pick in itertools.product(*d_axes):
             # once-per-ring: no distance label reused across courses
-            draws = [dcands[i][j][2] for i, j in enumerate(d_pick)]
-            used = [r for r in draws if not r.startswith("(cap")]
+            used = [r for i, j in enumerate(d_pick) for r in dcands[i][j][3]]
             if len(used) != len(set(used)):
                 continue
             for b_pick in itertools.product(*b_axes):
@@ -172,7 +188,7 @@ def assoc_and_close(pts, printed_area, name):
     per = 0.0
     n_read = 0
     for i, ((L, az_seg), j, k) in enumerate(zip(cs, d_pick, b_pick)):
-        _, d_use, draw = dcands[i][j]
+        _, d_use, draw, _uses = dcands[i][j]
         _, az_use, braw = bcands[i][k]
         per += d_use
         if not draw.startswith("(cap"):
@@ -189,3 +205,4 @@ printed_list = [float(v) for v in a.printed.split(",")] if a.printed else []
 for i, (a_u, pts) in enumerate(rings):
     printed = printed_list[i] if i < len(printed_list) else a_u
     assoc_and_close(pts, printed, f"ring {a_u:.0f} m2")
+

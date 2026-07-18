@@ -306,6 +306,31 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 34 — Block B closes: SPLIT-COURSE association (not corner-aware collapse); both subject blocks survey-grade
+* **Premise disproven before building (third time this session):** the
+  iter-33 plan was "corner-aware bump collapse" to restore B's lost NW
+  tuck. A zoom of the sheet showed there is NO tuck: "3.014" is printed
+  vertically along B's WEST edge, collinear with 41.362 on the same
+  straight line (3.014 + 41.362 = 44.376 ≈ east's 44.365). Surveyors
+  SPLIT one straight course into two printed values at a point held for
+  the adjacent parcel (A's jog corner lands on B's west line). The ring
+  extractor's 4-course rectangle was CORRECT; the association model was
+  incomplete.
+* **cogo_gate split-course support:** distance candidates now include
+  label PAIRS whose sum gates on the course length (once-per-ring
+  consumption of both labels; combo cap raised to 1.5M — the pair axes
+  tripled the space and the old 200k cap silently degraded A to greedy,
+  a cap regression the closure ratio itself exposed).
+* **Result: the sheet's full subject closes survey-grade from blind
+  reads.** Block A 1.2 mm / 198.8 m (1:164,234), area -0.10%; Block B
+  11.3 mm / 133.4 m (1:11,815), area -0.00% (990.2 m2 EXACT) — with
+  the search choosing 3.014+41.362 for B's west side unprompted.
+  Chain: free municipal PDF -> 7B blind reads on lewis -> subject_rings
+  -> cogo_gate closure-min -> gates. Zero human dimension entry.
+Next: fabric pose vs the 254-parcel snapshot (identity adjudication);
+promote the gate into the LS_IMPORTPLAN path; 0125 blind golden;
+year-scale probe.
+
 ## Iteration 33 — SURVEY-GRADE: Block A closes 1.2 mm (1:164,234) from blind reads; text-blob rejection + closure-min pairing
 * **Mask fix (iter-32 last-mile (a)):** the jog was never fused by the
   close kernel alone — HEAVY TEXT BLOBS (bold labels erode to compact
