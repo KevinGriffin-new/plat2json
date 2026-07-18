@@ -318,9 +318,11 @@ def lot_id(legal):
 def load_fabric(path):
     """Load either a fabric_fetch normalized snapshot ({units, parcels:[...]})
     or a legacy esri-JSON Wyoming snapshot ({features:[{attributes,...}]}).
-    Returns (G, units, gis_area_factor) where gis_area_factor converts a
-    shoelace area in projected m^2 into the snapshot's area units."""
+    Returns (G, units, gis_area_factor, epsg) where gis_area_factor converts
+    a shoelace area in projected m^2 into the snapshot's area units."""
     d = json.load(open(path))
+    sr = d.get("spatialReference", {})
+    epsg = d.get("epsg") or sr.get("latestWkid") or sr.get("wkid")
     G = {}
     if "parcels" in d:  # normalized (fabric_fetch.py)
         units = d.get("units", "m2")
@@ -334,7 +336,7 @@ def load_fabric(path):
                       "gis_area": ring_area(p["ring"]) * factor,
                       "printed": p.get("area"),
                       "context": bool(p.get("context"))}
-        return G, units, factor
+        return G, units, factor, epsg
     units, factor = "sqft", FT2_PER_M2  # legacy esri snapshot (Wyoming)
     for f in d["features"]:
         lid = lot_id(f["attributes"]["legal"])
@@ -343,7 +345,7 @@ def load_fabric(path):
                   "gis_area": ring_area(ring) * factor,
                   "printed": f["attributes"].get("landgrosss"),
                   "context": False}
-    return G, units, factor
+    return G, units, factor, epsg
 
 
 def main():
@@ -429,7 +431,7 @@ def main():
     # (fabric_fetch --context-buffer) extend only the registration target —
     # the ICP cloud and road detection — because the drawing draws the
     # neighbourhood, and without it symmetric plats tie.
-    G, units, _factor = load_fabric(a.fabric)
+    G, units, _factor, fabric_epsg = load_fabric(a.fabric)
     Gsub = {lid: g for lid, g in G.items() if not g.get("context")}
     n_ctx = len(G) - len(Gsub)
     print(f"fabric: {len(Gsub)} subject parcels"
@@ -779,8 +781,15 @@ def main():
                                          "area": round(ar * r), "units": units,
                                          "cdist_m": d and round(d, 2)},
                           "geometry": {"type": "Polygon", "coordinates": [ring]}})
-        json.dump({"type": "FeatureCollection", "features": feats},
-                  open(a.out, "w"))
+        collection = {"type": "FeatureCollection", "features": feats}
+        if fabric_epsg:
+            collection["crs"] = {
+                "type": "name",
+                "properties": {
+                    "name": f"urn:ogc:def:crs:EPSG::{fabric_epsg}",
+                },
+            }
+        json.dump(collection, open(a.out, "w"))
         print(f"wrote {a.out} ({len(feats)} faces, fabric CRS)")
 
 
