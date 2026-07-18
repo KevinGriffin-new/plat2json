@@ -357,6 +357,11 @@ def main():
     ap.add_argument("--min-area", type=float, default=25.0)
     ap.add_argument("--area-tol", type=float, default=0.08,
                     help="rel. tol for the printed-area scale fit")
+    ap.add_argument("--area-scale", type=float, default=None,
+                    help="fix printed-area units per plan-unit^2 instead of RANSAC-"
+                         "fitting the ratio (1.0 for metric captures in ground "
+                         "metres). Also seeds the shape-anchor scale sweep, so a "
+                         "spoofed free fit cannot poison the ICP pose search")
     ap.add_argument("--pair-tol", type=float, default=0.03,
                     help="rel. area tol for a (face,parcel) RANSAC pair")
     ap.add_argument("--inlier-m", type=float, default=12.0,
@@ -442,24 +447,25 @@ def main():
          for p in json.load(open(a.printed))["parcels"]]
     areas = sorted((ar for _, ar in F), reverse=True)
     best = None
-    for fa0 in areas:
-        for _, pv0 in P:
-            r = pv0 / fa0
-            used, matches, err = set(), {}, 0.0
-            for fi, (_, fa) in enumerate(F):
-                cand = [(abs(fa * r - pv) / pv, i, pid, pv)
-                        for i, (pid, pv) in enumerate(P)
-                        if i not in used and abs(fa * r - pv) / pv <= a.area_tol]
-                if cand:
-                    e_, i, pid, pv = min(cand)
-                    used.add(i)
-                    matches[fi] = (pid, pv, e_)
-                    err += e_
-            score = (len(matches), -err)
-            if best is None or score > best[0]:
-                best = (score, r, matches)
+    ratios = ([a.area_scale] if a.area_scale is not None else
+              [pv0 / fa0 for fa0 in areas for _, pv0 in P])
+    for r in ratios:
+        used, matches, err = set(), {}, 0.0
+        for fi, (_, fa) in enumerate(F):
+            cand = [(abs(fa * r - pv) / pv, i, pid, pv)
+                    for i, (pid, pv) in enumerate(P)
+                    if i not in used and abs(fa * r - pv) / pv <= a.area_tol]
+            if cand:
+                e_, i, pid, pv = min(cand)
+                used.add(i)
+                matches[fi] = (pid, pv, e_)
+                err += e_
+        score = (len(matches), -err)
+        if best is None or score > best[0]:
+            best = (score, r, matches)
     (_, _), r, matches = best
-    print(f"scale fit: {r:.2f} {units}/unit^2, {len(matches)}/{len(P)} printed matched")
+    scale_kind = "fixed scale" if a.area_scale is not None else "scale fit"
+    print(f"{scale_kind}: {r:.4g} {units}/unit^2, {len(matches)}/{len(P)} printed matched")
     dup_vals = {pv for pv, c in Counter(p for _, p in P).items() if c > 1}
 
     # ---- RANSAC similarity fit ----
