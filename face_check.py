@@ -244,8 +244,11 @@ def main():
     ap.add_argument("--lot-band", default=None, help="LO,HI area range that counts as a lot")
     ap.add_argument("--printed-sqft", default=None,
                     help="printed-areas golden JSON ({parcels:[{id,sqft}]}): RANSAC-fit "
-                         "the sqft-per-unit^2 ratio, validate faces against printed "
-                         "areas, and derive the lot band automatically")
+                          "the sqft-per-unit^2 ratio, validate faces against printed "
+                          "areas, and derive the lot band automatically")
+    ap.add_argument("--area-scale", type=float, default=None,
+                    help="fix printed-area units per plan-unit^2 instead of RANSAC-fitting "
+                         "scale (e.g. 10.7639 sqft/m2 or 1.0 m2/m2)")
     ap.add_argument("--area-tol", type=float, default=0.08,
                     help="relative tolerance for a face area to match a printed area")
     ap.add_argument("--no-stitch", action="store_true",
@@ -253,6 +256,8 @@ def main():
     ap.add_argument("--expect", type=int, default=None,
                     help="exit 2 if lot-band face count is below this")
     a = ap.parse_args()
+    if a.area_scale is not None and not a.printed_sqft:
+        ap.error("--area-scale requires --printed-sqft")
 
     plan = json.load(open(a.plan))
     segs = [tuple(L[:4]) for L in plan.get("lines", [])
@@ -294,25 +299,31 @@ def main():
         # (sqft for US plats, m2 for BC metric plats) — the RANSAC ratio fit
         # is unit-agnostic
         P = [(p["id"], float(p.get("sqft", p.get("area", 0)))) for p in parcels]
+        def match_at_scale(r):
+            used, matches, err = set(), [], 0.0
+            for fa in areas:
+                cand = [(abs(fa * r - pv) / pv, i, pid, pv)
+                        for i, (pid, pv) in enumerate(P)
+                        if i not in used and abs(fa * r - pv) / pv <= a.area_tol]
+                if cand:
+                    e_, i, pid, pv = min(cand)
+                    used.add(i)
+                    matches.append((fa, pid, pv, e_))
+                    err += e_
+            return matches, err
+
         best = None
-        for f in areas:
-            for _, p in P:
-                r = p / f
-                used, matches, err = set(), [], 0.0
-                for fi, fa in enumerate(areas):
-                    cand = [(abs(fa * r - pv) / pv, i, pid, pv)
-                            for i, (pid, pv) in enumerate(P)
-                            if i not in used and abs(fa * r - pv) / pv <= a.area_tol]
-                    if cand:
-                        e_, i, pid, pv = min(cand)
-                        used.add(i)
-                        matches.append((fa, pid, pv, e_))
-                        err += e_
-                score = (len(matches), -err)
-                if best is None or score > best[0]:
-                    best = (score, r, matches)
+        ratios = ([a.area_scale] if a.area_scale is not None else
+                  [p / f for f in areas for _, p in P])
+        for r in ratios:
+            matches, err = match_at_scale(r)
+            score = (len(matches), -err)
+            if best is None or score > best[0]:
+                best = (score, r, matches)
         (n_match, _), r, matches = best
-        print(f"  scale fit: {r:.2f} sqft/unit^2 -> {n_match}/{len(P)} printed "
+        scale_kind = "fixed scale" if a.area_scale is not None else "scale fit"
+        print(f"  {scale_kind}: {r:.4g} printed-unit/unit^2 -> "
+              f"{n_match}/{len(P)} printed "
               f"areas matched (tol {a.area_tol:.0%})")
         # several lots often share one printed area (e.g. nine 1.5-acre lots):
         # the COUNT per area-class is meaningful, the specific lot LABEL is not
