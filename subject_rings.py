@@ -214,11 +214,26 @@ for i, c in enumerate(cnts):
     a_m2 = abs(sum(ring[j][0] * ring[(j + 1) % len(ring)][1]
                    - ring[(j + 1) % len(ring)][0] * ring[j][1]
                    for j in range(len(ring)))) / 2.0
-    rings.append({"area_m2": round(a_m2, 1), "n_vertices": len(ring), "ring": ring})
+    rings.append({
+        "area_m2": round(a_m2, 1),
+        "n_vertices": len(ring),
+        "ring": ring,
+        "source_contour": i,
+        "provenance": {
+            "extractor": "subject_rings.py",
+            "pdf": os.path.abspath(a.pdf),
+            "page_zero_based": a.page,
+            "dpi": DPI,
+            "plot_scale": PLOT,
+            "roi_fraction": [fx0, fy0, fx1, fy1],
+            "close_kernel_px": a.close,
+            "coordinate_frame": "local-page-derived-metres-east-north",
+        },
+    })
 rings.sort(key=lambda r: -r["area_m2"])
-for r in rings:
+for rank, r in enumerate(rings, 1):
+    r["id"] = f"subject-ring-{rank:03d}"
     print(f"ring: {r['n_vertices']} vertices, {r['area_m2']} m2 (manhattan mid-band)")
 json.dump(rings, open(a.out, "w"))
 print("->", a.out)
-
 
