@@ -1,0 +1,613 @@
+{
+  "schema": "plat2json-printed-areas-v1",
+  "status": "BLIND_COMPLETE",
+  "instrument": {
+    "reader": "Qwen2.5-VL-7B via llama.cpp",
+    "prompt_sha256": "304a8924c15f2c21145d73da52119651d250eed2c7f4066d97c82b6310855715",
+    "source_pdf_sha256": "ff9cd59506c4ddacd3c20da603127bbd1a5280c9a01043ee25687ec75f6837c8",
+    "pages_zero_based": [
+      16,
+      27
+    ],
+    "page_relationship": "correlated duplicate; repeatability evidence only",
+    "fabric_visible_to_reader_or_aggregator": false,
+    "raw_responses": "C:\\Users\\papal\\code\\plat2json\\eval\\harness\\_sources\\epp60196_area\\responses.jsonl"
+  },
+  "unit": "m2",
+  "counts": {
+    "READ": 36
+  },
+  "parcels": [
+    {
+      "id": "LOT 1",
+      "status": "READ",
+      "area": 1694.0,
+      "evidence": [
+        "p16-top-02",
+        "p27-top-02"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          1694.0,
+          1694.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 2",
+      "status": "READ",
+      "area": 1240.0,
+      "evidence": [
+        "p16-top-01",
+        "p27-top-01"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          1240.0,
+          1240.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 3",
+      "status": "READ",
+      "area": 1322.0,
+      "evidence": [
+        "p16-top-00",
+        "p27-top-00"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          1322.0,
+          1322.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 4",
+      "status": "READ",
+      "area": 350.0,
+      "evidence": [
+        "p16-north-00",
+        "p27-north-00"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          350.0,
+          350.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 5",
+      "status": "READ",
+      "area": 345.0,
+      "evidence": [
+        "p16-north-01",
+        "p27-north-01"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          345.0,
+          345.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 6",
+      "status": "READ",
+      "area": 348.0,
+      "evidence": [
+        "p16-north-02",
+        "p27-north-02"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          348.0,
+          348.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 7",
+      "status": "READ",
+      "area": 337.0,
+      "evidence": [
+        "p16-north-03",
+        "p27-north-03"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          337.0,
+          337.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 8",
+      "status": "READ",
+      "area": 345.0,
+      "evidence": [
+        "p16-north-04",
+        "p27-north-04"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          345.0,
+          345.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 9",
+      "status": "READ",
+      "area": 349.0,
+      "evidence": [
+        "p16-north-05",
+        "p27-north-05"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          349.0,
+          349.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 10",
+      "status": "READ",
+      "area": 349.0,
+      "evidence": [
+        "p16-north-06",
+        "p27-north-06"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          349.0,
+          349.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 11",
+      "status": "READ",
+      "area": 349.0,
+      "evidence": [
+        "p16-north-07",
+        "p27-north-07"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          349.0,
+          349.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 12",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-north-08",
+        "p27-north-08"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 13",
+      "status": "READ",
+      "area": 259.0,
+      "evidence": [
+        "p16-north-09",
+        "p27-north-09"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          259.0,
+          259.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 14",
+      "status": "READ",
+      "area": 278.0,
+      "evidence": [
+        "p16-north-10",
+        "p27-north-10"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          278.0,
+          278.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 15",
+      "status": "READ",
+      "area": 259.0,
+      "evidence": [
+        "p16-middle-10",
+        "p27-middle-10"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          259.0,
+          259.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 16",
+      "status": "READ",
+      "area": 259.0,
+      "evidence": [
+        "p16-middle-09",
+        "p27-middle-09"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          259.0,
+          259.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 17",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-middle-08",
+        "p27-middle-08"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 18",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-middle-07",
+        "p27-middle-07"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 19",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-middle-06",
+        "p27-middle-06"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 20",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-middle-05",
+        "p27-middle-05"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 21",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-middle-04",
+        "p27-middle-04"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 22",
+      "status": "READ",
+      "area": 347.0,
+      "evidence": [
+        "p16-middle-03",
+        "p27-middle-03"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          347.0,
+          347.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 23",
+      "status": "READ",
+      "area": 345.0,
+      "evidence": [
+        "p16-middle-02",
+        "p27-middle-02"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          345.0,
+          345.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 24",
+      "status": "READ",
+      "area": 352.0,
+      "evidence": [
+        "p16-middle-01",
+        "p27-middle-01"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          352.0,
+          352.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 25",
+      "status": "READ",
+      "area": 355.0,
+      "evidence": [
+        "p16-middle-00",
+        "p27-middle-00"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          355.0,
+          355.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 26",
+      "status": "READ",
+      "area": 366.0,
+      "evidence": [
+        "p16-south-09",
+        "p27-south-09"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          366.0,
+          366.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 27",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-south-08",
+        "p27-south-08"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 28",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-south-07",
+        "p27-south-07"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 29",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-south-06",
+        "p27-south-06"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 30",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-south-05",
+        "p27-south-05"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 31",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-south-04",
+        "p27-south-04"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 32",
+      "status": "READ",
+      "area": 324.0,
+      "evidence": [
+        "p16-south-03",
+        "p27-south-03"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          324.0,
+          324.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 33",
+      "status": "READ",
+      "area": 344.0,
+      "evidence": [
+        "p16-south-02",
+        "p27-south-02"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          344.0,
+          344.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 34",
+      "status": "READ",
+      "area": 321.0,
+      "evidence": [
+        "p16-south-01",
+        "p27-south-01"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          321.0,
+          321.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 35",
+      "status": "READ",
+      "area": 291.0,
+      "evidence": [
+        "p16-south-00",
+        "p27-south-00"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          291.0,
+          291.0
+        ]
+      ]
+    },
+    {
+      "id": "LOT 36",
+      "status": "READ",
+      "area": 5586.7,
+      "evidence": [
+        "p16-remainder-00",
+        "p27-remainder-00"
+      ],
+      "valid_observations": 2,
+      "candidate_clusters": [
+        [
+          5586.7,
+          5586.7
+        ]
+      ]
+    }
+  ],
+  "fabric_comparison": {
+    "status": "MULTISET_ONLY_NOT_IDENTITY",
+    "fabric_path": "C:\\Users\\papal\\code\\plat2json\\corpus\\surrey_plr\\PLR_7914-0125-00.p16.fabric.EPP60196.json",
+    "printed_count": 35,
+    "fabric_subdivision_count": 35,
+    "within_2pct": 34,
+    "over_2pct_value_classes": [
+      {
+        "printed_area_m2": 291.0,
+        "fabric_area_m2": 298.7793,
+        "relative_error": 0.026732989690721572
+      }
+    ],
+    "warning": "Repeated values make optimal multiset pairs non-identifying; no lot-to-PID claim."
+  }
+}
