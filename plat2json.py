@@ -31,6 +31,11 @@ import math
 import sys
 
 
+def _cross2(a, b):
+    """Scalar cross product for 2D vectors (np.cross(2D) is deprecated)."""
+    return float(a[0] * b[1] - a[1] * b[0])
+
+
 def merge_collinear(chains, ang_tol_deg=28.0, max_gap=5.0, tail=8):
     """Good-continuation merge: re-join raw skeleton chains across junctions.
 
@@ -241,7 +246,7 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
                     continue
                 if float(-(d @ dj)) < cos_long:
                     continue
-                if abs(float(np.cross(d, v))) > 4.0 or abs(float(np.cross(dj, v))) > 4.0:
+                if abs(_cross2(d, v)) > 4.0 or abs(_cross2(dj, v)) > 4.0:
                     continue
                 if float(d @ v) > 0:
                     cands.append((gap, k, j, None))
@@ -255,7 +260,7 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
                 # through the midpoint so node clustering absorbs the fold.
                 if proj < -25.0 or float(-(d @ dj)) < cos_tol:
                     continue
-                if abs(float(np.cross(d, v))) > 6.0 or abs(float(np.cross(dj, v))) > 6.0:
+                if abs(_cross2(d, v)) > 6.0 or abs(_cross2(dj, v)) > 6.0:
                     continue
                 cands.append((abs(proj), k, j, (p + pj) / 2.0))
                 continue
@@ -267,12 +272,12 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
                 # 6 px lateral floor: DP eps + skeleton jitter + dash offset
                 # stack to ~5 px; parallel easement dashes sit far beyond it
                 lat = max(6.0, 0.20 * gap)
-                if abs(float(np.cross(d, v))) > lat or abs(float(np.cross(dj, v))) > lat:
+                if abs(_cross2(d, v)) > lat or abs(_cross2(dj, v)) > lat:
                     continue                      # not mutually collinear
             else:                                 # long bridge: strict + empty corridor
                 if float(-(d @ dj)) < cos_long:
                     continue
-                if abs(float(np.cross(d, v))) > 6.0 or abs(float(np.cross(dj, v))) > 6.0:
+                if abs(_cross2(d, v)) > 6.0 or abs(_cross2(dj, v)) > 6.0:
                     continue
                 if not corridor_free(p, pj):
                     continue
@@ -296,12 +301,12 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
             if j in taken or ends[j][0] == ci or plen_of[ends[j][0]] < min_anchor:
                 continue
             cj, ej, pj, dj = ends[j]
-            den = float(np.cross(d, dj))
+            den = _cross2(d, dj)
             if abs(den) < 0.17:                  # near-parallel: A's business
                 continue
             v = pj - p
-            ti = float(np.cross(v, dj)) / den    # p + ti*d = intersection
-            tj = float(np.cross(v, d)) / den     # pj + tj*dj = same point
+            ti = _cross2(v, dj) / den    # p + ti*d = intersection
+            tj = _cross2(v, d) / den     # pj + tj*dj = same point
             if 0.0 <= ti <= max_gap and 0.0 <= tj <= max_gap and ti + tj > 1.0:
                 cands.append((ti + tj, k, j, p + ti * d))
     nB = 0
@@ -416,8 +421,53 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
     return merged
 
 
+def _periodic_member_pattern(lengths):
+    """Return a dash-dot pattern score, or None when support is not bimodal.
+
+    The exact phase is irrelevant. Missing members are tolerated, but the
+    projected ink lengths must form distinct long/short classes and may not
+    contain runs of three same-class members.
+    """
+    import numpy as np
+    values = np.asarray(lengths, float)
+    if len(values) < 5:
+        return None
+    short, long = float(np.percentile(values, 25)), float(np.percentile(values, 75))
+    if short <= 0 or long / short < 2.0:
+        return None
+    threshold = math.sqrt(short * long)
+    classes = values >= threshold
+    if classes.sum() < 2 or (~classes).sum() < 2:
+        return None
+    if any(classes[i] == classes[i + 1] == classes[i + 2]
+           for i in range(len(classes) - 2)):
+        return None
+    transitions = sum(classes[i] != classes[i + 1] for i in range(len(classes) - 1))
+    return transitions / (len(classes) - 1)
+
+
+def _period_two_score(values):
+    """Score an alternating sequence by lag-2 repeatability.
+
+    Dash-dot drawings often rasterize the dot as a short dash, making ink
+    lengths unreliable while successive blank or centroid gaps still alternate.
+    """
+    import numpy as np
+    values = np.asarray(values, float)
+    if len(values) < 4 or np.any(values < 0):
+        return None
+    scale = max(float(np.ptp(values)), 0.1 * float(values.mean()), 1e-9)
+    lag_one = float(np.median(np.abs(np.diff(values)))) / scale
+    lag_two = float(np.median(np.abs(values[2:] - values[:-2]))) / scale
+    even, odd = values[::2], values[1::2]
+    phase_delta = abs(float(even.mean() - odd.mean())) / max(float(values.mean()), 1e-9)
+    if phase_delta < 0.2 or lag_one < 1.5 * max(lag_two, 0.05):
+        return None
+    return max(0.0, 1.0 - lag_two)
+
+
 def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
-                shadow_px=70.0):
+                 shadow_px=70.0, periodic=False):
     """Reconstruct DASHED lines the component filter necessarily drops.
 
     The 482 Yellowstone frontage is a uniform ~34 px long-dash line: every
@@ -437,12 +487,15 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
     Returns extra polylines [(x0,y0),(x1,y1)] in the same pixel frame."""
     import numpy as np
     import cv2
+    baseline = dash_trains(bw, line_px, polys, min_members, gap_px, lat_px,
+                           shadow_px, periodic=False) if periodic else []
     n, lab, stats, cents = cv2.connectedComponentsWithStats(bw, 8)
     dashes = []
     for i in range(1, n):
         x, y, w, h, area = stats[i]
         md = max(w, h)
-        if not (8 <= md < line_px) or area < 6:
+        min_component = 3 if periodic else 8
+        if not (min_component <= md < line_px) or area < (3 if periodic else 6):
             continue
         ys, xs = np.nonzero(lab[y:y+h, x:x+w] == i)
         pts = np.column_stack([xs + x, ys + y]).astype(float)
@@ -454,23 +507,27 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
         # glyph rejection burden moves to the TRAIN gates (member-axis
         # agreement + straightness + uniform spacing below)
         elong = (evals[1] / max(evals[0], 1e-9)) ** 0.5 if evals[1] > 0 else 0.0
-        if elong < 1.7:
+        is_dot = periodic and md <= max(9, 0.15 * line_px) and elong < 1.7
+        if elong < 1.7 and not is_dot:
             continue                              # blobby: glyph, not a dash
-        dashes.append((pts.mean(0), evecs[:, 1] / np.hypot(*evecs[:, 1]), md, elong))
+        dashes.append((pts.mean(0), evecs[:, 1] / np.hypot(*evecs[:, 1]),
+                        md, elong, pts, is_dot))
     if not dashes:
-        return []
+        return baseline
     C = np.array([d[0] for d in dashes])
     try:
         from scipy.spatial import cKDTree
         tree = cKDTree(C)
-    except ImportError:
-        return []
+    except ImportError as error:
+        raise RuntimeError("dash reconstruction requires scipy") from error
 
     used = set()
     trains = []
     for s in range(len(dashes)):
         if s in used:
             continue
+        if dashes[s][5]:
+            continue                              # dots support a dash-seeded line only
         members = [s]
         for direction in (+1.0, -1.0):
             head = dashes[s][1] * direction
@@ -484,11 +541,12 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
                     dist = float(np.hypot(*v))
                     if dist < 1e-9 or float(v @ head) < 0.7 * dist:
                         continue                  # not ahead along the train
-                    if abs(float(np.cross(head, v))) > lat_px:
+                    if abs(float(head[0] * v[1] - head[1] * v[0])) > lat_px:
                         continue                  # off the line
                     # a thick dash (low elongation) has an unstable PCA axis
                     # — only trust the axis test on clearly elongated members
-                    if dashes[j][3] >= 3.0 and abs(float(dashes[j][1] @ head)) < 0.90:
+                    if not dashes[j][5] and dashes[j][3] >= 3.0 \
+                            and abs(float(dashes[j][1] @ head)) < 0.90:
                         continue                  # member axis disagrees
                     if cand is None or dist < cand[0]:
                         cand = (dist, j)
@@ -512,7 +570,8 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
                 if L < 50.0:
                     continue
                 dd = dd / L
-                r = np.abs(np.cross(np.tile(dd, (len(P), 1)), P - P[ai]))
+                offsets = P - P[ai]
+                r = np.abs(dd[0] * offsets[:, 1] - dd[1] * offsets[:, 0])
                 inl = r <= lat_px
                 if best is None or int(inl.sum()) > best[0]:
                     best = (int(inl.sum()), dd, ai, inl)
@@ -521,15 +580,35 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
         _, d, ai, inl = best
         P = P[inl]
         kept_members = [m for m, k in zip(members, inl) if k]
-        t = (P - P.mean(0)) @ d
-        gaps = np.diff(np.sort(t))
+        center = P.mean(0)
+        t = (P - center) @ d
+        order = np.argsort(t)
+        projected = []
+        for member in kept_members:
+            ink_t = (dashes[member][4] - center) @ d
+            projected.append((float(ink_t.min()), float(ink_t.max())))
+        projected = [projected[index] for index in order]
+        lengths = [end - start for start, end in projected]
+        blank_gaps = [max(0.0, projected[i + 1][0] - projected[i][1])
+                      for i in range(len(projected) - 1)]
         span = float(t.max() - t.min())
-        if span < 300.0:
+        min_span = 3.0 * line_px if periodic else 300.0
+        if span < min_span:
             continue                              # too short to be a drawn line
-        if len(gaps) >= 4 and float(gaps.std() / max(gaps.mean(), 1e-9)) > 0.45:
-            continue                              # irregular spacing: text, not dashes
-        a = P.mean(0) + d * (t.min() - dashes[kept_members[0]][2] / 2)
-        b = P.mean(0) + d * (t.max() + dashes[kept_members[0]][2] / 2)
+        if periodic:
+            pattern_score = _periodic_member_pattern(lengths)
+            gap_score = _period_two_score(blank_gaps)
+            if max(pattern_score or 0.0, gap_score or 0.0) < 0.75:
+                continue
+            if blank_gaps and np.percentile(blank_gaps, 90) > gap_px:
+                continue
+        else:
+            center_gaps = np.diff(np.sort(t))
+            if len(center_gaps) >= 4 and float(
+                    center_gaps.std() / max(center_gaps.mean(), 1e-9)) > 0.45:
+                continue                          # irregular spacing: text, not dashes
+        a = center + d * projected[0][0]
+        b = center + d * projected[-1][1]
         used.update(kept_members)
         trains.append((a, b, d))
 
@@ -563,7 +642,41 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
         print(f"  [dash] kept: ({a[0]:.0f},{a[1]:.0f})->({b[0]:.0f},{b[1]:.0f}) len {L:.0f}px",
               file=sys.stderr)
         out.append([(float(a[0]), float(a[1])), (float(b[0]), float(b[1]))])
-    return out
+    if not periodic:
+        return out
+
+    # Periodic support is additive: never trade away a proven uniform train.
+    # Keep a new hypothesis only when it is not the same collinear span.
+    merged = list(baseline)
+    for candidate in out:
+        ca, cb = (np.asarray(candidate[0], float), np.asarray(candidate[1], float))
+        cd = cb - ca
+        clen = float(np.hypot(*cd))
+        if clen <= 0:
+            continue
+        cd /= clen
+        duplicate = False
+        for index, existing in enumerate(merged):
+            ea, eb = (np.asarray(existing[0], float), np.asarray(existing[1], float))
+            ed = eb - ea
+            elen = float(np.hypot(*ed))
+            if elen <= 0:
+                continue
+            ed /= elen
+            if abs(float(cd @ ed)) < 0.995:
+                continue
+            offset = abs(float(cd[0] * (ea - ca)[1] - cd[1] * (ea - ca)[0]))
+            cspan = sorted((float(ca @ cd), float(cb @ cd)))
+            espan = sorted((float(ea @ cd), float(eb @ cd)))
+            overlap = max(0.0, min(cspan[1], espan[1]) - max(cspan[0], espan[0]))
+            if offset <= lat_px and overlap >= 0.5 * min(clen, elen):
+                duplicate = True
+                if clen > elen:
+                    merged[index] = candidate
+                break
+        if not duplicate:
+            merged.append(candidate)
+    return merged
 
 
 def _corridor_frac(a, mask, step=4.0):
@@ -731,7 +844,10 @@ def main():
                     help="reconstruct DASHED lines (elongated sub-line_px components in "
                          "straight regular trains) that the component filter drops; "
                          "parallel shadows of traced lines (easements) are excluded "
-                         "(default on)")
+                          "(default on)")
+    ap.add_argument("--dash-patterns", choices=["uniform", "periodic"], default="uniform",
+                    help="dash reconstruction model: proven uniform spacing, or opt-in "
+                         "periodic dash-dot support (default uniform)")
     ap.add_argument("--absorb-fragments", action=argparse.BooleanOptionalAction, default=True,
                     help="let sub-30 px fragments be absorbed into anchor chains during "
                          "repair (strict collinearity; fixes island holes between double "
@@ -930,7 +1046,8 @@ def main():
             print(f"  [dump] {len(chain_dump)} post-repair chains -> "
                   f"{args.dump_chains}", file=sys.stderr)
         if args.dash_trains:
-            trains = dash_trains(bw[y0:y1, x0:x1], line_px, polys)
+            trains = dash_trains(bw[y0:y1, x0:x1], line_px, polys,
+                                 periodic=args.dash_patterns == "periodic")
             print(f"  [dash] {len(trains)} dashed line(s) reconstructed", file=sys.stderr)
             polys = polys + trains
         npoly = len(polys)

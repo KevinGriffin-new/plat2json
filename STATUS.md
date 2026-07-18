@@ -306,6 +306,43 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 35 — gate/pose consumer contract, blind EPP60196 golden, dash-dot capture, and corpus expansion
+* **BCP33476 identity is adjudicated, not merely closed.** Fixed-scale,
+  no-mirror pose against ParcelMap BC passes at rotation 0.0 degrees,
+  translation (518835.621, 5427979.179), trimmed boundary RMS 0.834 m,
+  footprint coverage 0.984 / IoU 0.683, and seven held-out parcels agree
+  on successor plan EPP49382. The posed artifact is
+  `PLR_7914-0142-00.p15.gated.plan.json`.
+* **The gate is now a producer/consumer contract.** `cogo_gate.py` emits
+  stable ring IDs, provenance, common-frame raw traverses, post-PASS
+  compass adjustment, and explicit PASS/FLAGGED/NOT_READ verdicts; it no
+  longer silently falls back to greedy assignment above the combination
+  cap. LS_IMPORTPLAN rejects missing/non-PASS `plat2json-gate-v1` artifacts
+  before entity creation. Plugin tests: 54 package + 10 library passed.
+* **EPP60196 blind golden completed:** Qwen2.5-VL-7B read 36/36 proposal
+  lots from independently prompt-hashed central-parcel crops on duplicate
+  pages 16/27. Fabric comparison is honestly multiset-only (ParcelMap has
+  no lot labels): 34/35 registered subdivision areas are within 2%; the
+  one exception is printed 291.0 vs fabric 298.7793 m2 (2.673%).
+* **Opt-in dash-dot capture meets its tombstone gates.** `--dash-patterns
+  periodic` adds round-dot/run-length and lag-2 alternating-gap models to
+  the unchanged uniform detector, with additive deduplication and actual
+  support-interval endpoints. On 0125 p16 at the frozen `--plot-scale
+  1000`, closed faces improve 20 -> 25 (acceptance threshold). EPP27233
+  remains 66 faces exactly; Area 482 remains 18/18 fabric/printed-area
+  consensus at RMS 0.30 m; 0138 p15 remains 53 faces.
+* **Corpus sweep hardened and expanded.** Stages are versioned,
+  range-filtered, refreshable, and retry-safe; every candidate page gets
+  an orientation prior; plan-number reads are immediately ParcelMap-
+  validated and routed to extraction, fingerprint retrieval, or
+  single-parcel adjudication. Probe grew from 46 to 201 application keys
+  and 31 to 132 fetched PDFs through 7914-0300 (right-censored: sequence
+  still active, no collapse). The first two classified tranches contain
+  26 reports with lot-layout pages overall. New registered extraction
+  case: 7914-0166 p9 / EPP31088, two fabric parcels and two captured faces.
+  EPP50717's one fabric parcel is correctly quarantined as a likely
+  reference read, not advertised as a subdivision extraction.
+
 ## Iteration 34 — Block B closes: SPLIT-COURSE association (not corner-aware collapse); both subject blocks survey-grade
 * **Premise disproven before building (third time this session):** the
   iter-33 plan was "corner-aware bump collapse" to restore B's lost NW
