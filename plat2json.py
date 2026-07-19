@@ -551,20 +551,23 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
         raise RuntimeError("dash reconstruction requires scipy") from error
 
     used = set()
-    trains = []
+    trains = []          # list of (polyline_pts, direction) — polyline is Nx2 array
     for s in range(len(dashes)):
         if s in used:
             continue
         if dashes[s][5]:
             continue                              # dots support a dash-seeded line only
-        members = [s]
+        # Walk in both directions from the seed, tracking halves separately
+        # so the members come out in walk order (needed for curve fitting).
+        forward, backward = [], []
         for direction in (+1.0, -1.0):
             head = dashes[s][1] * direction
             cur = dashes[s][0]
+            half = forward if direction > 0 else backward
             while True:
                 cand = None
                 for j in tree.query_ball_point(cur, gap_px):
-                    if j in used or j in members:
+                    if j in used or j == s or j in forward or j in backward:
                         continue
                     v = C[j] - cur
                     dist = float(np.hypot(*v))
@@ -582,9 +585,10 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
                 if cand is None:
                     break
                 _, j = cand
-                members.append(j)
+                half.append(j)
                 head = (C[j] - cur) / max(float(np.hypot(*(C[j] - cur))), 1e-9)
                 cur = C[j]
+        members = list(reversed(backward)) + [s] + forward
         if len(members) < min_members:
             continue
         P = C[members]
@@ -604,26 +608,109 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
                 inl = r <= lat_px
                 if best is None or int(inl.sum()) > best[0]:
                     best = (int(inl.sum()), dd, ai, inl)
-        if best is None or best[0] < min_members:
+
+        if best is not None and best[0] >= min_members:
+            # ---- STRAIGHT train (existing behavior, unchanged) ----
+            _, d, ai, inl = best
+            # If a significant fraction of members are straight-fit OUTLIERS,
+            # the train may be a CURVE the RANSAC partially fit as straight.
+            # Try the curve path on ALL members; if it passes, prefer it
+            # (it explains more members and preserves the curved geometry).
+            n_outliers = len(members) - best[0]
+            if n_outliers > 0.3 * len(members) and len(members) >= min_members:
+                pass  # fall through to the curve path below
+            else:
+                P = P[inl]
+                kept_members = [m for m, k in zip(members, inl) if k]
+                center = P.mean(0)
+                t = (P - center) @ d
+                order = np.argsort(t)
+                projected = []
+                for member in kept_members:
+                    ink_t = (dashes[member][4] - center) @ d
+                    projected.append((float(ink_t.min()), float(ink_t.max())))
+                projected = [projected[index] for index in order]
+                lengths = [end - start for start, end in projected]
+                blank_gaps = [max(0.0, projected[i + 1][0] - projected[i][1])
+                              for i in range(len(projected) - 1)]
+                span = float(t.max() - t.min())
+                min_span = 3.0 * line_px if periodic else 300.0
+                if span < min_span:
+                    continue                              # too short to be a drawn line
+                if periodic:
+                    pattern_score = _periodic_member_pattern(lengths)
+                    gap_score = _period_two_score(blank_gaps)
+                    chain_score = _period_three_score(lengths)
+                    if max(pattern_score or 0.0, gap_score or 0.0,
+                           chain_score or 0.0) < 0.75:
+                        continue
+                    if blank_gaps and np.percentile(blank_gaps, 90) > gap_px:
+                        continue
+                else:
+                    center_gaps = np.diff(np.sort(t))
+                    if len(center_gaps) >= 4 and float(
+                            center_gaps.std() / max(center_gaps.mean(), 1e-9)) > 0.45:
+                        continue                          # irregular spacing: text, not dashes
+                a = center + d * projected[0][0]
+                b = center + d * projected[-1][1]
+                used.update(kept_members)
+                trains.append((np.array([a, b]), d))
+                continue
+
+        # ---- CURVED train fallback (new) ----
+        # The straight RANSAC rejected this chain — too few collinear inliers.
+        # If the members form a GENTLE CURVE (turn angles < 35 deg between
+        # consecutive segments), accept it as a curved dash train. This is
+        # what unblocks the chain-line PERIMETER of proposal drawings
+        # (R=20/27/40 street returns) that the straight-only fit drops.
+        P_curve = C[members]
+        if len(P_curve) < min_members:
             continue
-        _, d, ai, inl = best
-        P = P[inl]
-        kept_members = [m for m, k in zip(members, inl) if k]
-        center = P.mean(0)
-        t = (P - center) @ d
-        order = np.argsort(t)
+        # gentle-turn check: no consecutive triple turns more than 35 deg
+        max_turn = 0.0
+        for i in range(1, len(P_curve) - 1):
+            v1 = P_curve[i] - P_curve[i - 1]
+            v2 = P_curve[i + 1] - P_curve[i]
+            n1, n2 = float(np.hypot(*v1)), float(np.hypot(*v2))
+            if n1 < 1e-9 or n2 < 1e-9:
+                continue
+            cos_t = float(v1 @ v2) / (n1 * n2)
+            cos_t = max(-1.0, min(1.0, cos_t))
+            max_turn = max(max_turn, math.degrees(math.acos(cos_t)))
+        if max_turn > 35.0:
+            continue                  # too kinky: not a smooth curve
+        # arc-length projection for the pattern check
+        seg_lens = np.array([float(np.hypot(*(P_curve[i+1] - P_curve[i])))
+                             for i in range(len(P_curve) - 1)])
+        cum = np.concatenate([[0.0], np.cumsum(seg_lens)])
+        total_arc = float(cum[-1])
+        min_span = 3.0 * line_px if periodic else 300.0
+        if total_arc < min_span:
+            continue
+        # project each member's ink onto its local tangent
         projected = []
-        for member in kept_members:
-            ink_t = (dashes[member][4] - center) @ d
-            projected.append((float(ink_t.min()), float(ink_t.max())))
-        projected = [projected[index] for index in order]
+        for idx, m in enumerate(members):
+            ink = dashes[m][4]
+            # local tangent = segment direction at this member's position
+            if idx < len(P_curve) - 1:
+                tang = P_curve[idx + 1] - P_curve[idx]
+            else:
+                tang = P_curve[idx] - P_curve[idx - 1]
+            tn = float(np.hypot(*tang))
+            if tn < 1e-9:
+                continue
+            tang = tang / tn
+            ink_t = ink @ tang - ink @ tang  # placeholder
+            # project ink onto tangent, centered at the member centroid
+            cen = dashes[m][0]
+            rel = (ink - cen) @ tang
+            arc_pos = cum[idx]
+            projected.append((float(arc_pos + rel.min()),
+                              float(arc_pos + rel.max())))
+        projected.sort()
         lengths = [end - start for start, end in projected]
         blank_gaps = [max(0.0, projected[i + 1][0] - projected[i][1])
                       for i in range(len(projected) - 1)]
-        span = float(t.max() - t.min())
-        min_span = 3.0 * line_px if periodic else 300.0
-        if span < min_span:
-            continue                              # too short to be a drawn line
         if periodic:
             pattern_score = _periodic_member_pattern(lengths)
             gap_score = _period_two_score(blank_gaps)
@@ -634,16 +721,32 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
             if blank_gaps and np.percentile(blank_gaps, 90) > gap_px:
                 continue
         else:
-            center_gaps = np.diff(np.sort(t))
+            center_gaps = np.diff([p[0] for p in projected])
             if len(center_gaps) >= 4 and float(
                     center_gaps.std() / max(center_gaps.mean(), 1e-9)) > 0.45:
-                continue                          # irregular spacing: text, not dashes
-        a = center + d * projected[0][0]
-        b = center + d * projected[-1][1]
-        used.update(kept_members)
-        trains.append((a, b, d))
+                continue                          # irregular spacing
+        # Douglas-Peucker simplify the curve to its vertices
+        approx = cv2.approxPolyDP(
+            P_curve.astype(np.int32).reshape(-1, 1, 2),
+            lat_px, False).reshape(-1, 2).astype(float)
+        if len(approx) < 2:
+            continue
+        used.update(members)
+        # tangent at the midpoint for shadow-filter parallelism check
+        mid = len(approx) // 2
+        if len(approx) > mid + 1:
+            d = approx[mid + 1] - approx[mid]
+        elif len(approx) > 1:
+            d = approx[-1] - approx[0]
+        else:
+            continue
+        dn = float(np.hypot(*d))
+        if dn < 1e-9:
+            continue
+        d = d / dn
+        trains.append((approx, d))
 
-    # shadow filter against traced polylines
+    # shadow filter against traced polylines (now handles multi-point trains)
     segs = []
     for p in polys:
         arr = np.asarray(p, float)
@@ -651,9 +754,16 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
             segs.append((arr[i], arr[i+1]))
     out = []
     n_shadowed = 0
-    for a, b, d in trains:
-        L = float(np.hypot(*(b - a)))
-        samples = [a + (b - a) * t for t in np.linspace(0.05, 0.95, 16)]
+    for pts, d in trains:
+        # sample along the polyline (works for 2-point and N-point)
+        samples = []
+        for i in range(len(pts) - 1):
+            for t in np.linspace(0.05, 0.95, max(2, 16 // max(1, len(pts) - 1))):
+                samples.append(pts[i] + (pts[i + 1] - pts[i]) * t)
+        if not samples:
+            continue
+        L = float(sum(np.hypot(*(pts[i+1] - pts[i]))
+                      for i in range(len(pts) - 1)))
         shadowed = 0
         for q in samples:
             for sa, sb in segs:
@@ -667,20 +777,26 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
                     break
         if shadowed / len(samples) > 0.5:
             n_shadowed += 1
-            print(f"  [dash] shadow-dropped: ({a[0]:.0f},{a[1]:.0f})->({b[0]:.0f},{b[1]:.0f})"
-                  f" len {L:.0f}px", file=sys.stderr)
+            print(f"  [dash] shadow-dropped: ({pts[0][0]:.0f},{pts[0][1]:.0f})"
+                  f" -> ({pts[-1][0]:.0f},{pts[-1][1]:.0f}) len {L:.0f}px",
+                  file=sys.stderr)
             continue                              # easement shadow of a real line
-        print(f"  [dash] kept: ({a[0]:.0f},{a[1]:.0f})->({b[0]:.0f},{b[1]:.0f}) len {L:.0f}px",
-              file=sys.stderr)
-        out.append([(float(a[0]), float(a[1])), (float(b[0]), float(b[1]))])
+        print(f"  [dash] kept: ({pts[0][0]:.0f},{pts[0][1]:.0f})"
+              f" -> ({pts[-1][0]:.0f},{pts[-1][1]:.0f}) len {L:.0f}px"
+              f" ({len(pts)} pts)", file=sys.stderr)
+        out.append([(float(p[0]), float(p[1])) for p in pts])
     if not periodic:
         return out
 
     # Periodic support is additive: never trade away a proven uniform train.
     # Keep a new hypothesis only when it is not the same collinear span.
+    # (For multi-point curved trains, dedup against the first+last segment
+    # direction — conservative but safe; curves are rare and the straight
+    # dedup is the load-bearing path.)
     merged = list(baseline)
     for candidate in out:
-        ca, cb = (np.asarray(candidate[0], float), np.asarray(candidate[1], float))
+        ca = np.asarray(candidate[0], float)
+        cb = np.asarray(candidate[-1], float)
         cd = cb - ca
         clen = float(np.hypot(*cd))
         if clen <= 0:
@@ -688,7 +804,8 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
         cd /= clen
         duplicate = False
         for index, existing in enumerate(merged):
-            ea, eb = (np.asarray(existing[0], float), np.asarray(existing[1], float))
+            ea = np.asarray(existing[0], float)
+            eb = np.asarray(existing[-1], float)
             ed = eb - ea
             elen = float(np.hypot(*ed))
             if elen <= 0:
