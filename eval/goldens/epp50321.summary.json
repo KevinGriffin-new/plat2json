@@ -1,0 +1,85 @@
+{
+ "plat": {
+  "source": "PLR_7915-0005-00.pdf page 11",
+  "title": "PRELIMINARY SUBDIVISION PLAN OF LOT 46 SECTION 24 TOWNSHIP 1 NEW WESTMINSTER DISTRICT PLAN EPP50321",
+  "consultant": "McElhanney",
+  "document_class": "registered plan schedule (extraction regime)",
+  "orientation": {
+   "rot_prior": 90,
+   "confidence": "low",
+   "no_mirror": true
+  }
+ },
+ "fabric": {
+  "plan": "EPP50321",
+  "parcels": 47,
+  "subdivision_lots": 42,
+  "context_parcels": 5,
+  "site_extent_m": "391x459",
+  "units": "m2"
+ },
+ "capture": {
+  "first_pass": {
+   "faces": 24,
+   "matched_17_of_47": true,
+   "scale_m2_per_u2": 6.182
+  },
+  "tuned": {
+   "min_len": 150,
+   "bridge_gaps": 0.4,
+   "faces": 51,
+   "matched_25_of_47": true
+  },
+  "note": "solid lot lines (no dash disease); capture covers the dense lot core, missing the east-side context parcels (A, REM 22, 80, 81) which are not subdivision lots"
+ },
+ "fabric_pose": {
+  "method": "shape anchor + rot-prior 90 + no-mirror",
+  "consensus_lots": 2,
+  "rms_m": 2.9,
+  "rotation_deg": 92.32,
+  "note": "partial overlap (capture covers ~60% of fabric) limits ICP consensus; pose is roughly right (rot ~90, no mirror) but per-lot identity is weak"
+ },
+ "matches": {
+  "best": [
+   {
+    "pid": "029-674-662",
+    "area_pct": 0.0
+   },
+   {
+    "pid": "029-675-413",
+    "area_pct": 0.0
+   },
+   {
+    "pid": "029-675-359",
+    "area_pct": 0.0
+   },
+   {
+    "pid": "029-675-286",
+    "area_pct": 0.0
+   },
+   {
+    "pid": "029-674-620",
+    "area_pct": 0.9
+   },
+   {
+    "pid": "029-674-573",
+    "area_pct": 1.6
+   }
+  ],
+  "matched_25_of_47_fabric": true,
+  "matched_25_of_42_subdivision_lots": true
+ },
+ "artifacts": {
+  "printed_areas_golden": "eval/goldens/epp50321.printed_areas.fabric_derived.json (interim, NOT blind)",
+  "fabric_snapshot": "corpus/surrey_plr/PLR_7915-EPP50321.fabric.json",
+  "plan_json": "/tmp/epp50321_plan5.json",
+  "faces_geojson": "/tmp/epp50321_faces_final.geojson",
+  "overlay_png": "/tmp/epp50321_overlay_final.png"
+ },
+ "findings": {
+  "identity": "PLR 7915-0005 p11 is the Schedule A for registered plan EPP50321 (47 parcels, McElhanney, Surrey BC)",
+  "capture": "25/47 fabric areas matched (25/42 subdivision lots); the 5 context parcels (Road, Park, large remainders) are not drawn as individual lots",
+  "pose": "rot 92.32 deg ~ 90 deg prior; RMS 2.90 m; partial-overlap limit on consensus",
+  "caveat": "printed-areas golden is fabric-derived (NOT blind) - needs a blind VLM read for proper oracle hygiene; the text layer was too sparse for the grid-read protocol"
+ }
+}

@@ -306,6 +306,42 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 39 — EPP50321 extraction-regime end-to-end: 25/42 subdivision lots matched, Schedule A confirmed
+PLR 7915-0005 p11 (McElhanney, Schedule A, EPP50321) — the 47-parcel
+registered subdivision plan from iter 37's year-scale probe — went
+through the full extraction chain.
+* **Capture:** solid lot lines (no dash disease). First pass at scale
+  1000: 24 faces, 17/47 areas matched. Tuned (scale 2000, min_len 150,
+  bridge_gaps 0.4): 51 faces, **25/47 fabric areas matched** at 10% tol
+  (25/42 subdivision lots — the 5 context parcels are Road/Park/large
+  remainders not drawn as individual lots). Best matches at 0.0% area
+  delta (029-674-662, 029-675-413, 029-675-359, 029-675-286).
+* **Fabric pose:** shape anchor + rot-prior 90 + no-mirror: rot 92.32°,
+  RMS 2.90 m, 2 consensus lots. Partial overlap (capture covers ~60%
+  of fabric — the dense lot core, not the east-side context parcels)
+  limits ICP consensus. Pose is roughly right (rot ~90, no mirror).
+* **Claude vision autopsy:** capture covers the dense numbered-lot core
+  (lots 1-45 along 31A/31B Ave); the east-side context parcels (A/EP
+  35824, REM 22, 80/81) are unreconstructed — expected, as they're not
+  subdivision lots. The 47-vs-25 gap is partly a denominator issue (5
+  context parcels + capture gaps on the periphery).
+* **Caveat (oracle hygiene):** the printed-areas golden is fabric-derived
+  (NOT blind) — the text layer was too sparse for the grid-read protocol
+  (only 10 VLM reads). A proper blind golden needs either a better text-
+  layer position detector or a fabric-guided crop schedule (inverse-
+  transform the fabric rings to page space). Banked as interim.
+* **Finding:** this is the THIRD end-to-end case (after 482 and 0138 p15)
+  and the FIRST sourced from the 7915 year. The extraction regime works
+  (solid lines, registered plan, fabric oracle) but the capture-to-face
+  yield (25/42) is lower than 482's 18/18 — the sheet is denser and the
+  min_len/bridge_gaps tuning is more delicate. The corridor loop was
+  inert (corridor within the existing crop).
+Banked: eval/goldens/epp50321.printed_areas.fabric_derived.json (interim),
+eval/goldens/epp50321.summary.json. Fabric snapshot gitignored.
+Next: the 7913 classify is still running in the background; LMP52538
+(26 parcels) is the next extraction case. The 0125 p16 dash-dot capture
+(14/36) and the blind EPP50321 golden remain as standing work.
+
 ## Iteration 38 — dash-DOUBLE-dot (chain line) detection; 0125 p16 0→11/36 lots; curved-perimeter gap diagnosed
 The 0125 p16 WSP Phase-I proposal drawing (iter 30's drift-regime unblock
 target) uses **ISO chain lines** (dash-double-dot: long·short·short
