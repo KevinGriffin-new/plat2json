@@ -466,6 +466,35 @@ def _period_two_score(values):
     return max(0.0, 1.0 - lag_two)
 
 
+def _period_three_score(values):
+    """Score a dash-DOUBLE-dot (chain/phantom) sequence by lag-3 repeatability.
+
+    The ISO chain line is long·short·short repeating (period 3). Rasterized
+    dots are short dashes, so ink lengths carry the signal: a long dash every
+    third member, with two short dots between. Lag-3 repeatability is the
+    discriminator (lag-2 would flag the long-short and short-short pairs as
+    noisy); the 1:2 long:short count ratio per period is the corroboration.
+    """
+    import numpy as np
+    values = np.asarray(values, float)
+    if len(values) < 6 or np.any(values < 0):
+        return None
+    scale = max(float(np.ptp(values)), 0.1 * float(values.mean()), 1e-9)
+    lag_three = float(np.median(np.abs(values[3:] - values[:-3]))) / scale
+    # bimodal check: long dashes vs dots, with ~2x dots per long
+    med = float(np.median(values))
+    longs = values[values > med * 1.5]
+    shorts = values[values <= med * 1.5]
+    if len(longs) < 2 or len(shorts) < 3:
+        return None
+    ratio = len(shorts) / max(len(longs), 1)
+    if not (1.5 <= ratio <= 3.0):
+        return None
+    if lag_three > 0.35:
+        return None
+    return max(0.0, 1.0 - lag_three)
+
+
 def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
                  shadow_px=70.0, periodic=False):
     """Reconstruct DASHED lines the component filter necessarily drops.
@@ -598,7 +627,9 @@ def dash_trains(bw, line_px, polys, min_members=5, gap_px=90.0, lat_px=6.0,
         if periodic:
             pattern_score = _periodic_member_pattern(lengths)
             gap_score = _period_two_score(blank_gaps)
-            if max(pattern_score or 0.0, gap_score or 0.0) < 0.75:
+            chain_score = _period_three_score(lengths)
+            if max(pattern_score or 0.0, gap_score or 0.0,
+                   chain_score or 0.0) < 0.75:
                 continue
             if blank_gaps and np.percentile(blank_gaps, 90) > gap_px:
                 continue
