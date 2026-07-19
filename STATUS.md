@@ -306,6 +306,44 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 37 — year-scale corpus probe: 7913/7915/7916 added, 5 new registered plans, BCP33476 scale-test flagged
+Extended the Surrey PLR corpus beyond 7914-0100..0145 to three new years
+and the 7914 tail.
+* **Probe results:** 7914 extended 201→292 probed (194 fetched, collapsed
+  at ~0376); 7913 probed 1-250 (188 fetched, still active); 7915 probed
+  1-43 (27 fetched, collapsed at ~0043); 7916 probed 1-15 (12 fetched).
+  Total corpus: 601 probed, 420 fetched (was 201/132).
+* **New registered plans found (plannum + fabric-validated):**
+  - **EPP50321** (47 parcels) — 7915-0005 p11. Best new extraction case.
+  - **EPP49074** (6 parcels) — 7915-0028 p12.
+  - **EPP49261** (6 parcels) — 7915-0033 p10.
+  - **LMP52538** (26 parcels) — 7913-0014 p9.
+  - BCP33476 (254 parcels) and EPP27233 (54 parcels) re-confirmed from
+    7914 (already known from iter 28/35).
+  Total: 6 fabric-validated registered plans (was 2).
+* **Scale-test candidate:** BCP33476 (254 parcels) is flagged by the
+  report, but iter 31 showed the PLR 7914-0142 p15 sheet is a certified
+  rezoning survey (2 blocks), NOT a 254-lot phase plan — the 254 parcels
+  come from the fabric query, not the sheet. The real scale-test prize
+  (a PLR with a 100+ lot SCHEDULE sheet) remains unfound. EPP50321 (47
+  parcels) is the best new extraction case.
+* **Classify/orient still running** (background): 7913 classify at
+  report 18 of ~188, 7914 classify picking up the 0146-0376 tail (11 new
+  reports with site pages found). The 7913 classify will take hours
+  (~188 reports × ~20 pages × ~5s/VLM call). Zero-hit reads routed to
+  fingerprint retrieval (6 total); 1 single-parcel adjudication.
+* **Finding:** the 79YY archive is URL-enumerable and the attrition is
+  honest — 601 probed → 420 fetched → 54 with site-plan pages → 6
+  fabric-validated registered plans. The yield rate (~1.4% of probed
+  reports contain a registered-plan schedule) is low but non-zero;
+  scaling to more years (7912, 7911, ...) is the route to more cases.
+  The 100+ lot scale-test sheet may require a different source (county
+  recorder final plats, not municipal PLRs).
+Next: the 7913 classify will continue in the background; run plannum on
+each batch as it completes. The 0125 p16 dash-dot capture disease
+remains the real drift-regime unblock. EPP50321 (47 parcels) is the
+next extraction case to run end-to-end.
+
 ## Iteration 36 — 0138 p15 end-to-end: fingerprint retrieval to NWP69179, drift-regime pose, capture disease corrected
 PLR 7914-0138 p15 (CitiWest Consulting, MAR/14, project 14-3120) — the
 ~50-lot CitiWest PRELIMINARY LOT LAYOUT flagged in iteration 30 as a
