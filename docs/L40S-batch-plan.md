@@ -230,13 +230,63 @@ For each NCDOT sheet:
   still a useful finding (don't spend on bigger GPUs; invest in prompt
   engineering).
 
-## What this does NOT do
+## Findings (2026-07-19)
 
-- Does not improve capture (0125 p16's 14/36 is a dash_trains disease,
-  not a reading disease).
-- Does not improve pose (the drift regime is a data-scope problem).
-- Does not tune the production 7B directly (the findings *inform* prompt
-  tuning; the tuning itself is a separate step).
+### NVIDIA NIM qwen3.5-397b-a17b — WORKS, rate-limited
+
+The 397B MoE (17B active) on NVIDIA's endpoint is the only model that
+reliably reads individual lot areas from a single list prompt. Tested:
+- EPP50321 p11: 32 lots with varied areas (630-1154 m²) in one call
+- LMP52538 lot count: correctly answered 2 (7B said 5, text layer said 8)
+- 9 blind goldens banked before the endpoint rate-limited
+
+The endpoint (integrate.api.nvidia.com) rate-limits hard after ~20-30
+rapid calls. Text-only calls also time out during the cooldown. Recovery
+time: unknown (did not recover within 30 min). Free developer credits
+may be exhausted or rate-quota based.
+
+### RunPod A100 80GB + Qwen2.5-VL-32B Q4_K_M — DOES NOT WORK for area reading
+
+Built llama.cpp with CUDA (arch 80), downloaded the 32B Q4_K_M (~19 GB),
+served on the A100. Context size issue: model defaults to n_ctx=4096;
+`-c 8192` failed silently (server hung on load); `-c 6144` worked.
+
+The 32B Q4_K_M **hallucinates area values** just like the 7B:
+- Full page at 1600px: 66 lots all at 930.0 m²
+- Half-page crop at 1600px: 22 lots all at 14.9 m²
+- It reads the FIRST lot's area and repeats it for every subsequent lot
+
+This is a model capability limit, not a resolution or context limit.
+The 32B Q4_K_M quantization may degrade reading precision. The 397B
+(a much larger MoE) succeeds because of its larger active parameters,
+not because of the GPU it runs on.
+
+### What the A100 IS useful for
+
+The 32B on the A100 correctly identifies images as subdivision plans
+(YES/NO) and counts lots (the lot-count question works). It's the
+fine-grained area *reading* that fails. The A100 would be useful for:
+- Running the CPU-bound capture + pose pipeline (plat2json + face_check
+  + fabric_compare) in parallel across the corpus
+- Serving the 7B at full resolution (the 7B works on workstation-lewis
+  but is VRAM-limited to 1536px; the A100 has no such limit)
+- But neither justifies the $1.72/hr cost vs the free workstation-lewis
+
+### Conclusions
+
+1. **The NVIDIA 397B endpoint is the right tool for area reading.**
+   Need to solve the rate-limit/credits issue. Google/NVIDIA developer
+   benefits may include more credits.
+2. **The 32B Q4_K_M is not sufficient for area reading.** Don't invest
+   more time in this model for this task. A 72B or the 397B at higher
+   precision (Q8/f16) might work, but the cost/complexity isn't worth
+   it when the 397B endpoint is free.
+3. **The 7B grid protocol (workstation-lewis) remains the production
+   fallback.** Proven on 0138 p15 (36 lots). Slow (~45 min/golden) but
+   free and reliable.
+4. **A local 16 GB GPU (future 5060) would run the 7B at full resolution
+   with --parallel 2**, which would 2-3× the grid protocol throughput.
+   Not a capability change, just a speedup.
 
 ## Sequencing
 
