@@ -1,0 +1,104 @@
+{
+ "plat": {
+  "source": "PLR_7914-0138-00.pdf page 15",
+  "title": "PRELIMINARY LOT LAYOUT",
+  "subject": "SUBDIVISION AT 7736/7766/7788 - 156 STREET, SURREY, BC",
+  "consultant": "CitiWest Consulting Ltd",
+  "project_no": "14-3120",
+  "date": "MAR/14",
+  "document_class": "proposal (drift regime)",
+  "orientation": {
+   "rot_prior": 90,
+   "confidence": "high",
+   "no_mirror": true
+  }
+ },
+ "fingerprint_retrieval": {
+  "route": "area-multiset (no plan number printed)",
+  "bbox_query": "PMBC WFS BBOX around 156 St / 77 Ave, UTM 10N, 1.6km",
+  "n_plans_scored": 167,
+  "winner": "NWP69179",
+  "winner_score": "25/36 proposed areas within 2% (28/36 within 5%)",
+  "runner_up": "NWP77336 (11/36 within 2%)",
+  "fabric_parcels": 66,
+  "site_extent_m": "326 x 192"
+ },
+ "capture": {
+  "first_pass": {
+   "faces": 50,
+   "matched_24_of_36": true,
+   "scale_m2_per_u2": 3.608
+  },
+  "corridor_round": {
+   "faces": 52,
+   "open_lots": 26,
+   "scale_m2_per_u2": 3.679
+  },
+  "dash_patterns": "periodic (0 dash trains reconstructed - proposal is solid lines, not dash-dot)"
+ },
+ "fabric_pose": {
+  "method": "shape anchor (boundary ICP) + rot-prior 90 + no-mirror",
+  "consensus_lots": 4,
+  "rms_m": 2.31,
+  "rotation_deg": 95.02,
+  "note": "drift regime - proposal lotting differs from registered; many fabric lots have no proposal face"
+ },
+ "best_matches": [
+  {
+   "face": 11,
+   "pid": "001-307-703",
+   "lot": 12,
+   "cdist_m": 0.14,
+   "area_pct": -1.84
+  },
+  {
+   "face": 48,
+   "pid": "001-307-819",
+   "lot": 13,
+   "cdist_m": 1.33,
+   "area_pct": 0.03
+  },
+  {
+   "face": 38,
+   "pid": "001-307-762",
+   "lot": 19,
+   "cdist_m": 2.63,
+   "area_pct": 2.66
+  },
+  {
+   "face": 29,
+   "pid": "001-307-789",
+   "lot": 2,
+   "cdist_m": 3.57,
+   "area_pct": -1.5
+  },
+  {
+   "face": 27,
+   "pid": "001-307-924",
+   "lot": 13,
+   "cdist_m": 4.07,
+   "area_pct": 0.58
+  },
+  {
+   "face": 42,
+   "pid": "001-307-843",
+   "lot": 26,
+   "cdist_m": 4.94,
+   "area_pct": 5.81
+  }
+ ],
+ "artifacts": {
+  "printed_areas_golden": "eval/goldens/plr_7914_0138_p15.printed_areas.json",
+  "fabric_snapshot": "corpus/surrey_plr/PLR_7914-0138-00.p15.fabric.NWP69179.json",
+  "bbox_snapshot": "corpus/surrey_plr/PLR_7914-0138-00.p15.fabric_bbox.json",
+  "plan_json": "/tmp/0138_plan2.json",
+  "faces_geojson": "/tmp/0138_faces2.geojson",
+  "overlay_png": "/tmp/0138_overlay.png"
+ },
+ "findings": {
+  "identity": "PLR 7914-0138 p15 is the preliminary layout for registered plan NWP69179 (66 parcels, 156 St / 77 Ave Surrey)",
+  "drift": "proposal 36 lots -> registered 66 parcels: the registration re-cut the site (drift regime confirmed)",
+  "capture_disease": "dash_trains reconstructed 0 lines - the proposal uses solid (not dashed) lot lines on this sheet; the earlier 'dash-dot' diagnosis from iter 30 was based on a different sheet",
+  "open_set": "26 fabric lots with no face - the proposal drawing covers only part of the registered plan, OR capture is incomplete on the periphery"
+ }
+}

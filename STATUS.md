@@ -306,6 +306,49 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 36 — 0138 p15 end-to-end: fingerprint retrieval to NWP69179, drift-regime pose, capture disease corrected
+PLR 7914-0138 p15 (CitiWest Consulting, MAR/14, project 14-3120) — the
+~50-lot CitiWest PRELIMINARY LOT LAYOUT flagged in iteration 30 as a
+drift-regime extraction candidate — went through the full chain.
+* **Fingerprint retrieval identified the registered plan.** No plan number
+  printed -> area-multiset route. Blind VLM read of 36 proposed lot+area
+  pairs (text-layer position detection + single-answer crops + grid
+  interpolation; 36/47 text-layer lot numbers read, 11 missing). PMBC bbox
+  sweep at 156 St / 77 Ave (4473 parcels, 167 plans) scored by area multiset:
+  **NWP69179 25/36 within 2% (28/36 within 5%), next best NWP77336 11/36**.
+  NWP69179 is a 66-parcel registered subdivision at 326×192 m — the
+  registration re-cut the 36-lot proposal, confirming the drift regime.
+* **Capture disease corrected.** The iter-30 "dash-dot capture" diagnosis was
+  wrong for THIS sheet: `--dash-patterns periodic` reconstructed 0 dash trains
+  because the proposal uses SOLID lot lines, not dash-dot. (The dash-dot
+  disease is real on 0125 p16, not here.) Capture at scale 800, ROI
+  0.029-0.727 x 0.060-0.784, rot-aware text masking: 50 faces, **24/36
+  printed areas matched at 8% tol**, scale fit 3.608 m²/u². Corridor round
+  (44 open lots -> 26 open, 52 faces) improved coverage but the drift regime
+  means many fabric lots genuinely have no proposal face.
+* **Fabric pose is drift-regime weak.** Shape anchor + rot-prior 90 +
+  no-mirror: 4 consensus lots, RMS 2.31 m, rot 95.02°. Best per-lot matches:
+  LOT 12 cdist 0.14 m area -1.84%, LOT 13 cdist 1.33 m area +0.03%, LOT 19
+  cdist 2.63 m area +2.66%. 26 fabric lots with no face — the proposal
+  covers only part of the registered plan, and the registration re-lotted
+  the site (the drift regime's defining feature, now confirmed at the
+  per-lot level, not just the pose level as in iteration 25).
+* **Honest status:** this is the SECOND drift-regime end-to-end case (after
+  the Surrey pilot of iter 25), and the first sourced from the free PLR
+  corpus. The fingerprint retrieval works (NWP69179 identified from 167
+  candidates); the capture works (24/36 areas); the pose is the weak link
+  because drift means the truth fits worse than an impostor by construction
+  (iter 25's decisive negative result, now re-confirmed). Document-class
+  priors (rot 90 from street grid, no-mirror from born-digital PDF) keep the
+  pose on the right basin, but per-lot correspondence under drift needs the
+  proposal-vs-registration lot mapping, not a similarity fit.
+* Banked: `eval/goldens/plr_7914_0138_p15.printed_areas.json` (36 lots,
+  blind), `corpus/surrey_plr/PLR_7914-0138-00.p15.fabric.NWP69179.json`
+  (66 parcels), `eval/goldens/plr_7914_0138_p15.summary.json`.
+Next: item 5 (year-scale probe — other 79YY years); the 0125 p16 dash-dot
+capture disease remains the real drift-regime unblock (this sheet's "dash-dot"
+diagnosis was a false attribution).
+
 ## Iteration 35 — gate/pose consumer contract, blind EPP60196 golden, dash-dot capture, and corpus expansion
 * **BCP33476 identity is adjudicated, not merely closed.** Fixed-scale,
   no-mirror pose against ParcelMap BC passes at rotation 0.0 degrees,

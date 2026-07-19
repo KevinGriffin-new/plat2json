@@ -1,0 +1,173 @@
+{
+ "parcels": [
+  {
+   "id": "LOT 1",
+   "area": 433
+  },
+  {
+   "id": "LOT 2",
+   "area": 431
+  },
+  {
+   "id": "LOT 3",
+   "area": 406
+  },
+  {
+   "id": "LOT 4",
+   "area": 484
+  },
+  {
+   "id": "LOT 8",
+   "area": 465
+  },
+  {
+   "id": "LOT 10",
+   "area": 518
+  },
+  {
+   "id": "LOT 12",
+   "area": 518
+  },
+  {
+   "id": "LOT 13",
+   "area": 431
+  },
+  {
+   "id": "LOT 14",
+   "area": 499
+  },
+  {
+   "id": "LOT 15",
+   "area": 485
+  },
+  {
+   "id": "LOT 16",
+   "area": 431
+  },
+  {
+   "id": "LOT 17",
+   "area": 465
+  },
+  {
+   "id": "LOT 18",
+   "area": 502.7
+  },
+  {
+   "id": "LOT 19",
+   "area": 445
+  },
+  {
+   "id": "LOT 20",
+   "area": 433
+  },
+  {
+   "id": "LOT 21",
+   "area": 431
+  },
+  {
+   "id": "LOT 22",
+   "area": 430
+  },
+  {
+   "id": "LOT 23",
+   "area": 431
+  },
+  {
+   "id": "LOT 24",
+   "area": 414
+  },
+  {
+   "id": "LOT 25",
+   "area": 414
+  },
+  {
+   "id": "LOT 26",
+   "area": 414
+  },
+  {
+   "id": "LOT 27",
+   "area": 430
+  },
+  {
+   "id": "LOT 28",
+   "area": 431
+  },
+  {
+   "id": "LOT 29",
+   "area": 433
+  },
+  {
+   "id": "LOT 30",
+   "area": 428
+  },
+  {
+   "id": "LOT 31",
+   "area": 414
+  },
+  {
+   "id": "LOT 34",
+   "area": 414
+  },
+  {
+   "id": "LOT 35",
+   "area": 465
+  },
+  {
+   "id": "LOT 36",
+   "area": 465
+  },
+  {
+   "id": "LOT 38",
+   "area": 485.0
+  },
+  {
+   "id": "LOT 39",
+   "area": 465.0
+  },
+  {
+   "id": "LOT 41",
+   "area": 501
+  },
+  {
+   "id": "LOT 42",
+   "area": 484
+  },
+  {
+   "id": "LOT 43",
+   "area": 484
+  },
+  {
+   "id": "LOT 45",
+   "area": 464
+  },
+  {
+   "id": "LOT 46",
+   "area": 464
+  }
+ ],
+ "_provenance": {
+  "source": "PLR_7914-0138-00.pdf page 15 (zero-based index 15)",
+  "title": "PRELIMINARY LOT LAYOUT",
+  "subject": "SUBDIVISION AT 7736/7766/7788 - 156 STREET, SURREY, BC",
+  "consultant": "CitiWest Consulting Ltd (Fleetwood Park Joint Venture)",
+  "project_no": "14-3120",
+  "date": "MAR/14",
+  "reader": "Qwen2.5-VL-7B on workstation-lewis:8080",
+  "protocol": "text-layer position detection + VLM single-answer crops + grid interpolation",
+  "n_lots_read": 36,
+  "lots_missing_1_to_47": [
+   5,
+   6,
+   7,
+   9,
+   11,
+   32,
+   33,
+   37,
+   40,
+   44,
+   47
+  ],
+  "note": "Preliminary (proposal) drawing - drift regime. Areas are PROPOSED, not registered."
+ }
+}
