@@ -1,0 +1,25 @@
+{
+ "parcels": [
+  {
+   "id": "LOT 1",
+   "area": 2346.0
+  },
+  {
+   "id": "LOT 2",
+   "area": 931.0
+  },
+  {
+   "id": "LOT 3",
+   "area": 838.0
+  }
+ ],
+ "_provenance": {
+  "source": "PLR_7915-0002-00.pdf",
+  "reader": "qwen3.5-397b-a17b via NVIDIA NIM",
+  "protocol": "single list prompt per page (no grid crops)",
+  "page_lot_counts": {
+   "8": 3
+  },
+  "n_lots": 3
+ }
+}

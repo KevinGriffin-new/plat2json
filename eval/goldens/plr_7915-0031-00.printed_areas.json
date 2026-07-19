@@ -1,0 +1,50 @@
+{
+ "parcels": [
+  {
+   "id": "LOT 1",
+   "area": 776.7
+  },
+  {
+   "id": "LOT 2",
+   "area": 752.2
+  },
+  {
+   "id": "LOT 3",
+   "area": 103.7
+  },
+  {
+   "id": "LOT 4",
+   "area": 100.2
+  },
+  {
+   "id": "LOT 5",
+   "area": 802.6
+  },
+  {
+   "id": "LOT 6",
+   "area": 1347.8
+  },
+  {
+   "id": "LOT 7",
+   "area": 420.5
+  },
+  {
+   "id": "LOT 8",
+   "area": 615.5
+  },
+  {
+   "id": "LOT 9",
+   "area": 731.9
+  }
+ ],
+ "_provenance": {
+  "source": "PLR_7915-0031-00.pdf",
+  "reader": "qwen3.5-397b-a17b via NVIDIA NIM",
+  "protocol": "single list prompt per page (no grid crops)",
+  "page_lot_counts": {
+   "14": 1,
+   "37": 0
+  },
+  "n_lots": 9
+ }
+}
