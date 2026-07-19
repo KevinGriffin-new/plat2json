@@ -306,6 +306,45 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 38 — dash-DOUBLE-dot (chain line) detection; 0125 p16 0→11/36 lots; curved-perimeter gap diagnosed
+The 0125 p16 WSP Phase-I proposal drawing (iter 30's drift-regime unblock
+target) uses **ISO chain lines** (dash-double-dot: long·short·short
+repeating, period 3) for proposed lot boundaries — not the dash-dot
+(period 2) the existing `--dash-patterns periodic` detector was built for.
+Measured off the raster @200dpi (Kevin's direct pixel measurement): dash
+~17px, dot ~4px, gap ~2px, period ~31px.
+* **`_period_three_score` added** (plat2json.py): lag-3 repeatability +
+  1:2 long:short count ratio per period. Wired into the periodic gate
+  alongside the existing `_period_two_score` (dash-dot) and
+  `_periodic_member_pattern` (bimodal). 25/25 tests pass, including new
+  `test_chain_line_passes_lag_three_gate` (verifies dash-double-dot
+  passes; dash-dot/uniform/irregular fail).
+* **0125 p16 result: 0 → 11/36 lots matched** at 8% tol. dash_trains
+  reconstructed 49 chain lines (was 0); face_check 20 → 29 faces (25
+  ≥ 30 u²); printed-area gate 0 → 11/36. Corridor round → 12/36 (LOT
+  2 1.0%, LOT 4 0.2%, LOT 7 0.0%, LOT 9 0.0%, LOT 33 0.0%, LOT 34 4.9%).
+  Not yet the 25/36 acceptance threshold but the mechanism is proven.
+* **Curved-perimeter gap diagnosed (the remaining 24 lots).** Claude
+  vision autopsy (claude CLI, logged in for this session): the 12
+  matched lots are interior lots bounded by SOLID party lines; the 24
+  missing lots are bounded on one side by the chain-line PERIMETER
+  (block outlines, ROW dedication, R=20/27/40 street returns). The
+  chain dashes (~25px @ 300dpi) are below min_len (~202px), so only
+  dash_trains-reconstructed lines survive — and dash_trains only keeps
+  STRAIGHT trains (RANSAC straight-line fit). The curved perimeter
+  chain lines are rejected. Fix: extend dash_trains to accept gently-
+  curved trains (arc-fit instead of straight-line RANSAC), or lower
+  min_len for chain-detected members.
+* **Capture disease taxonomy updated:** the iter-30 "dash-dot capture"
+  diagnosis was right that 0125 p16 has a dash disease, but the pattern
+  is dash-DOUBLE-dot (chain), not dash-dot. And the real blocker is the
+  CURVED perimeter, not the straight interior lines (which the new
+  detector handles). This is a new capture-disease entry: "curved
+  chain-line perimeter drops under straight-only dash_trains."
+Next: extend dash_trains for curved trains (the 0125 p16 unblock); or
+run EPP50321 (47 parcels, extraction regime) as the next end-to-end
+case while the curve work waits.
+
 ## Iteration 37 — year-scale corpus probe: 7913/7915/7916 added, 5 new registered plans, BCP33476 scale-test flagged
 Extended the Surrey PLR corpus beyond 7914-0100..0145 to three new years
 and the 7914 tail.
