@@ -306,6 +306,38 @@ Goldens banked: example_plan.printed_areas.json (36 lots, m2, self-checked
 against printed dimensions), example_plan.fabric.utm26910.json (EPP46435
 snapshot + identification provenance).
 
+## Iteration 40 — LMP52538 single-parcel adjudication: drift confirmed, routing misrouted
+PLR 7913-0014 p9 (Hub Engineering, June 2013, "2 Lot Layout" at 15095-68
+Ave) — the 26-parcel case from iter 37's probe — turned out to be a
+SINGLE-PARCEL ADJUDICATION case, not an extraction-queue case.
+* **The sheet is a 2-lot proposal** (Lot 1: 1024 m², Lot 2: 756 m²),
+  not a 26-lot subdivision. Claude vision autopsy confirmed: the two
+  subject lots are a small pair at the right edge; the rest of the sheet
+  is context (8 "FUT LOT" strips + adjacent-plan reference lots 13-18).
+* **The fabric (LMP52538, 26 parcels 525-721 m²) reflects a LATER
+  re-subdivision.** The 2013 proposal's 2 lots (1024/756 m²) no longer
+  exist as registered parcels. This is the drift regime, confirmed.
+* **Capture:** 17 faces, 6/26 areas matched (the 6 matches are context
+  parcels that happen to align by area). Pose FAILED (0 consensus) —
+  the proposal lotting has no geometric correspondence to the current
+  fabric.
+* **Routing bug found:** `plr_sweep` routed this as "extraction-queue"
+  because the fabric has 26 parcels (≥2), but the actual proposal
+  creates only 2 lots. The routing logic uses the FABRIC parcel count,
+  not the SHEET's lot count. Fix: route by the VLM classifier's lot
+  count or the text-layer lot count, not the fabric count. A 2-lot
+  proposal with a 26-parcel fabric is single-parcel adjudication, not
+  extraction.
+* **Finding:** this is the fourth end-to-end case and the first to
+  expose the routing bug. The drift regime (proposal → later
+  re-subdivision) is common in Surrey's older PLR corpus — the 7913
+  year (2013) is more drift-prone than 7914/7915 because the sites have
+  had more time to be re-developed.
+Banked: eval/goldens/lmp52538.summary.json. Fabric snapshot gitignored.
+Next: fix the plr_sweep routing (use sheet lot count, not fabric count);
+the 7913 classify is still running; EPP49074/EPP49261 (6 parcels each)
+are the remaining extraction cases.
+
 ## Iteration 39 — EPP50321 extraction-regime end-to-end: 25/42 subdivision lots matched, Schedule A confirmed
 PLR 7915-0005 p11 (McElhanney, Schedule A, EPP50321) — the 47-parcel
 registered subdivision plan from iter 37's year-scale probe — went

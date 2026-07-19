@@ -1,0 +1,40 @@
+{
+ "plat": {
+  "source": "PLR_7913-0014-00.pdf page 9",
+  "title": "2 Lot Layout (Hub Engineering, June 2013)",
+  "subject": "15095 - 68 Avenue, Surrey BC",
+  "document_class": "proposal (drift regime - 2 lots vs 26-parcel current fabric)",
+  "orientation": {
+   "rot_prior": 0,
+   "confidence": "none",
+   "no_mirror": true
+  }
+ },
+ "fabric": {
+  "plan": "LMP52538",
+  "parcels": 26,
+  "subject_lots": 2,
+  "site_extent_m": "191x103",
+  "note": "fabric reflects a LATER re-subdivision (26 parcels 525-721 m2); the 2013 proposal created 2 lots (1024/756 m2) that no longer exist as registered parcels"
+ },
+ "capture": {
+  "faces": 17,
+  "matched_6_of_26": true,
+  "scale_m2_per_u2": 0.876,
+  "note": "solid + dashed lines; capture covers the sheet including the 2 subject lots and context future-lot strips"
+ },
+ "fabric_pose": {
+  "status": "FAILED",
+  "consensus_lots": 0,
+  "reason": "drift regime - proposal lotting (2 large lots) has no geometric correspondence to current fabric (26 small lots); the site was re-subdivided after LMP52538"
+ },
+ "findings": {
+  "document_class": "This is a SINGLE-PARCEL ADJUDICATION case, not an extraction-queue case. The plr_sweep routing (based on fabric parcel count) misrouted it as 'extraction-queue' because the fabric has 26 parcels, but the actual proposal creates only 2 lots. The routing logic should use the SHEET's lot count (from the VLM classifier or the text layer), not the fabric count.",
+  "drift": "LMP52538 (2013, 2 lots) -> later re-subdivision (26 parcels, 525-721 m2 each). The proposal's 2 lots (1024/756 m2) are gone.",
+  "capture": "17 faces, 6/26 areas matched (the 6 matches are context parcels that happen to align); pose failed (0 consensus) because the lotting differs entirely."
+ },
+ "artifacts": {
+  "fabric_snapshot": "corpus/surrey_plr/PLR_7913-0014-00.p9.fabric.LMP52538.json",
+  "plan_json": "/tmp/lmp_plan.json"
+ }
+}
