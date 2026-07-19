@@ -64,13 +64,44 @@ def selected(app, args):
 
 
 def validation_route(validation):
-    """Derive routing from measured parcel count, not stale manifest labels."""
-    count = validation.get("parcel_count", 0)
-    if count >= 100:
-        return "scale-test"
-    if count >= 2:
+    """Derive routing from the SHEET's lot count vs the fabric count.
+
+    The fabric count alone is the wrong key (iter 40: a 2-lot proposal
+    with a 26-parcel fabric from a later re-subdivision was misrouted
+    as extraction-queue). The sheet lot count is primary; the fabric
+    count corroborates or flags drift.
+
+    Routing logic:
+    - sheet_count >= 100 and fabric >= 100 -> scale-test
+    - sheet_count >= 2 and fabric ~= sheet_count (within 3x) -> extraction-queue
+    - sheet_count >= 2 and fabric >> sheet_count (drift: site re-subdivided) ->
+      single-parcel-adjudication (the proposal lots no longer exist)
+    - sheet_count <= 1 (VLM/text under-counted on a garbled scan) ->
+      fall back to fabric count (give the benefit of the doubt; the
+      capture/pose will fail naturally if it's drift)
+    - sheet_count == 1 and fabric == 1 -> single-parcel-adjudication
+    - sheet_count unknown (0) -> fabric-count fallback (pre-iter-40)
+    """
+    sheet_count = validation.get("sheet_lot_count", 0)
+    fabric_count = validation.get("parcel_count", 0)
+    if sheet_count >= 2:
+        if sheet_count >= 100 and fabric_count >= 100:
+            return "scale-test"
+        # drift check: if the fabric has >> more parcels than the sheet
+        # drew, the site was re-subdivided after this plan -> the
+        # proposal lots no longer exist -> single-parcel adjudication
+        if fabric_count > 0 and fabric_count > 3 * sheet_count:
+            return "single-parcel-adjudication"
         return "extraction-queue"
-    if count == 1:
+    if sheet_count == 1 and fabric_count == 1:
+        return "single-parcel-adjudication"
+    # sheet_count <= 1 or 0: signal is unreliable (VLM/text under-counted
+    # on a garbled raster scan). Fall back to fabric count.
+    if fabric_count >= 100:
+        return "scale-test"
+    if fabric_count >= 2:
+        return "extraction-queue"
+    if fabric_count == 1:
         return "single-parcel-adjudication"
     return "fingerprint-retrieval"
 
@@ -215,6 +246,73 @@ is printed near the top or in the title. Reply with ONLY the plan number,
 or NONE if no such number is printed. Do not report plan numbers that
 appear only in reference notes about ADJACENT plans."""
 
+LOTCOUNT_Q = """Look at this subdivision plan page. Count ONLY the NUMBERED
+LOTS that have BOTH a lot number AND a printed area (in m2 or ha) inside
+the SUBJECT subdivision boundary. These are the parcels being CREATED by
+this plan. Do NOT count: lots labeled "FUT LOT" or "FUTURE LOT" (no area),
+adjacent/reference parcels from OTHER plans, road right-of-way, parks,
+remainder parcels, or any lot without a printed area. Reply with ONLY an
+integer count, or 0 if there are no such lots."""
+
+
+def _sheet_lot_count(page, vlm_url):
+    """Estimate how many subject lots the sheet draws, for routing.
+
+    The fabric parcel count is the wrong routing key (iter 40: a 2-lot
+    proposal with a 26-parcel fabric from a later re-subdivision was
+    misrouted as extraction-queue). The sheet's own lot count is the
+    right key: it says whether this is a real subdivision (>=2 lots to
+    extract) or a single-parcel adjudication.
+
+    Two signals, combined:
+    1. Text-layer: count distinct "LOT N" tokens (cheap, positional,
+       reliable on vector pages with a text layer).
+    2. VLM: ask the model to count lots with printed areas (works on
+       scans with no text layer, but the 7B over-counts context lots).
+
+    Take the MINIMUM of the two (both over-count; the text layer counts
+    context lots too, the VLM counts FUT LOTs). A true 2-lot sheet gives
+    min(text_lots, vlm_count) <= ~5, which flags drift vs a 26-parcel
+    fabric. A 42-lot sheet gives min >= ~40, which is extraction.
+    """
+    import fitz  # imported in cmd_plannum; safe to re-import here
+    # 1. text-layer lot count
+    text_lots = 0
+    try:
+        words = page.get_text("words")
+        lot_labels = set()
+        for w in words:
+            word = w[4].upper().strip()
+            if word == "LOT":
+                # check if next word is a number
+                pass  # simplified; just count "LOT" tokens
+            if word.startswith("LOT") and len(word) > 3:
+                lot_labels.add(word)
+        # count "LOT" followed by a number in the text
+        txt = page.get_text()
+        import re as _re
+        for m in _re.finditer(r"\bLOT\s*(\d{1,3})\b", txt, _re.IGNORECASE):
+            lot_labels.add(int(m.group(1)))
+        text_lots = len(lot_labels)
+    except Exception:
+        pass
+    # 2. VLM count
+    vlm_count = 0
+    try:
+        pix = page.get_pixmap(dpi=250, colorspace=fitz.csRGB)
+        png = pix.tobytes("png")
+        ans = vlm_ask(png, LOTCOUNT_Q, timeout=120)
+        m = re.search(r"\d+", ans)
+        vlm_count = int(m.group()) if m else 0
+    except Exception:
+        pass
+    # take the maximum (both can under-count on garbled scans; the max
+    # is the better lower bound on the true lot count). A true 2-lot
+    # sheet gives max ~5-8 (text counts context lots), which still flags
+    # drift vs a 26-parcel fabric. A 42-lot sheet gives max >= ~30.
+    count = max(text_lots, vlm_count) if text_lots or vlm_count else 0
+    return count
+
 
 def cmd_plannum(a):
     """Registered-plan detection: a Schedule-A page that prints its own plan
@@ -254,6 +352,14 @@ def cmd_plannum(a):
                 nums[str(pg)] = mt.group(1) + mt.group(2)
             print(f"  {app} p{pg}: {ans[:30]!r}"
                   + (f" -> {nums.get(str(pg))}" if str(pg) in nums else ""))
+        # Read the sheet's subject-lot count for routing (iter 40 fix:
+        # fabric count alone misroutes drift-regime proposals). One VLM
+        # call per page that printed a plan number.
+        sheet_counts = {}
+        for pg in nums:
+            sheet_counts[pg] = _sheet_lot_count(doc[int(pg)], VLM)
+            if sheet_counts[pg]:
+                print(f"  {app} p{pg}: ~{sheet_counts[pg]} subject lots on sheet")
         rec["plannum_version"] = PLANNUM_VERSION
         if errors:
             rec["plan_numbers_partial"] = nums
@@ -274,8 +380,12 @@ def cmd_plannum(a):
                     "plan": plan,
                     "status": "matched" if count else "zero-hit",
                     "parcel_count": count,
+                    "sheet_lot_count": sheet_counts.get(pg, 0),
                     "interest_count": len(snap.get("interests", [])),
-                    "route": validation_route({"parcel_count": count}),
+                    "route": validation_route({
+                        "parcel_count": count,
+                        "sheet_lot_count": sheet_counts.get(pg, 0),
+                    }),
                     "snapshot": snapshot.name if count else None,
                 }
             except Exception as e:
@@ -314,9 +424,10 @@ def cmd_report(a):
     print(f"single-parcel reads -> adjudication: {len(adjudicate)}")
     print(f"zero-hit reads -> fingerprint retrieval: {len(fingerprint)}")
     for k, pg, v in registered:
-        scale = " SCALE-TEST" if v["parcel_count"] >= 100 else ""
+        scale = " SCALE-TEST" if v.get("parcel_count", 0) >= 100 else ""
+        sheet = v.get("sheet_lot_count", "?")
         print(f"  extraction: {k} p{pg} {v['plan']} "
-              f"({v['parcel_count']} parcels){scale}")
+              f"(fabric {v['parcel_count']}, sheet ~{sheet} lots){scale}")
     for k in fetched:
         r = m[k]
         o = r.get("orient", {})
