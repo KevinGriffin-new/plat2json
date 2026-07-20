@@ -9,7 +9,8 @@
   ],
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0100-00"
  },
  "7914-0101-00": {
   "status": "http-404",
@@ -28,7 +29,8 @@
   "n_pages": 22,
   "site_pages": [],
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0103-00"
  },
  "7914-0104-00": {
   "status": "http-404",
@@ -42,7 +44,8 @@
   "n_pages": 19,
   "site_pages": [],
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0105-00"
  },
  "7914-0106-00": {
   "status": "http-404",
@@ -69,7 +72,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Hub Engineering"
  },
  "7914-0108-00": {
   "status": "fetched",
@@ -78,7 +82,8 @@
   "n_pages": 13,
   "site_pages": [],
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0108-00"
  },
  "7914-0109-00": {
   "status": "fetched",
@@ -100,7 +105,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0109-00"
  },
  "7914-0110-00": {
   "status": "fetched",
@@ -119,7 +125,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0110-00"
  },
  "7914-0111-00": {
   "status": "http-404",
@@ -133,7 +140,8 @@
   "n_pages": 20,
   "site_pages": [],
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0112-00"
  },
  "7914-0113-00": {
   "status": "fetched",
@@ -142,7 +150,8 @@
   "n_pages": 16,
   "site_pages": [],
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0113-00"
  },
  "7914-0114-00": {
   "status": "http-404",
@@ -159,7 +168,8 @@
   ],
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0115-00"
  },
  "7914-0116-00": {
   "status": "fetched",
@@ -168,7 +178,8 @@
   "site_pages": [],
   "n_pages": 12,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0116-00"
  },
  "7914-0117-00": {
   "status": "fetched",
@@ -190,7 +201,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0118-00": {
   "status": "fetched",
@@ -215,7 +227,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Hub Engineering"
  },
  "7914-0119-00": {
   "status": "fetched",
@@ -235,7 +248,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0119-00"
  },
  "7914-0120-00": {
   "status": "http-404",
@@ -260,7 +274,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0121-00"
  },
  "7914-0122-00": {
   "status": "fetched",
@@ -269,7 +284,8 @@
   "site_pages": [],
   "n_pages": 17,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0122-00"
  },
  "7914-0123-00": {
   "status": "fetched",
@@ -278,7 +294,8 @@
   "site_pages": [],
   "n_pages": 15,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0123-00"
  },
  "7914-0124-00": {
   "status": "http-404",
@@ -321,7 +338,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0126-00": {
   "status": "fetched",
@@ -333,7 +351,8 @@
   "n_pages": 18,
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0126-00"
  },
  "7914-0127-00": {
   "status": "fetched",
@@ -342,7 +361,8 @@
   "site_pages": [],
   "n_pages": 13,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0127-00"
  },
  "7914-0128-00": {
   "status": "http-404",
@@ -356,7 +376,8 @@
   "site_pages": [],
   "n_pages": 17,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0129-00"
  },
  "7914-0130-00": {
   "status": "fetched",
@@ -365,7 +386,8 @@
   "site_pages": [],
   "n_pages": 21,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0130-00"
  },
  "7914-0131-00": {
   "status": "fetched",
@@ -374,7 +396,8 @@
   "site_pages": [],
   "n_pages": 15,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0131-00"
  },
  "7914-0132-00": {
   "status": "http-404",
@@ -388,7 +411,8 @@
   "site_pages": [],
   "n_pages": 14,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0133-00"
  },
  "7914-0134-00": {
   "status": "http-404",
@@ -407,7 +431,8 @@
   "site_pages": [],
   "n_pages": 45,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0136-00"
  },
  "7914-0137-00": {
   "status": "fetched",
@@ -427,7 +452,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0137-00"
  },
  "7914-0138-00": {
   "status": "fetched",
@@ -451,7 +477,8 @@
   },
   "classify_version": 2,
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0139-00": {
   "status": "fetched",
@@ -460,7 +487,8 @@
   "site_pages": [],
   "n_pages": 14,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0139-00"
  },
  "7914-0140-00": {
   "status": "fetched",
@@ -469,7 +497,8 @@
   "site_pages": [],
   "n_pages": 12,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0140-00"
  },
  "7914-0141-00": {
   "status": "http-404",
@@ -501,7 +530,8 @@
   "dev_type_evidence": [
    "townhouses"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Property of Aplin & Martin Consultants"
  },
  "7914-0143-00": {
   "status": "fetched",
@@ -510,7 +540,8 @@
   "site_pages": [],
   "n_pages": 12,
   "classify_version": 2,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0143-00"
  },
  "7914-0144-00": {
   "status": "http-404",
@@ -529,7 +560,8 @@
   "n_pages": 18,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0146-00"
  },
  "7914-0147-00": {
   "status": "fetched",
@@ -638,7 +670,8 @@
    }
   },
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0147-00"
  },
  "7914-0148-00": {
   "status": "fetched",
@@ -647,7 +680,8 @@
   "n_pages": 21,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0148-00"
  },
  "7914-0149-00": {
   "status": "http-404",
@@ -666,7 +700,8 @@
   "n_pages": 14,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0151-00"
  },
  "7914-0152-00": {
   "status": "fetched",
@@ -717,7 +752,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0152-00"
  },
  "7914-0153-00": {
   "status": "fetched",
@@ -726,7 +762,8 @@
   "n_pages": 29,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0153-00"
  },
  "7914-0154-00": {
   "status": "http-404",
@@ -801,7 +838,8 @@
    }
   },
   "dev_type": "single-family",
-  "lifecycle": "built"
+  "lifecycle": "built",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0156-00": {
   "status": "fetched",
@@ -810,7 +848,8 @@
   "n_pages": 22,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0156-00"
  },
  "7914-0157-00": {
   "status": "fetched",
@@ -819,7 +858,8 @@
   "n_pages": 16,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0157-00"
  },
  "7914-0158-00": {
   "status": "fetched",
@@ -871,7 +911,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0159-00": {
   "status": "fetched",
@@ -923,7 +964,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0159-00"
  },
  "7914-0160-00": {
   "status": "http-404",
@@ -963,7 +1005,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0165-00"
  },
  "7914-0166-00": {
   "status": "fetched",
@@ -1004,7 +1047,8 @@
    "confidence": "none"
   },
   "dev_type": "single-family",
-  "lifecycle": "built"
+  "lifecycle": "built",
+  "firm": "unknown-7914-0166-00"
  },
  "7914-0167-00": {
   "status": "fetched",
@@ -1032,7 +1076,8 @@
    }
   },
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0167-00"
  },
  "7914-0168-00": {
   "status": "fetched",
@@ -1051,7 +1096,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0168-00"
  },
  "7914-0169-00": {
   "status": "fetched",
@@ -1060,7 +1106,8 @@
   "n_pages": 15,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0169-00"
  },
  "7914-0170-00": {
   "status": "fetched",
@@ -1072,7 +1119,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0170-00"
  },
  "7914-0171-00": {
   "status": "fetched",
@@ -1081,7 +1129,8 @@
   "n_pages": 11,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0171-00"
  },
  "7914-0172-00": {
   "status": "fetched",
@@ -1090,7 +1139,8 @@
   "n_pages": 14,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0172-00"
  },
  "7914-0173-00": {
   "status": "http-404",
@@ -1104,7 +1154,8 @@
   "n_pages": 28,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0174-00"
  },
  "7914-0175-00": {
   "status": "http-404",
@@ -1133,7 +1184,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "J. C. Tam and Associates"
  },
  "7914-0178-00": {
   "status": "fetched",
@@ -1151,7 +1203,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0178-00"
  },
  "7914-0179-00": {
   "status": "fetched",
@@ -1160,7 +1213,8 @@
   "n_pages": 19,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0179-00"
  },
  "7914-0180-00": {
   "status": "fetched",
@@ -1169,7 +1223,8 @@
   "n_pages": 13,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0180-00"
  },
  "7914-0181-00": {
   "status": "fetched",
@@ -1178,7 +1233,8 @@
   "n_pages": 11,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0181-00"
  },
  "7914-0182-00": {
   "status": "http-404",
@@ -1192,7 +1248,8 @@
   "n_pages": 17,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0183-00"
  },
  "7914-0184-00": {
   "status": "fetched",
@@ -1201,7 +1258,8 @@
   "n_pages": 23,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0184-00"
  },
  "7914-0185-00": {
   "status": "http-404",
@@ -1215,7 +1273,8 @@
   "n_pages": 15,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0186-00"
  },
  "7914-0187-00": {
   "status": "http-404",
@@ -1229,7 +1288,8 @@
   "n_pages": 16,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0188-00"
  },
  "7914-0189-00": {
   "status": "http-404",
@@ -1252,7 +1312,8 @@
   "dev_type_evidence": [
    "townhouse"
   ],
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "Hub Engineering"
  },
  "7914-0191-00": {
   "status": "http-404",
@@ -1276,7 +1337,8 @@
   "n_pages": 31,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0194-00"
  },
  "7914-0195-00": {
   "status": "fetched",
@@ -1285,7 +1347,8 @@
   "n_pages": 12,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0195-00"
  },
  "7914-0196-00": {
   "status": "http-404",
@@ -1299,7 +1362,8 @@
   "n_pages": 12,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0197-00"
  },
  "7914-0198-00": {
   "status": "fetched",
@@ -1313,7 +1377,8 @@
    13
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Onderwater Land Surveying"
  },
  "7914-0199-00": {
   "status": "fetched",
@@ -1322,7 +1387,8 @@
   "n_pages": 21,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0199-00"
  },
  "7914-0200-00": {
   "status": "fetched",
@@ -1335,7 +1401,8 @@
    9
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0200-00"
  },
  "7914-0201-00": {
   "status": "http-404",
@@ -1355,7 +1422,8 @@
    23
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0202-00"
  },
  "7914-0203-00": {
   "status": "fetched",
@@ -1368,7 +1436,8 @@
    24
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0203-00"
  },
  "7914-0204-00": {
   "status": "fetched",
@@ -1380,7 +1449,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0204-00"
  },
  "7914-0205-00": {
   "status": "fetched",
@@ -1389,7 +1459,8 @@
   "n_pages": 19,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0205-00"
  },
  "7914-0206-00": {
   "status": "http-404",
@@ -1411,7 +1482,8 @@
   "dev_type_evidence": [
    "townhouse"
   ],
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0208-00": {
   "status": "fetched",
@@ -1434,7 +1506,8 @@
   "dev_type_evidence": [
    "townhouses"
   ],
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0208-00"
  },
  "7914-0209-00": {
   "status": "fetched",
@@ -1446,7 +1519,8 @@
    13
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0209-00"
  },
  "7914-0210-00": {
   "status": "fetched",
@@ -1455,7 +1529,8 @@
   "n_pages": 20,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0210-00"
  },
  "7914-0211-00": {
   "status": "fetched",
@@ -1464,7 +1539,8 @@
   "n_pages": 22,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0211-00"
  },
  "7914-0212-00": {
   "status": "fetched",
@@ -1473,7 +1549,8 @@
   "n_pages": 12,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0212-00"
  },
  "7914-0213-00": {
   "status": "fetched",
@@ -1490,7 +1567,8 @@
    82
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0213-00"
  },
  "7914-0214-00": {
   "status": "fetched",
@@ -1502,7 +1580,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0214-00"
  },
  "7914-0215-00": {
   "status": "http-404",
@@ -1539,7 +1618,8 @@
    18
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0220-00"
  },
  "7914-0221-00": {
   "status": "fetched",
@@ -1551,7 +1631,8 @@
    23
   ],
   "dev_type": "single-family",
-  "lifecycle": "approved"
+  "lifecycle": "approved",
+  "firm": "unknown-7914-0221-00"
  },
  "7914-0222-00": {
   "status": "http-404",
@@ -1581,7 +1662,8 @@
    27
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0225-00"
  },
  "7914-0226-00": {
   "status": "http-404",
@@ -1595,7 +1677,8 @@
   "n_pages": 17,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0227-00"
  },
  "7914-0228-00": {
   "status": "fetched",
@@ -1607,7 +1690,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0228-00"
  },
  "7914-0229-00": {
   "status": "http-404",
@@ -1626,7 +1710,8 @@
   "n_pages": 95,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0231-00"
  },
  "7914-0232-00": {
   "status": "fetched",
@@ -1639,7 +1724,8 @@
    12
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0232-00"
  },
  "7914-0233-00": {
   "status": "fetched",
@@ -1651,7 +1737,8 @@
    10
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0233-00"
  },
  "7914-0234-00": {
   "status": "fetched",
@@ -1663,7 +1750,8 @@
    14
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Hub Engineering"
  },
  "7914-0235-00": {
   "status": "http-404",
@@ -1682,7 +1770,8 @@
   "n_pages": 22,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0237-00"
  },
  "7914-0238-00": {
   "status": "http-404",
@@ -1701,7 +1790,8 @@
   "n_pages": 13,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0240-00"
  },
  "7914-0241-00": {
   "status": "fetched",
@@ -1710,7 +1800,8 @@
   "n_pages": 80,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0241-00"
  },
  "7914-0242-00": {
   "status": "fetched",
@@ -1723,7 +1814,8 @@
    13
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0242-00"
  },
  "7914-0243-00": {
   "status": "fetched",
@@ -1738,7 +1830,8 @@
    22
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "Property of Aplin & Martin Consultants"
  },
  "7914-0244-00": {
   "status": "http-404",
@@ -1760,7 +1853,8 @@
   "dev_type_evidence": [
    "townhouse"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0245-00"
  },
  "7914-0246-00": {
   "status": "fetched",
@@ -1769,7 +1863,8 @@
   "n_pages": 19,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0246-00"
  },
  "7914-0247-00": {
   "status": "http-404",
@@ -1788,7 +1883,8 @@
    10
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0202-00"
  },
  "7914-0249-00": {
   "status": "fetched",
@@ -1804,7 +1900,8 @@
    11
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0249-00"
  },
  "7914-0250-00": {
   "status": "http-404",
@@ -1829,7 +1926,8 @@
    21
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0252-00"
  },
  "7914-0253-00": {
   "status": "fetched",
@@ -1848,7 +1946,8 @@
   "dev_type_evidence": [
    "townhouse"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0254-00": {
   "status": "fetched",
@@ -1857,7 +1956,8 @@
   "n_pages": 16,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0254-00"
  },
  "7914-0255-00": {
   "status": "fetched",
@@ -1877,7 +1977,8 @@
    72
   ],
   "dev_type": "single-family",
-  "lifecycle": "third-reading"
+  "lifecycle": "third-reading",
+  "firm": "unknown-7914-0255-00"
  },
  "7914-0256-00": {
   "status": "fetched",
@@ -1899,7 +2000,8 @@
   "dev_type_evidence": [
    "townhouse"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0256-00"
  },
  "7914-0257-00": {
   "status": "fetched",
@@ -1924,7 +2026,8 @@
    "multi-family",
    "townhome"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0258-00": {
   "status": "fetched",
@@ -1938,7 +2041,8 @@
    26
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0258-00"
  },
  "7914-0259-00": {
   "status": "http-404",
@@ -1956,7 +2060,8 @@
    21
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0260-00"
  },
  "7914-0261-00": {
   "status": "fetched",
@@ -1970,7 +2075,8 @@
    59
   ],
   "dev_type": "single-family",
-  "lifecycle": "third-reading"
+  "lifecycle": "third-reading",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0262-00": {
   "status": "fetched",
@@ -1983,7 +2089,8 @@
    7
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0262-00"
  },
  "7914-0263-00": {
   "status": "fetched",
@@ -1996,7 +2103,8 @@
    18
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Hub Engineering"
  },
  "7914-0264-00": {
   "status": "fetched",
@@ -2005,7 +2113,8 @@
   "n_pages": 12,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0264-00"
  },
  "7914-0265-00": {
   "status": "fetched",
@@ -2020,7 +2129,8 @@
    28
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0266-00": {
   "status": "fetched",
@@ -2035,7 +2145,8 @@
    18
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0266-00"
  },
  "7914-0267-00": {
   "status": "http-404",
@@ -2049,7 +2160,8 @@
   "n_pages": 9,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0268-00"
  },
  "7914-0269-00": {
   "status": "http-404",
@@ -2063,7 +2175,8 @@
   "n_pages": 18,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0270-00"
  },
  "7914-0271-00": {
   "status": "fetched",
@@ -2072,7 +2185,8 @@
   "n_pages": 14,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0271-00"
  },
  "7914-0272-00": {
   "status": "fetched",
@@ -2081,7 +2195,8 @@
   "n_pages": 20,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0272-00"
  },
  "7914-0273-00": {
   "status": "fetched",
@@ -2090,7 +2205,8 @@
   "n_pages": 15,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0273-00"
  },
  "7914-0274-00": {
   "status": "fetched",
@@ -2099,7 +2215,8 @@
   "n_pages": 11,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0274-00"
  },
  "7914-0275-00": {
   "status": "fetched",
@@ -2108,7 +2225,8 @@
   "n_pages": 11,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0275-00"
  },
  "7914-0276-00": {
   "status": "fetched",
@@ -2117,7 +2235,8 @@
   "n_pages": 22,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0276-00"
  },
  "7914-0277-00": {
   "status": "http-404",
@@ -2134,7 +2253,8 @@
    15
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0278-00"
  },
  "7914-0279-00": {
   "status": "fetched",
@@ -2143,7 +2263,8 @@
   "n_pages": 37,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0279-00"
  },
  "7914-0280-00": {
   "status": "fetched",
@@ -2155,7 +2276,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0280-00"
  },
  "7914-0281-00": {
   "status": "fetched",
@@ -2167,7 +2289,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0281-00"
  },
  "7914-0282-00": {
   "status": "http-404",
@@ -2184,7 +2307,8 @@
    7
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0283-00"
  },
  "7914-0284-00": {
   "status": "fetched",
@@ -2199,7 +2323,8 @@
    17
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0285-00": {
   "status": "http-404",
@@ -2223,7 +2348,8 @@
   "n_pages": 73,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0288-00"
  },
  "7914-0289-00": {
   "status": "fetched",
@@ -2232,7 +2358,8 @@
   "n_pages": 14,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0289-00"
  },
  "7914-0290-00": {
   "status": "http-404",
@@ -2263,7 +2390,8 @@
    24
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0294-00": {
   "status": "http-404",
@@ -2287,7 +2415,8 @@
   "n_pages": 16,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0297-00"
  },
  "7914-0298-00": {
   "status": "fetched",
@@ -2301,7 +2430,8 @@
    17
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0299-00": {
   "status": "fetched",
@@ -2314,7 +2444,8 @@
    9
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0299-00"
  },
  "7914-0300-00": {
   "status": "fetched",
@@ -2331,7 +2462,8 @@
    27
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0301-00": {
   "status": "fetched",
@@ -2348,7 +2480,8 @@
    27
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0302-00": {
   "status": "http-404",
@@ -2365,7 +2498,8 @@
    14
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0303-00"
  },
  "7914-0304-00": {
   "status": "fetched",
@@ -2374,7 +2508,8 @@
   "n_pages": 17,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0304-00"
  },
  "7914-0305-00": {
   "status": "fetched",
@@ -2389,7 +2524,8 @@
    11
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0305-00"
  },
  "7914-0306-00": {
   "status": "fetched",
@@ -2398,7 +2534,8 @@
   "n_pages": 21,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0306-00"
  },
  "7914-0307-00": {
   "status": "fetched",
@@ -2412,7 +2549,8 @@
    13
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0307-00"
  },
  "7914-0308-00": {
   "status": "fetched",
@@ -2426,7 +2564,8 @@
    20
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0308-00"
  },
  "7914-0309-00": {
   "status": "fetched",
@@ -2438,7 +2577,8 @@
    11
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0309-00"
  },
  "7914-0310-00": {
   "status": "fetched",
@@ -2452,7 +2592,8 @@
    9
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0310-00"
  },
  "7914-0311-00": {
   "status": "fetched",
@@ -2464,7 +2605,8 @@
    17
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0311-00"
  },
  "7914-0312-00": {
   "status": "fetched",
@@ -2476,7 +2618,8 @@
    12
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0312-00"
  },
  "7914-0313-00": {
   "status": "fetched",
@@ -2488,7 +2631,8 @@
    9
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0313-00"
  },
  "7914-0314-00": {
   "status": "fetched",
@@ -2502,7 +2646,8 @@
    20
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "Hub Engineering"
  },
  "7914-0315-00": {
   "status": "http-404",
@@ -2519,7 +2664,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0316-00"
  },
  "7914-0317-00": {
   "status": "http-404",
@@ -2533,7 +2679,8 @@
   "n_pages": 15,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0318-00"
  },
  "7914-0319-00": {
   "status": "fetched",
@@ -2542,7 +2689,8 @@
   "n_pages": 73,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0319-00"
  },
  "7914-0320-00": {
   "status": "http-404",
@@ -2556,7 +2704,8 @@
   "n_pages": 16,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0321-00"
  },
  "7914-0322-00": {
   "status": "fetched",
@@ -2576,7 +2725,8 @@
    54
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0323-00": {
   "status": "fetched",
@@ -2593,7 +2743,8 @@
    23
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7914-0324-00": {
   "status": "fetched",
@@ -2616,7 +2767,8 @@
   "dev_type_evidence": [
    "townhouse"
   ],
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0325-00": {
   "status": "http-404",
@@ -2635,7 +2787,8 @@
   "n_pages": 11,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0327-00"
  },
  "7914-0328-00": {
   "status": "fetched",
@@ -2644,7 +2797,8 @@
   "n_pages": 23,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0328-00"
  },
  "7914-0329-00": {
   "status": "http-404",
@@ -2661,7 +2815,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0330-00"
  },
  "7914-0331-00": {
   "status": "fetched",
@@ -2670,7 +2825,8 @@
   "n_pages": 14,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0331-00"
  },
  "7914-0332-00": {
   "status": "fetched",
@@ -2679,7 +2835,8 @@
   "n_pages": 31,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0332-00"
  },
  "7914-0333-00": {
   "status": "fetched",
@@ -2692,7 +2849,8 @@
    11
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Hub Engineering"
  },
  "7914-0334-00": {
   "status": "http-404",
@@ -2706,7 +2864,8 @@
   "n_pages": 15,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0335-00"
  },
  "7914-0336-00": {
   "status": "fetched",
@@ -2715,7 +2874,8 @@
   "n_pages": 11,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0336-00"
  },
  "7914-0337-00": {
   "status": "fetched",
@@ -2724,7 +2884,8 @@
   "n_pages": 30,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0337-00"
  },
  "7914-0338-00": {
   "status": "fetched",
@@ -2741,7 +2902,8 @@
    21
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0339-00": {
   "status": "fetched",
@@ -2753,7 +2915,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0339-00"
  },
  "7914-0340-00": {
   "status": "fetched",
@@ -2762,7 +2925,8 @@
   "n_pages": 18,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0340-00"
  },
  "7914-0341-00": {
   "status": "fetched",
@@ -2771,7 +2935,8 @@
   "n_pages": 25,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0341-00"
  },
  "7914-0342-00": {
   "status": "fetched",
@@ -2785,7 +2950,8 @@
    10
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0342-00"
  },
  "7914-0343-00": {
   "status": "fetched",
@@ -2794,7 +2960,8 @@
   "n_pages": 14,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0343-00"
  },
  "7914-0344-00": {
   "status": "fetched",
@@ -2809,7 +2976,8 @@
    44
   ],
   "dev_type": "single-family",
-  "lifecycle": "denied"
+  "lifecycle": "denied",
+  "firm": "Hub Engineering"
  },
  "7914-0345-00": {
   "status": "fetched",
@@ -2824,7 +2992,8 @@
    19
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0345-00"
  },
  "7914-0346-00": {
   "status": "fetched",
@@ -2837,7 +3006,8 @@
    10
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Hub Engineering"
  },
  "7914-0347-00": {
   "status": "fetched",
@@ -2849,7 +3019,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0347-00"
  },
  "7914-0348-00": {
   "status": "fetched",
@@ -2867,7 +3038,8 @@
   "dev_type_evidence": [
    "townhomes"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0208-00"
  },
  "7914-0349-00": {
   "status": "fetched",
@@ -2879,7 +3051,8 @@
    8
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0349-00"
  },
  "7914-0350-00": {
   "status": "fetched",
@@ -2894,7 +3067,8 @@
    11
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Hub Engineering"
  },
  "7914-0351-00": {
   "status": "http-404",
@@ -2908,7 +3082,8 @@
   "n_pages": 42,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0352-00"
  },
  "7914-0353-00": {
   "status": "fetched",
@@ -2917,7 +3092,8 @@
   "n_pages": 13,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0353-00"
  },
  "7914-0354-00": {
   "status": "fetched",
@@ -2936,7 +3112,8 @@
   "dev_type_evidence": [
    "multi-family"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0355-00": {
   "status": "http-404",
@@ -2950,7 +3127,8 @@
   "n_pages": 24,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0356-00"
  },
  "7914-0357-00": {
   "status": "fetched",
@@ -2964,7 +3142,8 @@
    14
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Hub Engineering"
  },
  "7914-0358-00": {
   "status": "fetched",
@@ -2973,7 +3152,8 @@
   "n_pages": 29,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0358-00"
  },
  "7914-0359-00": {
   "status": "fetched",
@@ -2986,7 +3166,8 @@
    8
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0359-00"
  },
  "7914-0360-00": {
   "status": "fetched",
@@ -2998,7 +3179,8 @@
    20
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0360-00"
  },
  "7914-0361-00": {
   "status": "fetched",
@@ -3010,7 +3192,8 @@
    15
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0361-00"
  },
  "7914-0362-00": {
   "status": "fetched",
@@ -3023,7 +3206,8 @@
    32
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0362-00"
  },
  "7914-0363-00": {
   "status": "fetched",
@@ -3035,7 +3219,8 @@
    23
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "C. Kavolinas & Associates"
  },
  "7914-0364-00": {
   "status": "http-404",
@@ -3054,7 +3239,8 @@
    17
   ],
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7914-0365-00"
  },
  "7914-0366-00": {
   "status": "fetched",
@@ -3067,7 +3253,8 @@
    7
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0366-00"
  },
  "7914-0367-00": {
   "status": "fetched",
@@ -3081,7 +3268,8 @@
    48
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0367-00"
  },
  "7914-0368-00": {
   "status": "fetched",
@@ -3093,7 +3281,8 @@
    8
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0368-00"
  },
  "7914-0369-00": {
   "status": "http-404",
@@ -3116,7 +3305,8 @@
    7
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0371-00"
  },
  "7914-0372-00": {
   "status": "fetched",
@@ -3125,7 +3315,8 @@
   "n_pages": 27,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0372-00"
  },
  "7914-0373-00": {
   "status": "fetched",
@@ -3134,7 +3325,8 @@
   "n_pages": 43,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0373-00"
  },
  "7914-0374-00": {
   "status": "http-404",
@@ -3151,7 +3343,8 @@
    29
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0375-00"
  },
  "7914-0376-00": {
   "status": "fetched",
@@ -3160,7 +3353,8 @@
   "n_pages": 14,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0376-00"
  },
  "7914-0377-00": {
   "status": "http-404",
@@ -3244,7 +3438,8 @@
   "n_pages": 10,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0001-00"
  },
  "7915-0002-00": {
   "status": "fetched",
@@ -3275,7 +3470,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "denied"
+  "lifecycle": "denied",
+  "firm": "unknown-7915-0002-00"
  },
  "7915-0003-00": {
   "status": "fetched",
@@ -3313,7 +3509,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "Cameron Land Surveying"
  },
  "7915-0004-00": {
   "status": "fetched",
@@ -3322,7 +3519,8 @@
   "n_pages": 47,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0004-00"
  },
  "7915-0005-00": {
   "status": "fetched",
@@ -3378,7 +3576,8 @@
    }
   },
   "dev_type": "single-family",
-  "lifecycle": "built"
+  "lifecycle": "built",
+  "firm": "unknown-7915-0005-00"
  },
  "7915-0006-00": {
   "status": "fetched",
@@ -3387,7 +3586,8 @@
   "n_pages": 9,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0006-00"
  },
  "7915-0007-00": {
   "status": "http-404",
@@ -3429,7 +3629,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0008-00"
  },
  "7915-0009-00": {
   "status": "fetched",
@@ -3474,7 +3675,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0013-00"
  },
  "7915-0010-00": {
   "status": "fetched",
@@ -3483,7 +3685,8 @@
   "n_pages": 10,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0010-00"
  },
  "7915-0011-00": {
   "status": "http-404",
@@ -3497,7 +3700,8 @@
   "n_pages": 9,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0012-00"
  },
  "7915-0013-00": {
   "status": "fetched",
@@ -3506,7 +3710,8 @@
   "n_pages": 11,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0013-00"
  },
  "7915-0014-00": {
   "status": "http-404",
@@ -3520,7 +3725,8 @@
   "n_pages": 14,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0015-00"
  },
  "7915-0016-00": {
   "status": "http-404",
@@ -3537,7 +3743,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0017-00"
  },
  "7915-0018-00": {
   "status": "http-404",
@@ -3562,7 +3769,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "mentioned"
+  "lifecycle": "mentioned",
+  "firm": "unknown-7915-0020-00"
  },
  "7915-0021-00": {
   "status": "fetched",
@@ -3571,7 +3779,8 @@
   "n_pages": 10,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0021-00"
  },
  "7915-0022-00": {
   "status": "http-404",
@@ -3588,7 +3797,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0023-00"
  },
  "7915-0024-00": {
   "status": "http-404",
@@ -3636,7 +3846,8 @@
    }
   },
   "dev_type": "single-family",
-  "lifecycle": "built"
+  "lifecycle": "built",
+  "firm": "unknown-7915-0028-00"
  },
  "7915-0029-00": {
   "status": "http-404",
@@ -3650,7 +3861,8 @@
   "n_pages": 13,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0030-00"
  },
  "7915-0031-00": {
   "status": "fetched",
@@ -3670,7 +3882,8 @@
   "dev_type_evidence": [
    "townhouse"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7914-0362-00"
  },
  "7915-0032-00": {
   "status": "fetched",
@@ -3687,7 +3900,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0032-00"
  },
  "7915-0033-00": {
   "status": "fetched",
@@ -3717,7 +3931,8 @@
    }
   },
   "dev_type": "single-family",
-  "lifecycle": "built"
+  "lifecycle": "built",
+  "firm": "unknown-7915-0033-00"
  },
  "7915-0034-00": {
   "status": "http-404",
@@ -3741,7 +3956,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "C. Kavolinas & Associates"
  },
  "7915-0036-00": {
   "status": "fetched",
@@ -3753,7 +3969,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0036-00"
  },
  "7915-0037-00": {
   "status": "http-404",
@@ -3779,7 +3996,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "C. Kavolinas & Associates"
  },
  "7915-0039-00": {
   "status": "fetched",
@@ -3788,7 +4006,8 @@
   "n_pages": 25,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0039-00"
  },
  "7915-0040-00": {
   "status": "http-404",
@@ -3809,7 +4028,8 @@
   "plan_numbers": {},
   "plan_number_validation": {},
   "dev_type": "single-family",
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7915-0041-00"
  },
  "7915-0042-00": {
   "status": "http-404",
@@ -3823,7 +4043,8 @@
   "n_pages": 9,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7915-0043-00"
  },
  "7913-0001-00": {
   "status": "http-404",
@@ -3847,7 +4068,8 @@
   "dev_type_evidence": [
    "townhouse"
   ],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "C. Kavolinas & Associates"
  },
  "7913-0003-00": {
   "status": "fetched",
@@ -3856,7 +4078,8 @@
   "n_pages": 34,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0003-00"
  },
  "7913-0004-00": {
   "status": "fetched",
@@ -3870,7 +4093,8 @@
    10
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0004-00"
  },
  "7913-0005-00": {
   "status": "http-404",
@@ -3887,7 +4111,8 @@
    0
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0006-00"
  },
  "7913-0007-00": {
   "status": "http-404",
@@ -3901,7 +4126,8 @@
   "n_pages": 18,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0008-00"
  },
  "7913-0009-00": {
   "status": "fetched",
@@ -3910,7 +4136,8 @@
   "n_pages": 15,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0009-00"
  },
  "7913-0010-00": {
   "status": "fetched",
@@ -3919,7 +4146,8 @@
   "n_pages": 18,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0010-00"
  },
  "7913-0011-00": {
   "status": "fetched",
@@ -3931,7 +4159,8 @@
    24
   ],
   "dev_type": "single-family",
-  "lifecycle": "approved"
+  "lifecycle": "approved",
+  "firm": "unknown-7913-0011-00"
  },
  "7913-0012-00": {
   "status": "fetched",
@@ -3940,7 +4169,8 @@
   "n_pages": 21,
   "classify_version": 2,
   "site_pages": [],
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0012-00"
  },
  "7913-0013-00": {
   "status": "fetched",
@@ -3954,7 +4184,8 @@
    23
   ],
   "dev_type": "single-family",
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0013-00"
  },
  "7913-0014-00": {
   "status": "fetched",
@@ -3982,13 +4213,15 @@
    }
   },
   "dev_type": "single-family",
-  "lifecycle": "built"
+  "lifecycle": "built",
+  "firm": "Hub Engineering"
  },
  "7913-0015-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0015-00.pdf",
   "bytes": 4027786,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0015-00"
  },
  "7913-0016-00": {
   "status": "http-404",
@@ -3999,19 +4232,22 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0017-00.pdf",
   "bytes": 5513594,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0017-00"
  },
  "7913-0018-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0018-00.pdf",
   "bytes": 6507755,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0018-00"
  },
  "7913-0019-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0019-00.pdf",
   "bytes": 2530499,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0019-00"
  },
  "7913-0020-00": {
   "status": "http-404",
@@ -4022,25 +4258,29 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0021-00.pdf",
   "bytes": 2606867,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0021-00"
  },
  "7913-0022-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0022-00.pdf",
   "bytes": 2079148,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0022-00"
  },
  "7913-0023-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0023-00.pdf",
   "bytes": 1401185,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0023-00"
  },
  "7913-0024-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0024-00.pdf",
   "bytes": 3441526,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0024-00"
  },
  "7913-0025-00": {
   "status": "http-404",
@@ -4061,91 +4301,106 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0028-00.pdf",
   "bytes": 1273976,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0028-00"
  },
  "7913-0029-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0029-00.pdf",
   "bytes": 1947989,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0029-00"
  },
  "7913-0030-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0030-00.pdf",
   "bytes": 7525530,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0030-00"
  },
  "7913-0031-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0031-00.pdf",
   "bytes": 1004422,
-  "lifecycle": "mentioned"
+  "lifecycle": "mentioned",
+  "firm": "unknown-7913-0031-00"
  },
  "7913-0032-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0032-00.pdf",
   "bytes": 1099783,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0032-00"
  },
  "7913-0033-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0033-00.pdf",
   "bytes": 2916151,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0033-00"
  },
  "7913-0034-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0034-00.pdf",
   "bytes": 6763302,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0034-00"
  },
  "7913-0035-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0035-00.pdf",
   "bytes": 2197829,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0035-00"
  },
  "7913-0036-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0036-00.pdf",
   "bytes": 5047282,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0036-00"
  },
  "7913-0037-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0037-00.pdf",
   "bytes": 3428095,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0037-00"
  },
  "7913-0038-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0038-00.pdf",
   "bytes": 1669437,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0038-00"
  },
  "7913-0039-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0039-00.pdf",
   "bytes": 1790604,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0039-00"
  },
  "7913-0040-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0040-00.pdf",
   "bytes": 2663816,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0040-00"
  },
  "7913-0041-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0041-00.pdf",
   "bytes": 2229262,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0041-00"
  },
  "7913-0042-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0042-00.pdf",
   "bytes": 4570766,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0042-00"
  },
  "7913-0043-00": {
   "status": "http-404",
@@ -4156,7 +4411,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0044-00.pdf",
   "bytes": 8299233,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0044-00"
  },
  "7913-0045-00": {
   "status": "http-404",
@@ -4172,13 +4428,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0047-00.pdf",
   "bytes": 13116141,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0047-00"
  },
  "7913-0048-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0048-00.pdf",
   "bytes": 1764422,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0048-00"
  },
  "7913-0049-00": {
   "status": "http-404",
@@ -4189,25 +4447,29 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0050-00.pdf",
   "bytes": 2705539,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0050-00"
  },
  "7913-0051-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0051-00.pdf",
   "bytes": 2706231,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0051-00"
  },
  "7913-0052-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0052-00.pdf",
   "bytes": 2812991,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0052-00"
  },
  "7913-0053-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0053-00.pdf",
   "bytes": 6768088,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0053-00"
  },
  "7913-0054-00": {
   "status": "http-404",
@@ -4218,37 +4480,43 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0055-00.pdf",
   "bytes": 2777950,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0055-00"
  },
  "7913-0056-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0056-00.pdf",
   "bytes": 2592740,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0056-00"
  },
  "7913-0057-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0057-00.pdf",
   "bytes": 1562982,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0057-00"
  },
  "7913-0058-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0058-00.pdf",
   "bytes": 9339027,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0058-00"
  },
  "7913-0059-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0059-00.pdf",
   "bytes": 4739488,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0059-00"
  },
  "7913-0060-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0060-00.pdf",
   "bytes": 2671161,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0060-00"
  },
  "7913-0061-00": {
   "status": "http-404",
@@ -4274,37 +4542,43 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0065-00.pdf",
   "bytes": 6925642,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0065-00"
  },
  "7913-0066-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0066-00.pdf",
   "bytes": 6622495,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0066-00"
  },
  "7913-0067-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0067-00.pdf",
   "bytes": 1991403,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0067-00"
  },
  "7913-0068-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0068-00.pdf",
   "bytes": 2310366,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0068-00"
  },
  "7913-0069-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0069-00.pdf",
   "bytes": 2258974,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0069-00"
  },
  "7913-0070-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0070-00.pdf",
   "bytes": 1872195,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0070-00"
  },
  "7913-0071-00": {
   "status": "http-404",
@@ -4315,7 +4589,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0072-00.pdf",
   "bytes": 1236053,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0072-00"
  },
  "7913-0073-00": {
   "status": "http-404",
@@ -4326,7 +4601,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0074-00.pdf",
   "bytes": 1557584,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0074-00"
  },
  "7913-0075-00": {
   "status": "http-404",
@@ -4337,31 +4613,36 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0076-00.pdf",
   "bytes": 1670245,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0076-00"
  },
  "7913-0077-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0077-00.pdf",
   "bytes": 939316,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0077-00"
  },
  "7913-0078-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0078-00.pdf",
   "bytes": 1869062,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0078-00"
  },
  "7913-0079-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0079-00.pdf",
   "bytes": 1841221,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0079-00"
  },
  "7913-0080-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0080-00.pdf",
   "bytes": 973285,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0080-00"
  },
  "7913-0081-00": {
   "status": "http-404",
@@ -4372,25 +4653,29 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0082-00.pdf",
   "bytes": 1999786,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0082-00"
  },
  "7913-0083-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0083-00.pdf",
   "bytes": 7518228,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0083-00"
  },
  "7913-0084-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0084-00.pdf",
   "bytes": 1139841,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0084-00"
  },
  "7913-0085-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0085-00.pdf",
   "bytes": 9589212,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0085-00"
  },
  "7913-0086-00": {
   "status": "http-404",
@@ -4401,85 +4686,99 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0087-00.pdf",
   "bytes": 6709948,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0087-00"
  },
  "7913-0088-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0088-00.pdf",
   "bytes": 7572020,
-  "lifecycle": "mentioned"
+  "lifecycle": "mentioned",
+  "firm": "unknown-7913-0088-00"
  },
  "7913-0089-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0089-00.pdf",
   "bytes": 11549339,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0089-00"
  },
  "7913-0090-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0090-00.pdf",
   "bytes": 4478057,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0090-00"
  },
  "7913-0091-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0091-00.pdf",
   "bytes": 12204684,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0091-00"
  },
  "7913-0092-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0092-00.pdf",
   "bytes": 5754931,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0092-00"
  },
  "7913-0093-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0093-00.pdf",
   "bytes": 1878949,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0093-00"
  },
  "7913-0094-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0094-00.pdf",
   "bytes": 12860508,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0094-00"
  },
  "7913-0095-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0095-00.pdf",
   "bytes": 2095567,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0095-00"
  },
  "7913-0096-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0096-00.pdf",
   "bytes": 1620818,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0096-00"
  },
  "7913-0097-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0097-00.pdf",
   "bytes": 2161177,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0097-00"
  },
  "7913-0098-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0098-00.pdf",
   "bytes": 1980945,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0098-00"
  },
  "7913-0099-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0099-00.pdf",
   "bytes": 3481848,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0099-00"
  },
  "7913-0100-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0100-00.pdf",
   "bytes": 9704840,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0100-00"
  },
  "7913-0101-00": {
   "status": "http-404",
@@ -4490,7 +4789,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0102-00.pdf",
   "bytes": 1554617,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0102-00"
  },
  "7913-0103-00": {
   "status": "http-404",
@@ -4501,31 +4801,36 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0104-00.pdf",
   "bytes": 5346049,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0104-00"
  },
  "7913-0105-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0105-00.pdf",
   "bytes": 21436090,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0105-00"
  },
  "7913-0106-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0106-00.pdf",
   "bytes": 15905944,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0106-00"
  },
  "7913-0107-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0107-00.pdf",
   "bytes": 3312251,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0107-00"
  },
  "7913-0108-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0108-00.pdf",
   "bytes": 1705777,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0108-00"
  },
  "7913-0109-00": {
   "status": "http-404",
@@ -4541,73 +4846,85 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0111-00.pdf",
   "bytes": 2093579,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0111-00"
  },
  "7913-0112-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0112-00.pdf",
   "bytes": 3521710,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0112-00"
  },
  "7913-0113-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0113-00.pdf",
   "bytes": 8791421,
-  "lifecycle": "mentioned"
+  "lifecycle": "mentioned",
+  "firm": "unknown-7913-0113-00"
  },
  "7913-0114-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0114-00.pdf",
   "bytes": 3346004,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0114-00"
  },
  "7913-0115-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0115-00.pdf",
   "bytes": 7407801,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0115-00"
  },
  "7913-0116-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0116-00.pdf",
   "bytes": 4524367,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0116-00"
  },
  "7913-0117-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0117-00.pdf",
   "bytes": 1253647,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0117-00"
  },
  "7913-0118-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0118-00.pdf",
   "bytes": 3906677,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0118-00"
  },
  "7913-0119-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0119-00.pdf",
   "bytes": 4622239,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0119-00"
  },
  "7913-0120-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0120-00.pdf",
   "bytes": 5631803,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0120-00"
  },
  "7913-0121-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0121-00.pdf",
   "bytes": 4508635,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0121-00"
  },
  "7913-0122-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0122-00.pdf",
   "bytes": 2454514,
-  "lifecycle": "mentioned"
+  "lifecycle": "mentioned",
+  "firm": "unknown-7913-0122-00"
  },
  "7913-0123-00": {
   "status": "http-404",
@@ -4618,25 +4935,29 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0124-00.pdf",
   "bytes": 2218464,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0124-00"
  },
  "7913-0125-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0125-00.pdf",
   "bytes": 6339163,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0125-00"
  },
  "7913-0126-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0126-00.pdf",
   "bytes": 1039860,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0126-00"
  },
  "7913-0127-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0127-00.pdf",
   "bytes": 11814869,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0127-00"
  },
  "7913-0128-00": {
   "status": "http-404",
@@ -4652,13 +4973,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0130-00.pdf",
   "bytes": 1658277,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0130-00"
  },
  "7913-0131-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0131-00.pdf",
   "bytes": 1980104,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0131-00"
  },
  "7913-0132-00": {
   "status": "http-404",
@@ -4679,25 +5002,29 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0135-00.pdf",
   "bytes": 3710557,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0135-00"
  },
  "7913-0136-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0136-00.pdf",
   "bytes": 1225152,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0136-00"
  },
  "7913-0137-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0137-00.pdf",
   "bytes": 1272396,
-  "lifecycle": "denied"
+  "lifecycle": "denied",
+  "firm": "unknown-7913-0137-00"
  },
  "7913-0138-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0138-00.pdf",
   "bytes": 1624193,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0138-00"
  },
  "7913-0139-00": {
   "status": "http-404",
@@ -4708,13 +5035,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0140-00.pdf",
   "bytes": 16487572,
-  "lifecycle": "mentioned"
+  "lifecycle": "mentioned",
+  "firm": "unknown-7913-0140-00"
  },
  "7913-0141-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0141-00.pdf",
   "bytes": 3144616,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0141-00"
  },
  "7913-0142-00": {
   "status": "http-404",
@@ -4725,19 +5054,22 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0143-00.pdf",
   "bytes": 1791410,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0143-00"
  },
  "7913-0144-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0144-00.pdf",
   "bytes": 1516483,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0144-00"
  },
  "7913-0145-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0145-00.pdf",
   "bytes": 4986712,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0145-00"
  },
  "7913-0146-00": {
   "status": "http-404",
@@ -4748,7 +5080,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0147-00.pdf",
   "bytes": 2067747,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0147-00"
  },
  "7913-0148-00": {
   "status": "http-404",
@@ -4759,19 +5092,22 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0149-00.pdf",
   "bytes": 3587698,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0149-00"
  },
  "7913-0150-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0150-00.pdf",
   "bytes": 2833768,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0150-00"
  },
  "7913-0151-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0151-00.pdf",
   "bytes": 966371,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0151-00"
  },
  "7913-0152-00": {
   "status": "http-404",
@@ -4787,7 +5123,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0154-00.pdf",
   "bytes": 2220636,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0154-00"
  },
  "7913-0155-00": {
   "status": "http-404",
@@ -4798,13 +5135,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0156-00.pdf",
   "bytes": 2968706,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0156-00"
  },
  "7913-0157-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0157-00.pdf",
   "bytes": 1379278,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0157-00"
  },
  "7913-0158-00": {
   "status": "http-404",
@@ -4820,31 +5159,36 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0160-00.pdf",
   "bytes": 5034873,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0160-00"
  },
  "7913-0161-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0161-00.pdf",
   "bytes": 4514182,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0161-00"
  },
  "7913-0162-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0162-00.pdf",
   "bytes": 9934842,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0162-00"
  },
  "7913-0163-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0163-00.pdf",
   "bytes": 1212471,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0163-00"
  },
  "7913-0164-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0164-00.pdf",
   "bytes": 8391174,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0164-00"
  },
  "7913-0165-00": {
   "status": "http-404",
@@ -4860,43 +5204,50 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0167-00.pdf",
   "bytes": 1315809,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0167-00"
  },
  "7913-0168-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0168-00.pdf",
   "bytes": 4899360,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0168-00"
  },
  "7913-0169-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0169-00.pdf",
   "bytes": 3623348,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0169-00"
  },
  "7913-0170-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0170-00.pdf",
   "bytes": 7880762,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0170-00"
  },
  "7913-0171-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0171-00.pdf",
   "bytes": 1474822,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0171-00"
  },
  "7913-0172-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0172-00.pdf",
   "bytes": 7414397,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0172-00"
  },
  "7913-0173-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0173-00.pdf",
   "bytes": 2095732,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0173-00"
  },
  "7913-0174-00": {
   "status": "http-404",
@@ -4907,13 +5258,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0175-00.pdf",
   "bytes": 2179126,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0175-00"
  },
  "7913-0176-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0176-00.pdf",
   "bytes": 2822189,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0176-00"
  },
  "7913-0177-00": {
   "status": "http-404",
@@ -4924,19 +5277,22 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0178-00.pdf",
   "bytes": 4106643,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0178-00"
  },
  "7913-0179-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0179-00.pdf",
   "bytes": 1827623,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0179-00"
  },
  "7913-0180-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0180-00.pdf",
   "bytes": 2158474,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0180-00"
  },
  "7913-0181-00": {
   "status": "http-404",
@@ -4947,37 +5303,43 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0182-00.pdf",
   "bytes": 2702230,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0182-00"
  },
  "7913-0183-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0183-00.pdf",
   "bytes": 15041332,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0183-00"
  },
  "7913-0184-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0184-00.pdf",
   "bytes": 3277906,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0184-00"
  },
  "7913-0185-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0185-00.pdf",
   "bytes": 4804375,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0185-00"
  },
  "7913-0186-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0186-00.pdf",
   "bytes": 1496840,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0186-00"
  },
  "7913-0187-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0187-00.pdf",
   "bytes": 4968820,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0187-00"
  },
  "7913-0188-00": {
   "status": "http-404",
@@ -4988,7 +5350,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0189-00.pdf",
   "bytes": 17034986,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0189-00"
  },
  "7913-0190-00": {
   "status": "http-404",
@@ -4999,19 +5362,22 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0191-00.pdf",
   "bytes": 2497244,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0191-00"
  },
  "7913-0192-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0192-00.pdf",
   "bytes": 1889980,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0192-00"
  },
  "7913-0193-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0193-00.pdf",
   "bytes": 3014644,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0193-00"
  },
  "7913-0194-00": {
   "status": "http-404",
@@ -5022,13 +5388,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0195-00.pdf",
   "bytes": 2225149,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0195-00"
  },
  "7913-0196-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0196-00.pdf",
   "bytes": 4132438,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0196-00"
  },
  "7913-0197-00": {
   "status": "http-404",
@@ -5039,13 +5407,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0198-00.pdf",
   "bytes": 4258868,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0198-00"
  },
  "7913-0199-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0199-00.pdf",
   "bytes": 2705572,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0199-00"
  },
  "7913-0200-00": {
   "status": "http-404",
@@ -5056,13 +5426,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0201-00.pdf",
   "bytes": 7719008,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0201-00"
  },
  "7913-0202-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0202-00.pdf",
   "bytes": 3727697,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0202-00"
  },
  "7913-0203-00": {
   "status": "http-404",
@@ -5073,13 +5445,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0204-00.pdf",
   "bytes": 1658705,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0204-00"
  },
  "7913-0205-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0205-00.pdf",
   "bytes": 4016703,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0205-00"
  },
  "7913-0206-00": {
   "status": "http-404",
@@ -5090,7 +5464,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0207-00.pdf",
   "bytes": 2449939,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0207-00"
  },
  "7913-0208-00": {
   "status": "http-404",
@@ -5101,37 +5476,43 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0209-00.pdf",
   "bytes": 11967036,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0209-00"
  },
  "7913-0210-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0210-00.pdf",
   "bytes": 1203294,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0210-00"
  },
  "7913-0211-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0211-00.pdf",
   "bytes": 3923720,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0211-00"
  },
  "7913-0212-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0212-00.pdf",
   "bytes": 1189842,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0212-00"
  },
  "7913-0213-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0213-00.pdf",
   "bytes": 1922520,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0213-00"
  },
  "7913-0214-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0214-00.pdf",
   "bytes": 4381417,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0214-00"
  },
  "7913-0215-00": {
   "status": "http-404",
@@ -5142,19 +5523,22 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0216-00.pdf",
   "bytes": 7440956,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0216-00"
  },
  "7913-0217-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0217-00.pdf",
   "bytes": 4869603,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0217-00"
  },
  "7913-0218-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0218-00.pdf",
   "bytes": 2655752,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0218-00"
  },
  "7913-0219-00": {
   "status": "http-404",
@@ -5165,79 +5549,92 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0220-00.pdf",
   "bytes": 12094521,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0220-00"
  },
  "7913-0221-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0221-00.pdf",
   "bytes": 1019187,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0221-00"
  },
  "7913-0222-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0222-00.pdf",
   "bytes": 5568240,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0222-00"
  },
  "7913-0223-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0223-00.pdf",
   "bytes": 12551946,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0223-00"
  },
  "7913-0224-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0224-00.pdf",
   "bytes": 2816964,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0224-00"
  },
  "7913-0225-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0225-00.pdf",
   "bytes": 8850137,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0225-00"
  },
  "7913-0226-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0226-00.pdf",
   "bytes": 2453447,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0226-00"
  },
  "7913-0227-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0227-00.pdf",
   "bytes": 3542014,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0227-00"
  },
  "7913-0228-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0228-00.pdf",
   "bytes": 4279772,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0228-00"
  },
  "7913-0229-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0229-00.pdf",
   "bytes": 3494477,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0229-00"
  },
  "7913-0230-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0230-00.pdf",
   "bytes": 14183425,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0230-00"
  },
  "7913-0231-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0231-00.pdf",
   "bytes": 2421043,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0231-00"
  },
  "7913-0232-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0232-00.pdf",
   "bytes": 5702536,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0232-00"
  },
  "7913-0233-00": {
   "status": "http-404",
@@ -5248,7 +5645,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0234-00.pdf",
   "bytes": 1039180,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0234-00"
  },
  "7913-0235-00": {
   "status": "http-404",
@@ -5259,37 +5657,43 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0236-00.pdf",
   "bytes": 5859463,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0236-00"
  },
  "7913-0237-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0237-00.pdf",
   "bytes": 2351781,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0237-00"
  },
  "7913-0238-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0238-00.pdf",
   "bytes": 6306052,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0238-00"
  },
  "7913-0239-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0239-00.pdf",
   "bytes": 1964104,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0239-00"
  },
  "7913-0240-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0240-00.pdf",
   "bytes": 3810449,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0240-00"
  },
  "7913-0241-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0241-00.pdf",
   "bytes": 4492795,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0241-00"
  },
  "7913-0242-00": {
   "status": "http-404",
@@ -5300,13 +5704,15 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0243-00.pdf",
   "bytes": 1521153,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7913-0243-00"
  },
  "7913-0244-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0244-00.pdf",
   "bytes": 2610391,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0244-00"
  },
  "7913-0245-00": {
   "status": "http-404",
@@ -5322,7 +5728,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0247-00.pdf",
   "bytes": 2339427,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0247-00"
  },
  "7913-0248-00": {
   "status": "http-404",
@@ -5333,43 +5740,50 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0249-00.pdf",
   "bytes": 2118935,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0249-00"
  },
  "7913-0250-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0250-00.pdf",
   "bytes": 3764045,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7913-0250-00"
  },
  "7916-0001-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0001-00.pdf",
   "bytes": 2145435,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7916-0001-00"
  },
  "7916-0002-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0002-00.pdf",
   "bytes": 1554502,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7916-0002-00"
  },
  "7916-0003-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0003-00.pdf",
   "bytes": 1741308,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7916-0003-00"
  },
  "7916-0004-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0004-00.pdf",
   "bytes": 3307247,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7916-0004-00"
  },
  "7916-0005-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0005-00.pdf",
   "bytes": 2798276,
-  "lifecycle": "adopted"
+  "lifecycle": "adopted",
+  "firm": "unknown-7916-0005-00"
  },
  "7916-0006-00": {
   "status": "http-404",
@@ -5380,7 +5794,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0007-00.pdf",
   "bytes": 1255945,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7916-0007-00"
  },
  "7916-0008-00": {
   "status": "http-404",
@@ -5391,19 +5806,22 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0009-00.pdf",
   "bytes": 1362049,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7916-0009-00"
  },
  "7916-0010-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0010-00.pdf",
   "bytes": 4351714,
-  "lifecycle": "mentioned"
+  "lifecycle": "mentioned",
+  "firm": "unknown-7916-0010-00"
  },
  "7916-0011-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0011-00.pdf",
   "bytes": 6684601,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7916-0011-00"
  },
  "7916-0012-00": {
   "status": "http-404",
@@ -5414,7 +5832,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0013-00.pdf",
   "bytes": 3043555,
-  "lifecycle": "third-reading"
+  "lifecycle": "third-reading",
+  "firm": "unknown-7916-0013-00"
  },
  "7916-0014-00": {
   "status": "http-404",
@@ -5425,7 +5844,8 @@
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0015-00.pdf",
   "bytes": 774434,
-  "lifecycle": "unknown"
+  "lifecycle": "unknown",
+  "firm": "unknown-7916-0015-00"
  },
  "7916-0016-00": {
   "status": "http-404",

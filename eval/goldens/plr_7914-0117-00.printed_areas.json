@@ -2,55 +2,15 @@
  "parcels": [
   {
    "id": "LOT 1",
-   "area": 759.0
+   "area": 628.0
   },
   {
    "id": "LOT 2",
-   "area": 717.0
+   "area": 652.0
   },
   {
    "id": "LOT 3",
-   "area": 717.0
-  },
-  {
-   "id": "LOT 4",
-   "area": 863.0
-  },
-  {
-   "id": "LOT 5",
-   "area": 852.0
-  },
-  {
-   "id": "LOT 6",
-   "area": 852.0
-  },
-  {
-   "id": "LOT 7",
-   "area": 852.0
-  },
-  {
-   "id": "LOT 8",
-   "area": 852.0
-  },
-  {
-   "id": "LOT 9",
-   "area": 1313.0
-  },
-  {
-   "id": "LOT 10",
-   "area": 1143.0
-  },
-  {
-   "id": "LOT 11",
-   "area": 1300.0
-  },
-  {
-   "id": "LOT 12",
-   "area": 550.0
-  },
-  {
-   "id": "LOT 13",
-   "area": 533.0
+   "area": 652.0
   }
  ],
  "_provenance": {
@@ -62,6 +22,7 @@
    "11": 17,
    "20": 3
   },
-  "n_lots": 13
+  "n_lots": 3,
+  "curation": "Rebuilt 2026-07-20 (human-verified, p11 zoom): previous 13 lots were CONTEXT CAPTURE \u2014 master-plan neighbour parcels on the preliminary lot layout. True subject = shaded block at 5708-144 St: LOT 1 628 m2 (existing house retained), LOT 2 652, LOT 3 652. p20 DVP certificate quotes slightly different proposed-lot areas (625.5/626) from an earlier revision."
  }
 }

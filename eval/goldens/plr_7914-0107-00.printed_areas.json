@@ -2,7 +2,7 @@
  "parcels": [
   {
    "id": "LOT 1",
-   "area": 376.0
+   "area": 476.0
   },
   {
    "id": "LOT 2",
@@ -10,7 +10,7 @@
   },
   {
    "id": "LOT 3",
-   "area": 298.0
+   "area": 296.0
   },
   {
    "id": "LOT 4",
@@ -87,14 +87,6 @@
   {
    "id": "LOT 23",
    "area": 293.0
-  },
-  {
-   "id": "LOT 29",
-   "area": 8460.0
-  },
-  {
-   "id": "LOT 30",
-   "area": 2550.0
   }
  ],
  "_provenance": {
@@ -106,6 +98,7 @@
    "13": 22,
    "20": 22
   },
-  "n_lots": 24
+  "n_lots": 22,
+  "curation": "LOT 29 (8460) + LOT 30 (2550) removed 2026-07-20: parent parcels from the title legal description (SUBDIVISION OF LOTS 29 AND 30...), not proposal lots; count probe agrees at 22 on two pages; LOT 1 376->476 and LOT 3 298->296 corrected 2026-07-20 against the printed sheet (p13, human-verified)"
  }
 }

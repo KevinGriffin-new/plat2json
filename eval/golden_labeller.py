@@ -88,12 +88,15 @@ def audit_signals(golden):
                     f"{len(big)} areas in a tight band {big[0]:.0f}–"
                     f"{big[-1]:.0f} — look like street addresses, not m²"))
     counts = golden.get("_provenance", {}).get("page_lot_counts", {})
-    probe_total = sum(counts.values())
-    if counts and probe_total == 0 and len(parcels) >= 10:
+    # pages overlap (the same lots often appear on several sheets), so
+    # compare against the best single page, never the sum
+    probe_best = max(counts.values()) if counts else 0
+    if counts and probe_best == 0 and len(parcels) >= 10:
         out.append(("err", f"count probe saw 0 lots; list read {len(parcels)}"))
-    elif counts and abs(probe_total - len(parcels)) > max(3, len(parcels) // 3):
+    elif counts and abs(probe_best - len(parcels)) > max(3, len(parcels) // 3):
         out.append(("warn",
-                    f"count probe total {probe_total} vs {len(parcels)} read"))
+                    f"count probe best page says {probe_best} vs "
+                    f"{len(parcels)} read"))
     return out
 
 
