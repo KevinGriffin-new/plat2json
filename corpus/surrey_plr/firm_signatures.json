@@ -5588,5 +5588,451 @@
   "7916-0011-00": "unknown-7916-0011-00",
   "7916-0013-00": "unknown-7916-0013-00",
   "7916-0015-00": "unknown-7916-0015-00"
+ },
+ "vlm_titleblock": {
+  "7913-0004-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7913-0011-00": {
+   "email": "vancouver@franclarch.com",
+   "firm": "FRANCL ARCHITECTURE",
+   "firm_raw": "FRANCL ARCHITECTURE",
+   "phone": "6046860566"
+  },
+  "7913-0013-00": {
+   "email": null,
+   "firm": "H.Y. ENGINEERING",
+   "firm_raw": "H.Y. ENGINEERING LTD.",
+   "phone": "6045831818"
+  },
+  "7914-0109-00": {
+   "email": null,
+   "firm": "McElhanney Associates Land Surveying",
+   "firm_raw": "McElhanney Associates Land Surveying Ltd.",
+   "phone": "6045940391"
+  },
+  "7914-0110-00": {
+   "email": null,
+   "firm": "Kra Group of Companies",
+   "firm_raw": "Kra Group of Companies",
+   "phone": "6048538831"
+  },
+  "7914-0119-00": {
+   "email": null,
+   "firm": "W G ARCHITECTURE",
+   "firm_raw": "W G ARCHITECTURE INC",
+   "phone": "6043312378"
+  },
+  "7914-0121-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0137-00": {
+   "email": null,
+   "firm": "Cameron Land Surveying",
+   "firm_raw": "WSP CANADA INC.",
+   "phone": "6045254651"
+  },
+  "7914-0147-00": {
+   "email": null,
+   "firm": "Cameron Land Surveying",
+   "firm_raw": "Cameron Land Surveying Ltd.",
+   "phone": "6045973777"
+  },
+  "7914-0152-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0159-00": {
+   "email": "info@rwa.ca",
+   "firm": "RAMSAY WORDEN ARCHITECTS",
+   "firm_raw": "RAMSAY WORDEN ARCHITECTS",
+   "phone": "6047360959"
+  },
+  "7914-0165-00": {
+   "email": "mail@barnettarchitects.com",
+   "firm": "barnett ARCHITECTS",
+   "firm_raw": "barnett ARCHITECTS",
+   "phone": "6045968888"
+  },
+  "7914-0166-00": {
+   "email": "office@grewalsurveys.com",
+   "firm": "GREWAL & ASSOCIATES",
+   "firm_raw": "GREWAL & ASSOCIATES",
+   "phone": "6045978567"
+  },
+  "7914-0167-00": {
+   "email": null,
+   "firm": "C. KAVOLINAS & ASSOCIATES",
+   "firm_raw": "C. KAVOLINAS & ASSOCIATES INC.",
+   "phone": "6048572378"
+  },
+  "7914-0168-00": {
+   "email": null,
+   "firm": "Coastland engineering & surveying",
+   "firm_raw": "Coastland engineering & surveying ltd.",
+   "phone": "6045329700"
+  },
+  "7914-0178-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0200-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0202-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0203-00": {
+   "email": "office@sanford-design.com",
+   "firm": "sanford design group",
+   "firm_raw": "sanford design group",
+   "phone": "6042780114"
+  },
+  "7914-0208-00": {
+   "email": null,
+   "firm": "BUTLER SUNDVICK",
+   "firm_raw": "BUTLER SUNDVICK",
+   "phone": "6045139611"
+  },
+  "7914-0209-00": {
+   "email": null,
+   "firm": "TECK CONSTRUCTION LLP",
+   "firm_raw": "TECK CONSTRUCTION LLP",
+   "phone": null
+  },
+  "7914-0213-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0220-00": {
+   "email": "jlosee@telus.net",
+   "firm": "Jonathan Losee",
+   "firm_raw": "Jonathan Losee Ltd.",
+   "phone": "6049851003"
+  },
+  "7914-0221-00": {
+   "email": "paul@greenwayla.ca",
+   "firm": "Greenway Landscape Architecture",
+   "firm_raw": "Greenway Landscape Architecture",
+   "phone": "6044619120"
+  },
+  "7914-0225-00": {
+   "email": null,
+   "firm": "Cameron Land Surveying",
+   "firm_raw": "Focus Survey (BC) Limited Partnership",
+   "phone": "6045254651"
+  },
+  "7914-0232-00": {
+   "email": "office@citiwest.com",
+   "firm": "Cameron Land Surveying",
+   "firm_raw": "CitiWest Consulting Ltd.",
+   "phone": "6045912213"
+  },
+  "7914-0233-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0242-00": {
+   "email": null,
+   "firm": "Gill Drafting",
+   "firm_raw": "Gill Drafting Ltd.",
+   "phone": "6045936886"
+  },
+  "7914-0245-00": {
+   "email": "info@gblarchitects.com",
+   "firm": "GBL ARCHITECTS",
+   "firm_raw": "GBL ARCHITECTS",
+   "phone": "6047361155"
+  },
+  "7914-0248-00": {
+   "email": "office@grewalsurveys.com",
+   "firm": "GREWAL & ASSOCIATES",
+   "firm_raw": "GREWAL & ASSOCIATES PROFESSIONAL LAND SURVEYORS",
+   "phone": "6045978567"
+  },
+  "7914-0249-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0252-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0255-00": {
+   "email": "mail@barnettdembek.com",
+   "firm": "barnett dembek ARCHITECTS",
+   "firm_raw": "barnett dembek ARCHITECTS INC.",
+   "phone": "6045968111"
+  },
+  "7914-0256-00": {
+   "email": "mail@bdarkitex.com",
+   "firm": "barnett dembek",
+   "firm_raw": "barnett dembek",
+   "phone": "6045977100"
+  },
+  "7914-0258-00": {
+   "email": "mail@bdarkitects.com",
+   "firm": "barnett dembek",
+   "firm_raw": "barnett dembek",
+   "phone": "6045977100"
+  },
+  "7914-0260-00": {
+   "email": "info@zgfcotter.com",
+   "firm": "ZGF COTTER",
+   "firm_raw": "ZGF COTTER",
+   "phone": "6042721477"
+  },
+  "7914-0262-00": {
+   "email": "mail@bdarkitex.com",
+   "firm": "barnett dembek",
+   "firm_raw": "barnett dembek ARCHITECTS INC.",
+   "phone": "6045977100"
+  },
+  "7914-0266-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0278-00": {
+   "email": null,
+   "firm": "H.Y. AND ASSOCIATES LAND SURVEYING",
+   "firm_raw": "H.Y. AND ASSOCIATES LAND SURVEYING LTD.",
+   "phone": "6045831616"
+  },
+  "7914-0283-00": {
+   "email": "cosmos.surrey.ca",
+   "firm": "COSMOS",
+   "firm_raw": "COSMOS",
+   "phone": null
+  },
+  "7914-0299-00": {
+   "email": null,
+   "firm": "DHALIWAL & ASSOCIATES LAND SURVEYING",
+   "firm_raw": "DHALIWAL & ASSOCIATES LAND SURVEYING INC.",
+   "phone": "5016188"
+  },
+  "7914-0303-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0305-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0307-00": {
+   "email": null,
+   "firm": "DHALIWAL & ASSOCIATES LAND SURVEYING",
+   "firm_raw": "DHALIWAL & ASSOCIATES LAND SURVEYING INC.",
+   "phone": "5016188"
+  },
+  "7914-0308-00": {
+   "email": "info@dhaliwalsurvey.com",
+   "firm": "Hub Engineering",
+   "firm_raw": "DHALIWAL AND ASSOCIATES LAND SURVEYING INC.",
+   "phone": "6045016188"
+  },
+  "7914-0309-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0310-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0311-00": {
+   "email": null,
+   "firm": "Underwater Land Surveying",
+   "firm_raw": "Underwater Land Surveying Ltd.",
+   "phone": null
+  },
+  "7914-0312-00": {
+   "email": null,
+   "firm": "Beedie Development Group",
+   "firm_raw": "Beedie Development Group",
+   "phone": "6046068221"
+  },
+  "7914-0313-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0342-00": {
+   "email": "office@citiwest.com",
+   "firm": "Cameron Land Surveying",
+   "firm_raw": "CITIWEST CONSULTING LTD.",
+   "phone": "6045912213"
+  },
+  "7914-0345-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0348-00": {
+   "email": "www.ekistics.com",
+   "firm": "EKISTICS Architecture",
+   "firm_raw": "EKISTICS Architecture",
+   "phone": "6048765050"
+  },
+  "7914-0349-00": {
+   "email": null,
+   "firm": "WSP",
+   "firm_raw": "WSP",
+   "phone": null
+  },
+  "7914-0359-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0360-00": {
+   "email": "info@jonathanlosee.com",
+   "firm": "Jonathan Losee",
+   "firm_raw": "Jonathan Losee Ltd.",
+   "phone": "6046691881"
+  },
+  "7914-0361-00": {
+   "email": "info@jonathanlosee.com",
+   "firm": "Jonathan Losee Ltd. Landscape Architecture",
+   "firm_raw": "Jonathan Losee Ltd. Landscape Architecture",
+   "phone": "6046691003"
+  },
+  "7914-0362-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0365-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0366-00": {
+   "email": null,
+   "firm": "Coastland engineering & surveying",
+   "firm_raw": "Coastland engineering & surveying ltd.",
+   "phone": "6045329700"
+  },
+  "7914-0367-00": {
+   "email": "mfadum@fadum.ca",
+   "firm": "MIKE FADUM AND ASSOCIATES",
+   "firm_raw": "MIKE FADUM AND ASSOCIATES LTD.",
+   "phone": "7785830300"
+  },
+  "7914-0368-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7914-0371-00": {
+   "email": "info@pacificlandgroup.ca",
+   "firm": "Hub Engineering",
+   "firm_raw": "Pacific Land Resource Group Inc.",
+   "phone": "6045011624"
+  },
+  "7914-0375-00": {
+   "email": "www.dhlinc.ca",
+   "firm": "Dunway Hayes",
+   "firm_raw": "Dunway Hayes Ltd",
+   "phone": "6048830011"
+  },
+  "7915-0002-00": {
+   "email": "mail@hub-inc.com",
+   "firm": "Hub Engineering",
+   "firm_raw": "Hub Engineering Inc.",
+   "phone": "6045724328"
+  },
+  "7915-0005-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7915-0008-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7915-0009-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7915-0020-00": {
+   "email": null,
+   "firm": "Onderwater Land Surveying",
+   "firm_raw": "Onderwater Land Surveying",
+   "phone": null
+  },
+  "7915-0028-00": {
+   "email": null,
+   "firm": "McElhanney Associates Land Surveying",
+   "firm_raw": "McElhanney Associates Land Surveying Ltd.",
+   "phone": "6045060391"
+  },
+  "7915-0031-00": {
+   "email": "info@focusai.ca",
+   "firm": "FOCUS ARCHITECTURE INCORPORATED",
+   "firm_raw": "FOCUS ARCHITECTURE INCORPORATED",
+   "phone": "6048535222"
+  },
+  "7915-0032-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7915-0033-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  },
+  "7915-0041-00": {
+   "email": null,
+   "firm": null,
+   "firm_raw": null,
+   "phone": null
+  }
  }
 }

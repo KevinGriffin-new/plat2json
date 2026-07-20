@@ -106,7 +106,7 @@
   "classify_version": 2,
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0109-00"
+  "firm": "McElhanney Associates Land Surveying"
  },
  "7914-0110-00": {
   "status": "fetched",
@@ -126,7 +126,7 @@
   "classify_version": 2,
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0110-00"
+  "firm": "Kra Group of Companies"
  },
  "7914-0111-00": {
   "status": "http-404",
@@ -249,7 +249,7 @@
   "classify_version": 2,
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0119-00"
+  "firm": "W G ARCHITECTURE"
  },
  "7914-0120-00": {
   "status": "http-404",
@@ -453,7 +453,7 @@
   "classify_version": 2,
   "dev_type": "single-family",
   "lifecycle": "adopted",
-  "firm": "unknown-7914-0137-00"
+  "firm": "Cameron Land Surveying"
  },
  "7914-0138-00": {
   "status": "fetched",
@@ -671,7 +671,7 @@
   },
   "dev_type": "single-family",
   "lifecycle": "adopted",
-  "firm": "unknown-7914-0147-00"
+  "firm": "Cameron Land Surveying"
  },
  "7914-0148-00": {
   "status": "fetched",
@@ -965,7 +965,7 @@
   "plan_number_validation": {},
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0159-00"
+  "firm": "RAMSAY WORDEN ARCHITECTS"
  },
  "7914-0160-00": {
   "status": "http-404",
@@ -1006,7 +1006,7 @@
   "plan_number_validation": {},
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0165-00"
+  "firm": "barnett ARCHITECTS"
  },
  "7914-0166-00": {
   "status": "fetched",
@@ -1048,7 +1048,7 @@
   },
   "dev_type": "single-family",
   "lifecycle": "built",
-  "firm": "unknown-7914-0166-00"
+  "firm": "GREWAL & ASSOCIATES"
  },
  "7914-0167-00": {
   "status": "fetched",
@@ -1077,7 +1077,7 @@
   },
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0167-00"
+  "firm": "C. KAVOLINAS & ASSOCIATES"
  },
  "7914-0168-00": {
   "status": "fetched",
@@ -1097,7 +1097,7 @@
   "plan_number_validation": {},
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0168-00"
+  "firm": "Coastland engineering & surveying"
  },
  "7914-0169-00": {
   "status": "fetched",
@@ -1437,7 +1437,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0203-00"
+  "firm": "sanford design group"
  },
  "7914-0204-00": {
   "status": "fetched",
@@ -1507,7 +1507,7 @@
    "townhouses"
   ],
   "lifecycle": "adopted",
-  "firm": "unknown-7914-0208-00"
+  "firm": "BUTLER SUNDVICK"
  },
  "7914-0209-00": {
   "status": "fetched",
@@ -1520,7 +1520,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0209-00"
+  "firm": "TECK CONSTRUCTION LLP"
  },
  "7914-0210-00": {
   "status": "fetched",
@@ -1619,7 +1619,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0220-00"
+  "firm": "Jonathan Losee"
  },
  "7914-0221-00": {
   "status": "fetched",
@@ -1632,7 +1632,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "approved",
-  "firm": "unknown-7914-0221-00"
+  "firm": "Greenway Landscape Architecture"
  },
  "7914-0222-00": {
   "status": "http-404",
@@ -1663,7 +1663,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0225-00"
+  "firm": "Cameron Land Surveying"
  },
  "7914-0226-00": {
   "status": "http-404",
@@ -1725,7 +1725,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0232-00"
+  "firm": "Cameron Land Surveying"
  },
  "7914-0233-00": {
   "status": "fetched",
@@ -1815,7 +1815,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0242-00"
+  "firm": "Gill Drafting"
  },
  "7914-0243-00": {
   "status": "fetched",
@@ -1854,7 +1854,7 @@
    "townhouse"
   ],
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0245-00"
+  "firm": "GBL ARCHITECTS"
  },
  "7914-0246-00": {
   "status": "fetched",
@@ -1884,7 +1884,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0202-00"
+  "firm": "GREWAL & ASSOCIATES"
  },
  "7914-0249-00": {
   "status": "fetched",
@@ -1978,7 +1978,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "third-reading",
-  "firm": "unknown-7914-0255-00"
+  "firm": "barnett dembek ARCHITECTS"
  },
  "7914-0256-00": {
   "status": "fetched",
@@ -2001,7 +2001,7 @@
    "townhouse"
   ],
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0256-00"
+  "firm": "barnett dembek"
  },
  "7914-0257-00": {
   "status": "fetched",
@@ -2042,7 +2042,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0258-00"
+  "firm": "barnett dembek"
  },
  "7914-0259-00": {
   "status": "http-404",
@@ -2061,7 +2061,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0260-00"
+  "firm": "ZGF COTTER"
  },
  "7914-0261-00": {
   "status": "fetched",
@@ -2090,7 +2090,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0262-00"
+  "firm": "barnett dembek"
  },
  "7914-0263-00": {
   "status": "fetched",
@@ -2254,7 +2254,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0278-00"
+  "firm": "H.Y. AND ASSOCIATES LAND SURVEYING"
  },
  "7914-0279-00": {
   "status": "fetched",
@@ -2308,7 +2308,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0283-00"
+  "firm": "COSMOS"
  },
  "7914-0284-00": {
   "status": "fetched",
@@ -2445,7 +2445,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0299-00"
+  "firm": "DHALIWAL & ASSOCIATES LAND SURVEYING"
  },
  "7914-0300-00": {
   "status": "fetched",
@@ -2550,7 +2550,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0307-00"
+  "firm": "DHALIWAL & ASSOCIATES LAND SURVEYING"
  },
  "7914-0308-00": {
   "status": "fetched",
@@ -2565,7 +2565,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "adopted",
-  "firm": "unknown-7914-0308-00"
+  "firm": "Hub Engineering"
  },
  "7914-0309-00": {
   "status": "fetched",
@@ -2606,7 +2606,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0311-00"
+  "firm": "Underwater Land Surveying"
  },
  "7914-0312-00": {
   "status": "fetched",
@@ -2619,7 +2619,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0312-00"
+  "firm": "Beedie Development Group"
  },
  "7914-0313-00": {
   "status": "fetched",
@@ -2951,7 +2951,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0342-00"
+  "firm": "Cameron Land Surveying"
  },
  "7914-0343-00": {
   "status": "fetched",
@@ -3039,7 +3039,7 @@
    "townhomes"
   ],
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0208-00"
+  "firm": "EKISTICS Architecture"
  },
  "7914-0349-00": {
   "status": "fetched",
@@ -3052,7 +3052,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0349-00"
+  "firm": "WSP"
  },
  "7914-0350-00": {
   "status": "fetched",
@@ -3180,7 +3180,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0360-00"
+  "firm": "Jonathan Losee"
  },
  "7914-0361-00": {
   "status": "fetched",
@@ -3193,7 +3193,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0361-00"
+  "firm": "Jonathan Losee Ltd. Landscape Architecture"
  },
  "7914-0362-00": {
   "status": "fetched",
@@ -3254,7 +3254,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0366-00"
+  "firm": "Coastland engineering & surveying"
  },
  "7914-0367-00": {
   "status": "fetched",
@@ -3269,7 +3269,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0367-00"
+  "firm": "MIKE FADUM AND ASSOCIATES"
  },
  "7914-0368-00": {
   "status": "fetched",
@@ -3306,7 +3306,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0371-00"
+  "firm": "Hub Engineering"
  },
  "7914-0372-00": {
   "status": "fetched",
@@ -3344,7 +3344,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0375-00"
+  "firm": "Dunway Hayes"
  },
  "7914-0376-00": {
   "status": "fetched",
@@ -3471,7 +3471,7 @@
   "plan_number_validation": {},
   "dev_type": "single-family",
   "lifecycle": "denied",
-  "firm": "unknown-7915-0002-00"
+  "firm": "Hub Engineering"
  },
  "7915-0003-00": {
   "status": "fetched",
@@ -3770,7 +3770,7 @@
   "plan_number_validation": {},
   "dev_type": "single-family",
   "lifecycle": "mentioned",
-  "firm": "unknown-7915-0020-00"
+  "firm": "Onderwater Land Surveying"
  },
  "7915-0021-00": {
   "status": "fetched",
@@ -3847,7 +3847,7 @@
   },
   "dev_type": "single-family",
   "lifecycle": "built",
-  "firm": "unknown-7915-0028-00"
+  "firm": "McElhanney Associates Land Surveying"
  },
  "7915-0029-00": {
   "status": "http-404",
@@ -3883,7 +3883,7 @@
    "townhouse"
   ],
   "lifecycle": "unknown",
-  "firm": "unknown-7914-0362-00"
+  "firm": "FOCUS ARCHITECTURE INCORPORATED"
  },
  "7915-0032-00": {
   "status": "fetched",
@@ -4160,7 +4160,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "approved",
-  "firm": "unknown-7913-0011-00"
+  "firm": "FRANCL ARCHITECTURE"
  },
  "7913-0012-00": {
   "status": "fetched",
@@ -4185,7 +4185,7 @@
   ],
   "dev_type": "single-family",
   "lifecycle": "unknown",
-  "firm": "unknown-7913-0013-00"
+  "firm": "H.Y. ENGINEERING"
  },
  "7913-0014-00": {
   "status": "fetched",
