@@ -331,6 +331,14 @@ with right:
         if not pages:
             man = json.loads((CORPUS / "manifest.json").read_text())
             pages = [p for p in man.get(app, {}).get("site_pages", []) if p != 0]
+        imagery = sorted(glob.glob(str(GOLDENS / "imagery" / f"{app}.*.png")))
+        if imagery:
+            with st.expander("🛰️ satellite overlay — fabric rings on "
+                             "Esri World Imagery", expanded=False):
+                for im in imagery:
+                    plan = Path(im).name.split(".")[1]
+                    st.caption(f"plan {plan}")
+                    st.image(im, use_container_width=True)
         hl = st.checkbox("🔍 highlight reader hits — "
                          "blue = banked lot number, green = banked area",
                          value=True)
