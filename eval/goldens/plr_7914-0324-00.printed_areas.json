@@ -1,0 +1,32 @@
+{
+ "parcels": [
+  {
+   "id": "LOT 1",
+   "area": 3228.0
+  },
+  {
+   "id": "LOT 2",
+   "area": 98.0
+  },
+  {
+   "id": "LOT 29",
+   "area": 3925.0
+  }
+ ],
+ "_provenance": {
+  "source": "PLR_7914-0324-00.pdf",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "protocol": "single list prompt per page (no grid crops)",
+  "page_lot_counts": {
+   "18": 0,
+   "19": 1,
+   "21": 0,
+   "22": 0,
+   "27": 0,
+   "31": 0,
+   "41": 0,
+   "48": 0
+  },
+  "n_lots": 3
+ }
+}

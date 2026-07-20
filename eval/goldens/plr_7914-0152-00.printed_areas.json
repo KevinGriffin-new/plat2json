@@ -1,0 +1,192 @@
+{
+ "parcels": [
+  {
+   "id": "LOT 1",
+   "area": 1020.0
+  },
+  {
+   "id": "LOT 2",
+   "area": 542.5
+  },
+  {
+   "id": "LOT 3",
+   "area": 526.3
+  },
+  {
+   "id": "LOT 4",
+   "area": 348.4
+  },
+  {
+   "id": "LOT 5",
+   "area": 396.6
+  },
+  {
+   "id": "LOT 6",
+   "area": 362.8
+  },
+  {
+   "id": "LOT 7",
+   "area": 372.0
+  },
+  {
+   "id": "LOT 8",
+   "area": 371.8
+  },
+  {
+   "id": "LOT 9",
+   "area": 371.8
+  },
+  {
+   "id": "LOT 10",
+   "area": 371.9
+  },
+  {
+   "id": "LOT 11",
+   "area": 371.9
+  },
+  {
+   "id": "LOT 12",
+   "area": 743.7
+  },
+  {
+   "id": "LOT 13",
+   "area": 373.1
+  },
+  {
+   "id": "LOT 14",
+   "area": 371.8
+  },
+  {
+   "id": "LOT 15",
+   "area": 371.8
+  },
+  {
+   "id": "LOT 16",
+   "area": 462.5
+  },
+  {
+   "id": "LOT 17",
+   "area": 519.2
+  },
+  {
+   "id": "LOT 18",
+   "area": 348.4
+  },
+  {
+   "id": "LOT 19",
+   "area": 369.1
+  },
+  {
+   "id": "LOT 20",
+   "area": 452.4
+  },
+  {
+   "id": "LOT 21",
+   "area": 500.4
+  },
+  {
+   "id": "LOT 22",
+   "area": 581.5
+  },
+  {
+   "id": "LOT 23",
+   "area": 660.8
+  },
+  {
+   "id": "LOT 24",
+   "area": 737.6
+  },
+  {
+   "id": "LOT 25",
+   "area": 814.5
+  },
+  {
+   "id": "LOT 26",
+   "area": 891.3
+  },
+  {
+   "id": "LOT 27",
+   "area": 968.2
+  },
+  {
+   "id": "LOT 28",
+   "area": 975.2
+  },
+  {
+   "id": "LOT 29",
+   "area": 395.1
+  },
+  {
+   "id": "LOT 30",
+   "area": 381.8
+  },
+  {
+   "id": "LOT 31",
+   "area": 404.0
+  },
+  {
+   "id": "LOT 32",
+   "area": 453.6
+  },
+  {
+   "id": "LOT 33",
+   "area": 407.3
+  },
+  {
+   "id": "LOT 34",
+   "area": 438.2
+  },
+  {
+   "id": "LOT 35",
+   "area": 532.4
+  },
+  {
+   "id": "LOT 36",
+   "area": 371.5
+  },
+  {
+   "id": "LOT 37",
+   "area": 374.8
+  },
+  {
+   "id": "LOT 38",
+   "area": 416.6
+  },
+  {
+   "id": "LOT 39",
+   "area": 458.0
+  },
+  {
+   "id": "LOT 40",
+   "area": 454.9
+  },
+  {
+   "id": "LOT 41",
+   "area": 424.8
+  },
+  {
+   "id": "LOT 42",
+   "area": 392.3
+  },
+  {
+   "id": "LOT 43",
+   "area": 386.2
+  },
+  {
+   "id": "LOT 44",
+   "area": 380.1
+  }
+ ],
+ "_provenance": {
+  "source": "PLR_7914-0152-00.pdf",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "protocol": "single list prompt per page (no grid crops)",
+  "page_lot_counts": {
+   "5": 0,
+   "8": 44,
+   "11": 1,
+   "16": 44
+  },
+  "n_lots": 44
+ }
+}

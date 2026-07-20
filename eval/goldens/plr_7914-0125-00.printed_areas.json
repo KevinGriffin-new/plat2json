@@ -1,0 +1,162 @@
+{
+ "parcels": [
+  {
+   "id": "LOT 1",
+   "area": 2340.0
+  },
+  {
+   "id": "LOT 2",
+   "area": 1240.0
+  },
+  {
+   "id": "LOT 3",
+   "area": 1322.0
+  },
+  {
+   "id": "LOT 4",
+   "area": 394.0
+  },
+  {
+   "id": "LOT 5",
+   "area": 394.0
+  },
+  {
+   "id": "LOT 6",
+   "area": 340.0
+  },
+  {
+   "id": "LOT 7",
+   "area": 345.0
+  },
+  {
+   "id": "LOT 8",
+   "area": 349.0
+  },
+  {
+   "id": "LOT 9",
+   "area": 349.0
+  },
+  {
+   "id": "LOT 10",
+   "area": 349.0
+  },
+  {
+   "id": "LOT 11",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 12",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 13",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 14",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 15",
+   "area": 353.0
+  },
+  {
+   "id": "LOT 16",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 17",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 18",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 19",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 20",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 21",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 22",
+   "area": 347.0
+  },
+  {
+   "id": "LOT 23",
+   "area": 345.0
+  },
+  {
+   "id": "LOT 24",
+   "area": 325.0
+  },
+  {
+   "id": "LOT 25",
+   "area": 353.0
+  },
+  {
+   "id": "LOT 26",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 27",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 28",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 29",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 30",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 31",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 32",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 33",
+   "area": 344.0
+  },
+  {
+   "id": "LOT 34",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 35",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 36",
+   "area": 5586.7
+  }
+ ],
+ "_provenance": {
+  "source": "PLR_7914-0125-00.pdf",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "protocol": "single list prompt per page (no grid crops)",
+  "page_lot_counts": {
+   "12": 0,
+   "15": 0,
+   "16": 34,
+   "27": 34,
+   "34": 0,
+   "35": 32
+  },
+  "n_lots": 36
+ }
+}

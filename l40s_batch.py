@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""l40s_batch.py — corpus-wide lot/area read via NVIDIA NIM VL endpoint.
+"""l40s_batch.py — corpus-wide lot/area read via hosted VL endpoint.
 
 Sweeps every fetched Surrey PLR report with site-plan pages, renders each
 site page, asks the VL model for lot numbers + areas, and banks per-app
@@ -9,6 +9,7 @@ suffices — 10× faster than the per-lot crop approach.
 
     python l40s_batch.py --corpus corpus/surrey_plr --year 7915
     python l40s_batch.py --corpus corpus/surrey_plr  # all years
+    python l40s_batch.py --corpus corpus/surrey_plr --apps 7915-0038-00
 """
 import argparse
 import json
@@ -22,16 +23,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "eval", "harness"))
 
+import nvidia_vlm
 from nvidia_vlm import vlm_chat
 
+# NB: no literal example area values in this prompt — the model parrots
+# them on pages with no readable areas (observed: 100 fabricated lots all
+# with the former example area, on a landscape sheet with zero lots).
 LOT_AREA_PROMPT = """This is a subdivision plan page. List every proposed LOT
 you can see with its printed area. Return ONLY a JSON array; each item
 {"lot":<integer>,"area_m2":<number>}. Read the lot number (large integer
-printed inside each parcel) and the area (horizontal text like '930.0 m2'
-or '0.132 ha' beneath or near the lot number). If the area is in hectares,
+printed inside each parcel) and the area (horizontal text in square metres
+or hectares beneath or near the lot number). If the area is in hectares,
 convert to m2 (× 10000). Omit unreadable lots. Do NOT include road widths,
 dimensions, parks, adjacent-plan parcels, or lots without printed areas.
-No prose, no fence."""
+Only report numbers actually printed on this page; if no lots have printed
+areas, return []. No prose, no fence."""
 
 LOT_COUNT_PROMPT = """Look at this subdivision plan page. Count ONLY the
 NUMBERED LOTS that have BOTH a lot number AND a printed area (in m2 or ha)
@@ -41,7 +47,8 @@ right-of-way, parks, remainder parcels, or any lot without a printed area.
 Reply with ONLY an integer count."""
 
 
-def read_page_lots(pdf_path, page_idx, dpi=200, max_side=1600):
+def read_page_lots(pdf_path, page_idx, dpi=200, max_side=1600,
+                   max_tokens=3000):
     """Read lot+area pairs from one page. Returns (lots_list, lot_count)."""
     import fitz
     from PIL import Image
@@ -56,10 +63,13 @@ def read_page_lots(pdf_path, page_idx, dpi=200, max_side=1600):
 
     # lot+area list
     try:
-        ans = vlm_chat(img, LOT_AREA_PROMPT, max_tokens=3000,
-                       max_side=max_side, temperature=0, timeout=120)
+        ans = vlm_chat(img, LOT_AREA_PROMPT, max_tokens=max_tokens,
+                       max_side=max_side, temperature=0, timeout=180)
     except Exception as e:
         print(f"    read error: {e}")
+        return [], 0
+    if not ans:
+        print("    read error: empty response")
         return [], 0
 
     lots = []
@@ -83,12 +93,29 @@ def read_page_lots(pdf_path, page_idx, dpi=200, max_side=1600):
     # lot count (for routing validation)
     lot_count = 0
     try:
-        ans2 = vlm_chat(img, LOT_COUNT_PROMPT, max_tokens=10,
+        ans2 = vlm_chat(img, LOT_COUNT_PROMPT, max_tokens=100,
                         max_side=max_side, temperature=0, timeout=60)
         m2 = re.search(r'\d+', ans2)
         lot_count = int(m2.group()) if m2 else 0
     except Exception:
         pass
+
+    # hallucination guard: a big list read on a page the count probe says
+    # is empty is fabrication (observed: 100 sequential parroted lots on a
+    # landscape sheet), not a probe failure — discard the list
+    if len(lots) >= 10 and lot_count == 0:
+        print(f"    HALLUCINATION GUARD: {len(lots)} lots read but count "
+              f"probe says 0 — discarding page read")
+        lots = []
+    # uniform-area guard: >=10 lots all sharing one identical area with a
+    # zero or wildly disagreeing count probe is the same failure
+    if len(lots) >= 10:
+        from collections import Counter
+        top_area, top_n = Counter(l["area_m2"] for l in lots).most_common(1)[0]
+        if top_n >= 0.9 * len(lots) and lot_count < len(lots) // 2:
+            print(f"    HALLUCINATION GUARD: {top_n}/{len(lots)} lots share "
+                  f"area {top_area}, count probe {lot_count} — discarding")
+            lots = []
 
     return lots, lot_count
 
@@ -105,7 +132,11 @@ def main():
                     help="where to write printed-areas goldens")
     ap.add_argument("--skip-existing", action="store_true",
                     help="skip apps that already have a golden")
+    ap.add_argument("--apps", default=None,
+                    help="comma-separated app keys (e.g. 7915-0038-00) "
+                         "to read, overriding year/lo/hi filters")
     a = ap.parse_args()
+    only_apps = set(a.apps.split(",")) if a.apps else None
 
     manifest_path = Path(a.corpus) / "manifest.json"
     m = json.loads(manifest_path.read_text())
@@ -122,6 +153,8 @@ def main():
         if not match:
             continue
         yr, num = match.group(1), int(match.group(2))
+        if only_apps is not None and k not in only_apps:
+            continue
         if a.year and yr != a.year:
             continue
         if a.lo is not None and num < a.lo:
@@ -147,10 +180,15 @@ def main():
         print(f"[{i+1}/{len(apps)}] {app}: pages {pages}")
         all_lots = []
         page_counts = {}
+        page_lots_read = {}
+        providers = set()
         for pg in pages:
             lots, count = read_page_lots(str(pdf_path), pg, dpi=a.dpi,
                                          max_side=a.max_side)
+            if nvidia_vlm.LAST_PROVIDER:
+                providers.add(nvidia_vlm.LAST_PROVIDER)
             page_counts[str(pg)] = count
+            page_lots_read[str(pg)] = len(lots)
             if lots:
                 print(f"  p{pg}: {len(lots)} lots, count={count}")
                 all_lots.extend(lots)
@@ -175,7 +213,8 @@ def main():
             "parcels": golden_lots,
             "_provenance": {
                 "source": f"PLR_{app}.pdf",
-                "reader": "qwen3.5-397b-a17b via NVIDIA NIM",
+                "reader": "qwen3.5-397b-a17b via "
+                          + ("+".join(sorted(providers)) or "nvidia"),
                 "protocol": "single list prompt per page (no grid crops)",
                 "page_lot_counts": page_counts,
                 "n_lots": len(golden_lots),
@@ -190,10 +229,18 @@ def main():
         v = m[app]
         val = v.get("plan_number_validation", {})
         for pg_str, count in page_counts.items():
-            if pg_str in val:
-                val[pg_str]["sheet_lot_count"] = count
-                from plr_sweep import validation_route
-                val[pg_str]["route"] = validation_route(val[pg_str])
+            if pg_str not in val:
+                continue
+            # a zero count alongside a successful lot+area read means the
+            # count probe failed (empty response), not that the sheet is
+            # empty — don't poison routing with it
+            if count == 0 and page_lots_read.get(pg_str, 0) > 0:
+                print(f"  WARN p{pg_str}: count probe returned 0 but lots "
+                      f"were read; leaving sheet_lot_count untouched")
+                continue
+            val[pg_str]["sheet_lot_count"] = count
+            from plr_sweep import validation_route
+            val[pg_str]["route"] = validation_route(val[pg_str])
         v["plan_number_validation"] = val
         manifest_path.write_text(json.dumps(m, indent=1))
 

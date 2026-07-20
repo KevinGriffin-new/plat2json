@@ -7,15 +7,19 @@
   "site_pages": [
    0
   ],
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0101-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0101-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0101-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0102-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0102-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0102-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0103-00": {
   "status": "fetched",
@@ -23,11 +27,13 @@
   "bytes": 7991072,
   "n_pages": 22,
   "site_pages": [],
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0104-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0104-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0104-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0105-00": {
   "status": "fetched",
@@ -35,11 +41,13 @@
   "bytes": 1693488,
   "n_pages": 19,
   "site_pages": [],
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0106-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0106-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0106-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0107-00": {
   "status": "fetched",
@@ -59,7 +67,9 @@
    "no_mirror": true,
    "confidence": "medium"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0108-00": {
   "status": "fetched",
@@ -67,7 +77,8 @@
   "bytes": 2520213,
   "n_pages": 13,
   "site_pages": [],
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0109-00": {
   "status": "fetched",
@@ -87,7 +98,9 @@
    "no_mirror": true,
    "confidence": "none"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0110-00": {
   "status": "fetched",
@@ -104,11 +117,14 @@
    "no_mirror": true,
    "confidence": "none"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0111-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0111-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0111-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0112-00": {
   "status": "fetched",
@@ -116,7 +132,8 @@
   "bytes": 2603913,
   "n_pages": 20,
   "site_pages": [],
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0113-00": {
   "status": "fetched",
@@ -124,11 +141,13 @@
   "bytes": 2389680,
   "n_pages": 16,
   "site_pages": [],
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0114-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0114-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0114-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0115-00": {
   "status": "fetched",
@@ -138,7 +157,9 @@
   "site_pages": [
    0
   ],
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0116-00": {
   "status": "fetched",
@@ -146,7 +167,8 @@
   "bytes": 1882163,
   "site_pages": [],
   "n_pages": 12,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0117-00": {
   "status": "fetched",
@@ -166,7 +188,9 @@
    "no_mirror": true,
    "confidence": "none"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0118-00": {
   "status": "fetched",
@@ -189,7 +213,9 @@
    "no_mirror": true,
    "confidence": "none"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0119-00": {
   "status": "fetched",
@@ -207,11 +233,14 @@
    "no_mirror": true,
    "confidence": "low"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0120-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0120-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0120-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0121-00": {
   "status": "fetched",
@@ -229,7 +258,9 @@
    "no_mirror": true,
    "confidence": "high"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0122-00": {
   "status": "fetched",
@@ -237,7 +268,8 @@
   "bytes": 1927891,
   "site_pages": [],
   "n_pages": 17,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0123-00": {
   "status": "fetched",
@@ -245,11 +277,13 @@
   "bytes": 1566493,
   "site_pages": [],
   "n_pages": 15,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0124-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0124-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0124-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0125-00": {
   "status": "fetched",
@@ -285,7 +319,9 @@
    "date": "2026-07-17",
    "note": "printed EPP36953/EPP36053 are SRW refs (read correctly; absent from PMBC); registered plan number not printed on the proposal sheet. Snapshot: PLR_7914-0125-00.p16.fabric.EPP60196.json. Blind VLM printed-areas golden NOT yet banked."
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0126-00": {
   "status": "fetched",
@@ -295,7 +331,9 @@
    0
   ],
   "n_pages": 18,
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0127-00": {
   "status": "fetched",
@@ -303,11 +341,13 @@
   "bytes": 1736639,
   "site_pages": [],
   "n_pages": 13,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0128-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0128-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0128-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0129-00": {
   "status": "fetched",
@@ -315,7 +355,8 @@
   "bytes": 2168538,
   "site_pages": [],
   "n_pages": 17,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0130-00": {
   "status": "fetched",
@@ -323,7 +364,8 @@
   "bytes": 2751039,
   "site_pages": [],
   "n_pages": 21,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0131-00": {
   "status": "fetched",
@@ -331,11 +373,13 @@
   "bytes": 1951191,
   "site_pages": [],
   "n_pages": 15,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0132-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0132-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0132-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0133-00": {
   "status": "fetched",
@@ -343,15 +387,18 @@
   "bytes": 1589507,
   "site_pages": [],
   "n_pages": 14,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0134-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0134-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0134-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0135-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0135-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0135-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0136-00": {
   "status": "fetched",
@@ -359,7 +406,8 @@
   "bytes": 8032536,
   "site_pages": [],
   "n_pages": 45,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0137-00": {
   "status": "fetched",
@@ -377,7 +425,9 @@
    "no_mirror": true,
    "confidence": "medium"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0138-00": {
   "status": "fetched",
@@ -399,7 +449,9 @@
    "no_mirror": true,
    "confidence": "high"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0139-00": {
   "status": "fetched",
@@ -407,7 +459,8 @@
   "bytes": 1981658,
   "site_pages": [],
   "n_pages": 14,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0140-00": {
   "status": "fetched",
@@ -415,11 +468,13 @@
   "bytes": 1227512,
   "site_pages": [],
   "n_pages": 12,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0141-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0141-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0141-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0142-00": {
   "status": "fetched",
@@ -441,7 +496,12 @@
    "no_mirror": true,
    "confidence": "low"
   },
-  "classify_version": 2
+  "classify_version": 2,
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouses"
+  ],
+  "lifecycle": "unknown"
  },
  "7914-0143-00": {
   "status": "fetched",
@@ -449,15 +509,18 @@
   "bytes": 2843723,
   "site_pages": [],
   "n_pages": 12,
-  "classify_version": 2
+  "classify_version": 2,
+  "lifecycle": "unknown"
  },
  "7914-0144-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0144-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0144-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0145-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0145-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0145-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0146-00": {
   "status": "fetched",
@@ -465,7 +528,8 @@
   "bytes": 5689467,
   "n_pages": 18,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0147-00": {
   "status": "fetched",
@@ -553,23 +617,28 @@
     "status": "zero-hit",
     "parcel_count": 0,
     "interest_count": 0,
-    "route": "fingerprint-retrieval"
+    "route": "extraction-queue",
+    "sheet_lot_count": 6
    },
    "18": {
     "plan": "EPP89922",
     "status": "zero-hit",
     "parcel_count": 0,
     "interest_count": 0,
-    "route": "fingerprint-retrieval"
+    "route": "extraction-queue",
+    "sheet_lot_count": 4
    },
    "30": {
     "plan": "EPP89922",
     "status": "zero-hit",
     "parcel_count": 0,
     "interest_count": 0,
-    "route": "fingerprint-retrieval"
+    "route": "extraction-queue",
+    "sheet_lot_count": 5
    }
-  }
+  },
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0148-00": {
   "status": "fetched",
@@ -577,15 +646,18 @@
   "bytes": 3065085,
   "n_pages": 21,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0149-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0149-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0149-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0150-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0150-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0150-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0151-00": {
   "status": "fetched",
@@ -593,7 +665,8 @@
   "bytes": 1306681,
   "n_pages": 14,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0152-00": {
   "status": "fetched",
@@ -642,7 +715,9 @@
   },
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0153-00": {
   "status": "fetched",
@@ -650,11 +725,13 @@
   "bytes": 5687541,
   "n_pages": 29,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0154-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0154-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0154-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0155-00": {
   "status": "fetched",
@@ -719,9 +796,12 @@
     "status": "matched",
     "parcel_count": 1,
     "interest_count": 0,
-    "route": "extraction-queue"
+    "route": "extraction-queue",
+    "sheet_lot_count": 6
    }
-  }
+  },
+  "dev_type": "single-family",
+  "lifecycle": "built"
  },
  "7914-0156-00": {
   "status": "fetched",
@@ -729,7 +809,8 @@
   "bytes": 3974400,
   "n_pages": 22,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0157-00": {
   "status": "fetched",
@@ -737,7 +818,8 @@
   "bytes": 1509156,
   "n_pages": 16,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0158-00": {
   "status": "fetched",
@@ -787,7 +869,9 @@
   },
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0159-00": {
   "status": "fetched",
@@ -837,27 +921,34 @@
   },
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0160-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0160-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0160-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0161-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0161-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0161-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0162-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0162-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0162-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0163-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0163-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0163-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0164-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0164-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0164-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0165-00": {
   "status": "fetched",
@@ -870,7 +961,9 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0166-00": {
   "status": "fetched",
@@ -909,7 +1002,9 @@
    "rot_tol": null,
    "no_mirror": true,
    "confidence": "none"
-  }
+  },
+  "dev_type": "single-family",
+  "lifecycle": "built"
  },
  "7914-0167-00": {
   "status": "fetched",
@@ -932,9 +1027,12 @@
     "status": "zero-hit",
     "parcel_count": 0,
     "interest_count": 0,
-    "route": "fingerprint-retrieval"
+    "route": "extraction-queue",
+    "sheet_lot_count": 4
    }
-  }
+  },
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0168-00": {
   "status": "fetched",
@@ -951,7 +1049,9 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0169-00": {
   "status": "fetched",
@@ -959,7 +1059,8 @@
   "bytes": 2694015,
   "n_pages": 15,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0170-00": {
   "status": "fetched",
@@ -969,7 +1070,9 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0171-00": {
   "status": "fetched",
@@ -977,7 +1080,8 @@
   "bytes": 1114504,
   "n_pages": 11,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0172-00": {
   "status": "fetched",
@@ -985,11 +1089,13 @@
   "bytes": 1457007,
   "n_pages": 14,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0173-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0173-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0173-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0174-00": {
   "status": "fetched",
@@ -997,15 +1103,18 @@
   "bytes": 3517873,
   "n_pages": 28,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0175-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0175-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0175-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0176-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0176-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0176-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0177-00": {
   "status": "fetched",
@@ -1022,7 +1131,9 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0178-00": {
   "status": "fetched",
@@ -1038,7 +1149,9 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0179-00": {
   "status": "fetched",
@@ -1046,7 +1159,8 @@
   "bytes": 2727068,
   "n_pages": 19,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0180-00": {
   "status": "fetched",
@@ -1054,7 +1168,8 @@
   "bytes": 2297594,
   "n_pages": 13,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0181-00": {
   "status": "fetched",
@@ -1062,11 +1177,13 @@
   "bytes": 1211567,
   "n_pages": 11,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0182-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0182-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0182-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0183-00": {
   "status": "fetched",
@@ -1074,7 +1191,8 @@
   "bytes": 2533014,
   "n_pages": 17,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0184-00": {
   "status": "fetched",
@@ -1082,11 +1200,13 @@
   "bytes": 2487207,
   "n_pages": 23,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0185-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0185-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0185-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0186-00": {
   "status": "fetched",
@@ -1094,11 +1214,13 @@
   "bytes": 1640911,
   "n_pages": 15,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0187-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0187-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0187-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0188-00": {
   "status": "fetched",
@@ -1106,11 +1228,13 @@
   "bytes": 1719757,
   "n_pages": 16,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0189-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0189-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0189-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0190-00": {
   "status": "fetched",
@@ -1123,19 +1247,27 @@
    22,
    28,
    29
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouse"
+  ],
+  "lifecycle": "adopted"
  },
  "7914-0191-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0191-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0191-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0192-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0192-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0192-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0193-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0193-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0193-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0194-00": {
   "status": "fetched",
@@ -1143,7 +1275,8 @@
   "bytes": 4668206,
   "n_pages": 31,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0195-00": {
   "status": "fetched",
@@ -1151,11 +1284,13 @@
   "bytes": 1005532,
   "n_pages": 12,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0196-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0196-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0196-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0197-00": {
   "status": "fetched",
@@ -1163,7 +1298,8 @@
   "bytes": 1925336,
   "n_pages": 12,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0198-00": {
   "status": "fetched",
@@ -1175,7 +1311,9 @@
    0,
    12,
    13
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0199-00": {
   "status": "fetched",
@@ -1183,7 +1321,8 @@
   "bytes": 2182176,
   "n_pages": 21,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0200-00": {
   "status": "fetched",
@@ -1194,11 +1333,14 @@
   "site_pages": [
    0,
    9
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0201-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0201-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0201-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0202-00": {
   "status": "fetched",
@@ -1211,7 +1353,9 @@
    7,
    10,
    23
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0203-00": {
   "status": "fetched",
@@ -1222,7 +1366,9 @@
   "site_pages": [
    10,
    24
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0204-00": {
   "status": "fetched",
@@ -1232,7 +1378,9 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0205-00": {
   "status": "fetched",
@@ -1240,11 +1388,13 @@
   "bytes": 2076652,
   "n_pages": 19,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0206-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0206-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0206-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0207-00": {
   "status": "fetched",
@@ -1256,7 +1406,12 @@
    21,
    22,
    32
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouse"
+  ],
+  "lifecycle": "adopted"
  },
  "7914-0208-00": {
   "status": "fetched",
@@ -1274,7 +1429,12 @@
    29,
    39,
    55
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouses"
+  ],
+  "lifecycle": "adopted"
  },
  "7914-0209-00": {
   "status": "fetched",
@@ -1284,7 +1444,9 @@
   "classify_version": 2,
   "site_pages": [
    13
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0210-00": {
   "status": "fetched",
@@ -1292,7 +1454,8 @@
   "bytes": 2549924,
   "n_pages": 20,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0211-00": {
   "status": "fetched",
@@ -1300,7 +1463,8 @@
   "bytes": 2891725,
   "n_pages": 22,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0212-00": {
   "status": "fetched",
@@ -1308,7 +1472,8 @@
   "bytes": 1029639,
   "n_pages": 12,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0213-00": {
   "status": "fetched",
@@ -1323,7 +1488,9 @@
    60,
    70,
    82
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0214-00": {
   "status": "fetched",
@@ -1333,27 +1500,34 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0215-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0215-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0215-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0216-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0216-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0216-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0217-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0217-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0217-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0218-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0218-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0218-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0219-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0219-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0219-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0220-00": {
   "status": "fetched",
@@ -1363,7 +1537,9 @@
   "classify_version": 2,
   "site_pages": [
    18
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0221-00": {
   "status": "fetched",
@@ -1373,19 +1549,24 @@
   "classify_version": 2,
   "site_pages": [
    23
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "approved"
  },
  "7914-0222-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0222-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0222-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0223-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0223-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0223-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0224-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0224-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0224-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0225-00": {
   "status": "fetched",
@@ -1398,11 +1579,14 @@
    14,
    15,
    27
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0226-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0226-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0226-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0227-00": {
   "status": "fetched",
@@ -1410,7 +1594,8 @@
   "bytes": 7064850,
   "n_pages": 17,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0228-00": {
   "status": "fetched",
@@ -1420,15 +1605,19 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0229-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0229-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0229-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0230-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0230-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0230-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0231-00": {
   "status": "fetched",
@@ -1436,7 +1625,8 @@
   "bytes": 14655770,
   "n_pages": 95,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0232-00": {
   "status": "fetched",
@@ -1447,7 +1637,9 @@
   "site_pages": [
    0,
    12
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0233-00": {
   "status": "fetched",
@@ -1457,7 +1649,9 @@
   "classify_version": 2,
   "site_pages": [
    10
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0234-00": {
   "status": "fetched",
@@ -1467,15 +1661,19 @@
   "classify_version": 2,
   "site_pages": [
    14
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0235-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0235-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0235-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0236-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0236-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0236-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0237-00": {
   "status": "fetched",
@@ -1483,15 +1681,18 @@
   "bytes": 3113347,
   "n_pages": 22,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0238-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0238-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0238-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0239-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0239-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0239-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0240-00": {
   "status": "fetched",
@@ -1499,7 +1700,8 @@
   "bytes": 1484485,
   "n_pages": 13,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0241-00": {
   "status": "fetched",
@@ -1507,7 +1709,8 @@
   "bytes": 4314328,
   "n_pages": 80,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0242-00": {
   "status": "fetched",
@@ -1518,7 +1721,9 @@
   "site_pages": [
    10,
    13
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0243-00": {
   "status": "fetched",
@@ -1531,11 +1736,14 @@
    12,
    20,
    22
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0244-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0244-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0244-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0245-00": {
   "status": "fetched",
@@ -1547,7 +1755,12 @@
    0,
    15,
    22
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouse"
+  ],
+  "lifecycle": "unknown"
  },
  "7914-0246-00": {
   "status": "fetched",
@@ -1555,11 +1768,13 @@
   "bytes": 2379497,
   "n_pages": 19,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0247-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0247-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0247-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0248-00": {
   "status": "fetched",
@@ -1571,7 +1786,9 @@
    0,
    7,
    10
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0249-00": {
   "status": "fetched",
@@ -1585,15 +1802,19 @@
    5,
    7,
    11
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0250-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0250-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0250-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0251-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0251-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0251-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0252-00": {
   "status": "fetched",
@@ -1606,7 +1827,9 @@
    10,
    13,
    21
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0253-00": {
   "status": "fetched",
@@ -1620,7 +1843,12 @@
    16,
    25,
    43
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouse"
+  ],
+  "lifecycle": "unknown"
  },
  "7914-0254-00": {
   "status": "fetched",
@@ -1628,7 +1856,8 @@
   "bytes": 1789894,
   "n_pages": 16,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0255-00": {
   "status": "fetched",
@@ -1646,7 +1875,9 @@
    55,
    67,
    72
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "third-reading"
  },
  "7914-0256-00": {
   "status": "fetched",
@@ -1663,7 +1894,12 @@
    32,
    33,
    50
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouse"
+  ],
+  "lifecycle": "unknown"
  },
  "7914-0257-00": {
   "status": "fetched",
@@ -1682,7 +1918,13 @@
    36,
    37,
    38
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "multi-family",
+   "townhome"
+  ],
+  "lifecycle": "unknown"
  },
  "7914-0258-00": {
   "status": "fetched",
@@ -1694,11 +1936,14 @@
    14,
    25,
    26
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0259-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0259-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0259-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0260-00": {
   "status": "fetched",
@@ -1709,7 +1954,9 @@
   "site_pages": [
    0,
    21
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0261-00": {
   "status": "fetched",
@@ -1721,7 +1968,9 @@
    45,
    54,
    59
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "third-reading"
  },
  "7914-0262-00": {
   "status": "fetched",
@@ -1732,7 +1981,9 @@
   "site_pages": [
    0,
    7
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0263-00": {
   "status": "fetched",
@@ -1743,7 +1994,9 @@
   "site_pages": [
    10,
    18
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0264-00": {
   "status": "fetched",
@@ -1751,7 +2004,8 @@
   "bytes": 2013414,
   "n_pages": 12,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0265-00": {
   "status": "fetched",
@@ -1764,7 +2018,9 @@
    15,
    26,
    28
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0266-00": {
   "status": "fetched",
@@ -1777,11 +2033,14 @@
    11,
    17,
    18
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0267-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0267-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0267-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0268-00": {
   "status": "fetched",
@@ -1789,11 +2048,13 @@
   "bytes": 1024355,
   "n_pages": 9,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0269-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0269-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0269-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0270-00": {
   "status": "fetched",
@@ -1801,7 +2062,8 @@
   "bytes": 2620906,
   "n_pages": 18,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0271-00": {
   "status": "fetched",
@@ -1809,7 +2071,8 @@
   "bytes": 2243992,
   "n_pages": 14,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0272-00": {
   "status": "fetched",
@@ -1817,7 +2080,8 @@
   "bytes": 5592856,
   "n_pages": 20,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0273-00": {
   "status": "fetched",
@@ -1825,7 +2089,8 @@
   "bytes": 4131194,
   "n_pages": 15,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0274-00": {
   "status": "fetched",
@@ -1833,7 +2098,8 @@
   "bytes": 1159204,
   "n_pages": 11,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0275-00": {
   "status": "fetched",
@@ -1841,7 +2107,8 @@
   "bytes": 1546299,
   "n_pages": 11,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0276-00": {
   "status": "fetched",
@@ -1849,11 +2116,13 @@
   "bytes": 3540097,
   "n_pages": 22,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0277-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0277-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0277-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0278-00": {
   "status": "fetched",
@@ -1863,7 +2132,9 @@
   "classify_version": 2,
   "site_pages": [
    15
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0279-00": {
   "status": "fetched",
@@ -1871,7 +2142,8 @@
   "bytes": 6857652,
   "n_pages": 37,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "adopted"
  },
  "7914-0280-00": {
   "status": "fetched",
@@ -1881,7 +2153,9 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0281-00": {
   "status": "fetched",
@@ -1891,11 +2165,14 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0282-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0282-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0282-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0283-00": {
   "status": "fetched",
@@ -1905,7 +2182,9 @@
   "classify_version": 2,
   "site_pages": [
    7
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0284-00": {
   "status": "fetched",
@@ -1918,19 +2197,24 @@
    9,
    16,
    17
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0285-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0285-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0285-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0286-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0286-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0286-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0287-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0287-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0287-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0288-00": {
   "status": "fetched",
@@ -1938,7 +2222,8 @@
   "bytes": 6868718,
   "n_pages": 73,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0289-00": {
   "status": "fetched",
@@ -1946,19 +2231,23 @@
   "bytes": 2828564,
   "n_pages": 14,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0290-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0290-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0290-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0291-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0291-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0291-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0292-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0292-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0292-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0293-00": {
   "status": "fetched",
@@ -1972,19 +2261,24 @@
    13,
    14,
    24
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0294-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0294-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0294-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0295-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0295-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0295-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0296-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0296-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0296-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0297-00": {
   "status": "fetched",
@@ -1992,7 +2286,8 @@
   "bytes": 4635429,
   "n_pages": 16,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0298-00": {
   "status": "fetched",
@@ -2004,7 +2299,9 @@
    0,
    9,
    17
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0299-00": {
   "status": "fetched",
@@ -2015,7 +2312,9 @@
   "site_pages": [
    0,
    9
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0300-00": {
   "status": "fetched",
@@ -2030,7 +2329,9 @@
    15,
    26,
    27
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0301-00": {
   "status": "fetched",
@@ -2045,11 +2346,14 @@
    15,
    26,
    27
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0302-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0302-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0302-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0303-00": {
   "status": "fetched",
@@ -2059,7 +2363,9 @@
   "classify_version": 2,
   "site_pages": [
    14
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0304-00": {
   "status": "fetched",
@@ -2067,7 +2373,8 @@
   "bytes": 1577881,
   "n_pages": 17,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0305-00": {
   "status": "fetched",
@@ -2080,7 +2387,9 @@
    7,
    10,
    11
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0306-00": {
   "status": "fetched",
@@ -2088,7 +2397,8 @@
   "bytes": 2095945,
   "n_pages": 21,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0307-00": {
   "status": "fetched",
@@ -2100,7 +2410,9 @@
    0,
    12,
    13
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0308-00": {
   "status": "fetched",
@@ -2112,7 +2424,9 @@
    0,
    13,
    20
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0309-00": {
   "status": "fetched",
@@ -2122,7 +2436,9 @@
   "classify_version": 2,
   "site_pages": [
    11
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0310-00": {
   "status": "fetched",
@@ -2134,7 +2450,9 @@
    0,
    6,
    9
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0311-00": {
   "status": "fetched",
@@ -2144,7 +2462,9 @@
   "classify_version": 2,
   "site_pages": [
    17
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0312-00": {
   "status": "fetched",
@@ -2154,7 +2474,9 @@
   "classify_version": 2,
   "site_pages": [
    12
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0313-00": {
   "status": "fetched",
@@ -2164,7 +2486,9 @@
   "classify_version": 2,
   "site_pages": [
    9
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0314-00": {
   "status": "fetched",
@@ -2176,11 +2500,14 @@
    0,
    11,
    20
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0315-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0315-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0315-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0316-00": {
   "status": "fetched",
@@ -2190,11 +2517,14 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0317-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0317-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0317-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0318-00": {
   "status": "fetched",
@@ -2202,7 +2532,8 @@
   "bytes": 2069755,
   "n_pages": 15,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0319-00": {
   "status": "fetched",
@@ -2210,11 +2541,13 @@
   "bytes": 11765138,
   "n_pages": 73,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "adopted"
  },
  "7914-0320-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0320-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0320-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0321-00": {
   "status": "fetched",
@@ -2222,7 +2555,8 @@
   "bytes": 1781419,
   "n_pages": 16,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0322-00": {
   "status": "fetched",
@@ -2240,7 +2574,9 @@
    37,
    47,
    54
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0323-00": {
   "status": "fetched",
@@ -2255,7 +2591,9 @@
    14,
    22,
    23
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0324-00": {
   "status": "fetched",
@@ -2273,15 +2611,22 @@
    31,
    41,
    48
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouse"
+  ],
+  "lifecycle": "adopted"
  },
  "7914-0325-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0325-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0325-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0326-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0326-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0326-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0327-00": {
   "status": "fetched",
@@ -2289,7 +2634,8 @@
   "bytes": 2493916,
   "n_pages": 11,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0328-00": {
   "status": "fetched",
@@ -2297,11 +2643,13 @@
   "bytes": 4742641,
   "n_pages": 23,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0329-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0329-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0329-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0330-00": {
   "status": "fetched",
@@ -2311,7 +2659,9 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0331-00": {
   "status": "fetched",
@@ -2319,7 +2669,8 @@
   "bytes": 3127522,
   "n_pages": 14,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0332-00": {
   "status": "fetched",
@@ -2327,7 +2678,8 @@
   "bytes": 3624734,
   "n_pages": 31,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0333-00": {
   "status": "fetched",
@@ -2338,11 +2690,14 @@
   "site_pages": [
    0,
    11
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0334-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0334-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0334-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0335-00": {
   "status": "fetched",
@@ -2350,7 +2705,8 @@
   "bytes": 5284067,
   "n_pages": 15,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0336-00": {
   "status": "fetched",
@@ -2358,7 +2714,8 @@
   "bytes": 1003357,
   "n_pages": 11,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0337-00": {
   "status": "fetched",
@@ -2366,7 +2723,8 @@
   "bytes": 3380573,
   "n_pages": 30,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0338-00": {
   "status": "fetched",
@@ -2381,7 +2739,9 @@
    14,
    20,
    21
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0339-00": {
   "status": "fetched",
@@ -2391,7 +2751,9 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0340-00": {
   "status": "fetched",
@@ -2399,7 +2761,8 @@
   "bytes": 4597861,
   "n_pages": 18,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0341-00": {
   "status": "fetched",
@@ -2407,7 +2770,8 @@
   "bytes": 6368371,
   "n_pages": 25,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0342-00": {
   "status": "fetched",
@@ -2419,7 +2783,9 @@
    0,
    6,
    10
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0343-00": {
   "status": "fetched",
@@ -2427,7 +2793,8 @@
   "bytes": 1489330,
   "n_pages": 14,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0344-00": {
   "status": "fetched",
@@ -2440,7 +2807,9 @@
    18,
    38,
    44
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "denied"
  },
  "7914-0345-00": {
   "status": "fetched",
@@ -2453,7 +2822,9 @@
    8,
    11,
    19
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0346-00": {
   "status": "fetched",
@@ -2464,7 +2835,9 @@
   "site_pages": [
    0,
    10
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0347-00": {
   "status": "fetched",
@@ -2474,7 +2847,9 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0348-00": {
   "status": "fetched",
@@ -2487,7 +2862,12 @@
    17,
    28,
    51
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhomes"
+  ],
+  "lifecycle": "unknown"
  },
  "7914-0349-00": {
   "status": "fetched",
@@ -2497,7 +2877,9 @@
   "classify_version": 2,
   "site_pages": [
    8
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0350-00": {
   "status": "fetched",
@@ -2510,11 +2892,14 @@
    7,
    10,
    11
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0351-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0351-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0351-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0352-00": {
   "status": "fetched",
@@ -2522,7 +2907,8 @@
   "bytes": 10740740,
   "n_pages": 42,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0353-00": {
   "status": "fetched",
@@ -2530,7 +2916,8 @@
   "bytes": 2071586,
   "n_pages": 13,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0354-00": {
   "status": "fetched",
@@ -2544,11 +2931,17 @@
    33,
    34,
    61
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "multi-family"
+  ],
+  "lifecycle": "unknown"
  },
  "7914-0355-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0355-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0355-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0356-00": {
   "status": "fetched",
@@ -2556,7 +2949,8 @@
   "bytes": 3639660,
   "n_pages": 24,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0357-00": {
   "status": "fetched",
@@ -2568,7 +2962,9 @@
    0,
    11,
    14
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0358-00": {
   "status": "fetched",
@@ -2576,7 +2972,8 @@
   "bytes": 7470172,
   "n_pages": 29,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0359-00": {
   "status": "fetched",
@@ -2587,7 +2984,9 @@
   "site_pages": [
    0,
    8
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0360-00": {
   "status": "fetched",
@@ -2597,7 +2996,9 @@
   "classify_version": 2,
   "site_pages": [
    20
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0361-00": {
   "status": "fetched",
@@ -2607,7 +3008,9 @@
   "classify_version": 2,
   "site_pages": [
    15
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0362-00": {
   "status": "fetched",
@@ -2618,7 +3021,9 @@
   "site_pages": [
    17,
    32
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0363-00": {
   "status": "fetched",
@@ -2628,11 +3033,14 @@
   "classify_version": 2,
   "site_pages": [
    23
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0364-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0364-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0364-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0365-00": {
   "status": "fetched",
@@ -2644,7 +3052,9 @@
    0,
    14,
    17
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7914-0366-00": {
   "status": "fetched",
@@ -2655,7 +3065,9 @@
   "site_pages": [
    0,
    7
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0367-00": {
   "status": "fetched",
@@ -2667,7 +3079,9 @@
    0,
    42,
    48
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0368-00": {
   "status": "fetched",
@@ -2677,15 +3091,19 @@
   "classify_version": 2,
   "site_pages": [
    8
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0369-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0369-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0369-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0370-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0370-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0370-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0371-00": {
   "status": "fetched",
@@ -2696,7 +3114,9 @@
   "site_pages": [
    0,
    7
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0372-00": {
   "status": "fetched",
@@ -2704,7 +3124,8 @@
   "bytes": 6830036,
   "n_pages": 27,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0373-00": {
   "status": "fetched",
@@ -2712,11 +3133,13 @@
   "bytes": 13496893,
   "n_pages": 43,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0374-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0374-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0374-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0375-00": {
   "status": "fetched",
@@ -2726,7 +3149,9 @@
   "classify_version": 2,
   "site_pages": [
    29
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7914-0376-00": {
   "status": "fetched",
@@ -2734,67 +3159,83 @@
   "bytes": 1023832,
   "n_pages": 14,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7914-0377-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0377-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0377-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0378-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0378-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0378-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0379-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0379-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0379-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0380-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0380-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0380-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0381-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0381-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0381-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0382-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0382-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0382-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0383-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0383-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0383-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0384-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0384-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0384-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0385-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0385-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0385-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0386-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0386-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0386-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0387-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0387-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0387-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0388-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0388-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0388-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0389-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0389-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0389-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0390-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0390-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0390-00.pdf",
+  "lifecycle": "unknown"
  },
  "7914-0391-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0391-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7914-0391-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0001-00": {
   "status": "fetched",
@@ -2802,7 +3243,8 @@
   "bytes": 1168958,
   "n_pages": 10,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0002-00": {
   "status": "fetched",
@@ -2831,7 +3273,9 @@
   },
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "denied"
  },
  "7915-0003-00": {
   "status": "fetched",
@@ -2867,7 +3311,9 @@
   },
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0004-00": {
   "status": "fetched",
@@ -2875,7 +3321,8 @@
   "bytes": 14610360,
   "n_pages": 47,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0005-00": {
   "status": "fetched",
@@ -2924,12 +3371,14 @@
     "plan": "EPP50321",
     "status": "matched",
     "parcel_count": 47,
-    "sheet_lot_count": 1,
+    "sheet_lot_count": 29,
     "interest_count": 0,
     "route": "extraction-queue",
     "snapshot": "PLR_7915-0005-00.p11.fabric.EPP50321.json"
    }
-  }
+  },
+  "dev_type": "single-family",
+  "lifecycle": "built"
  },
  "7915-0006-00": {
   "status": "fetched",
@@ -2937,11 +3386,13 @@
   "bytes": 1310067,
   "n_pages": 9,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0007-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0007-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0007-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0008-00": {
   "status": "fetched",
@@ -2976,7 +3427,9 @@
   },
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0009-00": {
   "status": "fetched",
@@ -3019,7 +3472,9 @@
   },
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0010-00": {
   "status": "fetched",
@@ -3027,11 +3482,13 @@
   "bytes": 1395076,
   "n_pages": 10,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0011-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0011-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0011-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0012-00": {
   "status": "fetched",
@@ -3039,7 +3496,8 @@
   "bytes": 1999188,
   "n_pages": 9,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0013-00": {
   "status": "fetched",
@@ -3047,11 +3505,13 @@
   "bytes": 1186301,
   "n_pages": 11,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0014-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0014-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0014-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0015-00": {
   "status": "fetched",
@@ -3059,11 +3519,13 @@
   "bytes": 3261988,
   "n_pages": 14,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0016-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0016-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0016-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0017-00": {
   "status": "fetched",
@@ -3073,15 +3535,19 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0018-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0018-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0018-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0019-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0019-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0019-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0020-00": {
   "status": "fetched",
@@ -3094,7 +3560,9 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "mentioned"
  },
  "7915-0021-00": {
   "status": "fetched",
@@ -3102,11 +3570,13 @@
   "bytes": 1575651,
   "n_pages": 10,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0022-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0022-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0022-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0023-00": {
   "status": "fetched",
@@ -3116,23 +3586,29 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0024-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0024-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0024-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0025-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0025-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0025-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0026-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0026-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0026-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0027-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0027-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0027-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0028-00": {
   "status": "fetched",
@@ -3158,11 +3634,14 @@
     "route": "extraction-queue",
     "snapshot": "PLR_7915-0028-00.p12.fabric.EPP49074.json"
    }
-  }
+  },
+  "dev_type": "single-family",
+  "lifecycle": "built"
  },
  "7915-0029-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0029-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0029-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0030-00": {
   "status": "fetched",
@@ -3170,7 +3649,8 @@
   "bytes": 1154204,
   "n_pages": 13,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0031-00": {
   "status": "fetched",
@@ -3185,7 +3665,12 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouse"
+  ],
+  "lifecycle": "unknown"
  },
  "7915-0032-00": {
   "status": "fetched",
@@ -3200,7 +3685,9 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0033-00": {
   "status": "fetched",
@@ -3223,16 +3710,19 @@
     "plan": "EPP49261",
     "status": "matched",
     "parcel_count": 6,
-    "sheet_lot_count": 1,
+    "sheet_lot_count": 5,
     "interest_count": 0,
     "route": "extraction-queue",
     "snapshot": "PLR_7915-0033-00.p10.fabric.EPP49261.json"
    }
-  }
+  },
+  "dev_type": "single-family",
+  "lifecycle": "built"
  },
  "7915-0034-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0034-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0034-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0035-00": {
   "status": "fetched",
@@ -3249,7 +3739,9 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0036-00": {
   "status": "fetched",
@@ -3259,11 +3751,14 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0037-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0037-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0037-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0038-00": {
   "status": "fetched",
@@ -3282,7 +3777,9 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7915-0039-00": {
   "status": "fetched",
@@ -3290,11 +3787,13 @@
   "bytes": 3374554,
   "n_pages": 25,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7915-0040-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0040-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0040-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0041-00": {
   "status": "fetched",
@@ -3308,11 +3807,14 @@
   ],
   "plannum_version": 2,
   "plan_numbers": {},
-  "plan_number_validation": {}
+  "plan_number_validation": {},
+  "dev_type": "single-family",
+  "lifecycle": "adopted"
  },
  "7915-0042-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0042-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7915-0042-00.pdf",
+  "lifecycle": "unknown"
  },
  "7915-0043-00": {
   "status": "fetched",
@@ -3320,11 +3822,13 @@
   "bytes": 889357,
   "n_pages": 9,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7913-0001-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0001-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0001-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0002-00": {
   "status": "fetched",
@@ -3338,7 +3842,12 @@
    19,
    20,
    21
-  ]
+  ],
+  "dev_type": "multi-unit-townhome",
+  "dev_type_evidence": [
+   "townhouse"
+  ],
+  "lifecycle": "unknown"
  },
  "7913-0003-00": {
   "status": "fetched",
@@ -3346,7 +3855,8 @@
   "bytes": 3215514,
   "n_pages": 34,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "adopted"
  },
  "7913-0004-00": {
   "status": "fetched",
@@ -3358,11 +3868,14 @@
    0,
    7,
    10
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7913-0005-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0005-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0005-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0006-00": {
   "status": "fetched",
@@ -3372,11 +3885,14 @@
   "classify_version": 2,
   "site_pages": [
    0
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7913-0007-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0007-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0007-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0008-00": {
   "status": "fetched",
@@ -3384,7 +3900,8 @@
   "bytes": 2282146,
   "n_pages": 18,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7913-0009-00": {
   "status": "fetched",
@@ -3392,7 +3909,8 @@
   "bytes": 7101827,
   "n_pages": 15,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7913-0010-00": {
   "status": "fetched",
@@ -3400,7 +3918,8 @@
   "bytes": 2348714,
   "n_pages": 18,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7913-0011-00": {
   "status": "fetched",
@@ -3410,7 +3929,9 @@
   "classify_version": 2,
   "site_pages": [
    24
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "approved"
  },
  "7913-0012-00": {
   "status": "fetched",
@@ -3418,7 +3939,8 @@
   "bytes": 2323481,
   "n_pages": 21,
   "classify_version": 2,
-  "site_pages": []
+  "site_pages": [],
+  "lifecycle": "unknown"
  },
  "7913-0013-00": {
   "status": "fetched",
@@ -3430,7 +3952,9 @@
    0,
    12,
    23
-  ]
+  ],
+  "dev_type": "single-family",
+  "lifecycle": "unknown"
  },
  "7913-0014-00": {
   "status": "fetched",
@@ -3451,1207 +3975,1461 @@
     "plan": "LMP52538",
     "status": "matched",
     "parcel_count": 26,
-    "sheet_lot_count": 8,
+    "sheet_lot_count": 2,
     "interest_count": 0,
     "route": "single-parcel-adjudication",
     "snapshot": "PLR_7913-0014-00.p9.fabric.LMP52538.json"
    }
-  }
+  },
+  "dev_type": "single-family",
+  "lifecycle": "built"
  },
  "7913-0015-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0015-00.pdf",
-  "bytes": 4027786
+  "bytes": 4027786,
+  "lifecycle": "unknown"
  },
  "7913-0016-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0016-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0016-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0017-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0017-00.pdf",
-  "bytes": 5513594
+  "bytes": 5513594,
+  "lifecycle": "unknown"
  },
  "7913-0018-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0018-00.pdf",
-  "bytes": 6507755
+  "bytes": 6507755,
+  "lifecycle": "unknown"
  },
  "7913-0019-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0019-00.pdf",
-  "bytes": 2530499
+  "bytes": 2530499,
+  "lifecycle": "unknown"
  },
  "7913-0020-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0020-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0020-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0021-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0021-00.pdf",
-  "bytes": 2606867
+  "bytes": 2606867,
+  "lifecycle": "unknown"
  },
  "7913-0022-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0022-00.pdf",
-  "bytes": 2079148
+  "bytes": 2079148,
+  "lifecycle": "adopted"
  },
  "7913-0023-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0023-00.pdf",
-  "bytes": 1401185
+  "bytes": 1401185,
+  "lifecycle": "unknown"
  },
  "7913-0024-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0024-00.pdf",
-  "bytes": 3441526
+  "bytes": 3441526,
+  "lifecycle": "unknown"
  },
  "7913-0025-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0025-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0025-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0026-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0026-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0026-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0027-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0027-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0027-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0028-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0028-00.pdf",
-  "bytes": 1273976
+  "bytes": 1273976,
+  "lifecycle": "unknown"
  },
  "7913-0029-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0029-00.pdf",
-  "bytes": 1947989
+  "bytes": 1947989,
+  "lifecycle": "unknown"
  },
  "7913-0030-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0030-00.pdf",
-  "bytes": 7525530
+  "bytes": 7525530,
+  "lifecycle": "unknown"
  },
  "7913-0031-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0031-00.pdf",
-  "bytes": 1004422
+  "bytes": 1004422,
+  "lifecycle": "mentioned"
  },
  "7913-0032-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0032-00.pdf",
-  "bytes": 1099783
+  "bytes": 1099783,
+  "lifecycle": "unknown"
  },
  "7913-0033-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0033-00.pdf",
-  "bytes": 2916151
+  "bytes": 2916151,
+  "lifecycle": "unknown"
  },
  "7913-0034-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0034-00.pdf",
-  "bytes": 6763302
+  "bytes": 6763302,
+  "lifecycle": "unknown"
  },
  "7913-0035-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0035-00.pdf",
-  "bytes": 2197829
+  "bytes": 2197829,
+  "lifecycle": "unknown"
  },
  "7913-0036-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0036-00.pdf",
-  "bytes": 5047282
+  "bytes": 5047282,
+  "lifecycle": "unknown"
  },
  "7913-0037-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0037-00.pdf",
-  "bytes": 3428095
+  "bytes": 3428095,
+  "lifecycle": "unknown"
  },
  "7913-0038-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0038-00.pdf",
-  "bytes": 1669437
+  "bytes": 1669437,
+  "lifecycle": "unknown"
  },
  "7913-0039-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0039-00.pdf",
-  "bytes": 1790604
+  "bytes": 1790604,
+  "lifecycle": "unknown"
  },
  "7913-0040-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0040-00.pdf",
-  "bytes": 2663816
+  "bytes": 2663816,
+  "lifecycle": "unknown"
  },
  "7913-0041-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0041-00.pdf",
-  "bytes": 2229262
+  "bytes": 2229262,
+  "lifecycle": "unknown"
  },
  "7913-0042-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0042-00.pdf",
-  "bytes": 4570766
+  "bytes": 4570766,
+  "lifecycle": "unknown"
  },
  "7913-0043-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0043-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0043-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0044-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0044-00.pdf",
-  "bytes": 8299233
+  "bytes": 8299233,
+  "lifecycle": "unknown"
  },
  "7913-0045-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0045-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0045-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0046-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0046-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0046-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0047-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0047-00.pdf",
-  "bytes": 13116141
+  "bytes": 13116141,
+  "lifecycle": "unknown"
  },
  "7913-0048-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0048-00.pdf",
-  "bytes": 1764422
+  "bytes": 1764422,
+  "lifecycle": "unknown"
  },
  "7913-0049-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0049-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0049-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0050-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0050-00.pdf",
-  "bytes": 2705539
+  "bytes": 2705539,
+  "lifecycle": "unknown"
  },
  "7913-0051-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0051-00.pdf",
-  "bytes": 2706231
+  "bytes": 2706231,
+  "lifecycle": "unknown"
  },
  "7913-0052-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0052-00.pdf",
-  "bytes": 2812991
+  "bytes": 2812991,
+  "lifecycle": "unknown"
  },
  "7913-0053-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0053-00.pdf",
-  "bytes": 6768088
+  "bytes": 6768088,
+  "lifecycle": "unknown"
  },
  "7913-0054-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0054-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0054-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0055-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0055-00.pdf",
-  "bytes": 2777950
+  "bytes": 2777950,
+  "lifecycle": "unknown"
  },
  "7913-0056-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0056-00.pdf",
-  "bytes": 2592740
+  "bytes": 2592740,
+  "lifecycle": "unknown"
  },
  "7913-0057-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0057-00.pdf",
-  "bytes": 1562982
+  "bytes": 1562982,
+  "lifecycle": "unknown"
  },
  "7913-0058-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0058-00.pdf",
-  "bytes": 9339027
+  "bytes": 9339027,
+  "lifecycle": "unknown"
  },
  "7913-0059-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0059-00.pdf",
-  "bytes": 4739488
+  "bytes": 4739488,
+  "lifecycle": "unknown"
  },
  "7913-0060-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0060-00.pdf",
-  "bytes": 2671161
+  "bytes": 2671161,
+  "lifecycle": "unknown"
  },
  "7913-0061-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0061-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0061-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0062-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0062-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0062-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0063-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0063-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0063-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0064-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0064-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0064-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0065-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0065-00.pdf",
-  "bytes": 6925642
+  "bytes": 6925642,
+  "lifecycle": "unknown"
  },
  "7913-0066-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0066-00.pdf",
-  "bytes": 6622495
+  "bytes": 6622495,
+  "lifecycle": "unknown"
  },
  "7913-0067-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0067-00.pdf",
-  "bytes": 1991403
+  "bytes": 1991403,
+  "lifecycle": "unknown"
  },
  "7913-0068-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0068-00.pdf",
-  "bytes": 2310366
+  "bytes": 2310366,
+  "lifecycle": "unknown"
  },
  "7913-0069-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0069-00.pdf",
-  "bytes": 2258974
+  "bytes": 2258974,
+  "lifecycle": "unknown"
  },
  "7913-0070-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0070-00.pdf",
-  "bytes": 1872195
+  "bytes": 1872195,
+  "lifecycle": "unknown"
  },
  "7913-0071-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0071-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0071-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0072-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0072-00.pdf",
-  "bytes": 1236053
+  "bytes": 1236053,
+  "lifecycle": "unknown"
  },
  "7913-0073-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0073-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0073-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0074-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0074-00.pdf",
-  "bytes": 1557584
+  "bytes": 1557584,
+  "lifecycle": "unknown"
  },
  "7913-0075-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0075-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0075-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0076-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0076-00.pdf",
-  "bytes": 1670245
+  "bytes": 1670245,
+  "lifecycle": "unknown"
  },
  "7913-0077-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0077-00.pdf",
-  "bytes": 939316
+  "bytes": 939316,
+  "lifecycle": "adopted"
  },
  "7913-0078-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0078-00.pdf",
-  "bytes": 1869062
+  "bytes": 1869062,
+  "lifecycle": "unknown"
  },
  "7913-0079-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0079-00.pdf",
-  "bytes": 1841221
+  "bytes": 1841221,
+  "lifecycle": "unknown"
  },
  "7913-0080-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0080-00.pdf",
-  "bytes": 973285
+  "bytes": 973285,
+  "lifecycle": "unknown"
  },
  "7913-0081-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0081-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0081-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0082-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0082-00.pdf",
-  "bytes": 1999786
+  "bytes": 1999786,
+  "lifecycle": "unknown"
  },
  "7913-0083-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0083-00.pdf",
-  "bytes": 7518228
+  "bytes": 7518228,
+  "lifecycle": "unknown"
  },
  "7913-0084-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0084-00.pdf",
-  "bytes": 1139841
+  "bytes": 1139841,
+  "lifecycle": "unknown"
  },
  "7913-0085-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0085-00.pdf",
-  "bytes": 9589212
+  "bytes": 9589212,
+  "lifecycle": "unknown"
  },
  "7913-0086-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0086-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0086-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0087-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0087-00.pdf",
-  "bytes": 6709948
+  "bytes": 6709948,
+  "lifecycle": "unknown"
  },
  "7913-0088-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0088-00.pdf",
-  "bytes": 7572020
+  "bytes": 7572020,
+  "lifecycle": "mentioned"
  },
  "7913-0089-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0089-00.pdf",
-  "bytes": 11549339
+  "bytes": 11549339,
+  "lifecycle": "unknown"
  },
  "7913-0090-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0090-00.pdf",
-  "bytes": 4478057
+  "bytes": 4478057,
+  "lifecycle": "unknown"
  },
  "7913-0091-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0091-00.pdf",
-  "bytes": 12204684
+  "bytes": 12204684,
+  "lifecycle": "unknown"
  },
  "7913-0092-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0092-00.pdf",
-  "bytes": 5754931
+  "bytes": 5754931,
+  "lifecycle": "unknown"
  },
  "7913-0093-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0093-00.pdf",
-  "bytes": 1878949
+  "bytes": 1878949,
+  "lifecycle": "unknown"
  },
  "7913-0094-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0094-00.pdf",
-  "bytes": 12860508
+  "bytes": 12860508,
+  "lifecycle": "unknown"
  },
  "7913-0095-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0095-00.pdf",
-  "bytes": 2095567
+  "bytes": 2095567,
+  "lifecycle": "unknown"
  },
  "7913-0096-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0096-00.pdf",
-  "bytes": 1620818
+  "bytes": 1620818,
+  "lifecycle": "unknown"
  },
  "7913-0097-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0097-00.pdf",
-  "bytes": 2161177
+  "bytes": 2161177,
+  "lifecycle": "unknown"
  },
  "7913-0098-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0098-00.pdf",
-  "bytes": 1980945
+  "bytes": 1980945,
+  "lifecycle": "unknown"
  },
  "7913-0099-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0099-00.pdf",
-  "bytes": 3481848
+  "bytes": 3481848,
+  "lifecycle": "unknown"
  },
  "7913-0100-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0100-00.pdf",
-  "bytes": 9704840
+  "bytes": 9704840,
+  "lifecycle": "unknown"
  },
  "7913-0101-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0101-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0101-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0102-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0102-00.pdf",
-  "bytes": 1554617
+  "bytes": 1554617,
+  "lifecycle": "unknown"
  },
  "7913-0103-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0103-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0103-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0104-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0104-00.pdf",
-  "bytes": 5346049
+  "bytes": 5346049,
+  "lifecycle": "unknown"
  },
  "7913-0105-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0105-00.pdf",
-  "bytes": 21436090
+  "bytes": 21436090,
+  "lifecycle": "unknown"
  },
  "7913-0106-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0106-00.pdf",
-  "bytes": 15905944
+  "bytes": 15905944,
+  "lifecycle": "unknown"
  },
  "7913-0107-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0107-00.pdf",
-  "bytes": 3312251
+  "bytes": 3312251,
+  "lifecycle": "unknown"
  },
  "7913-0108-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0108-00.pdf",
-  "bytes": 1705777
+  "bytes": 1705777,
+  "lifecycle": "unknown"
  },
  "7913-0109-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0109-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0109-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0110-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0110-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0110-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0111-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0111-00.pdf",
-  "bytes": 2093579
+  "bytes": 2093579,
+  "lifecycle": "unknown"
  },
  "7913-0112-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0112-00.pdf",
-  "bytes": 3521710
+  "bytes": 3521710,
+  "lifecycle": "unknown"
  },
  "7913-0113-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0113-00.pdf",
-  "bytes": 8791421
+  "bytes": 8791421,
+  "lifecycle": "mentioned"
  },
  "7913-0114-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0114-00.pdf",
-  "bytes": 3346004
+  "bytes": 3346004,
+  "lifecycle": "unknown"
  },
  "7913-0115-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0115-00.pdf",
-  "bytes": 7407801
+  "bytes": 7407801,
+  "lifecycle": "unknown"
  },
  "7913-0116-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0116-00.pdf",
-  "bytes": 4524367
+  "bytes": 4524367,
+  "lifecycle": "unknown"
  },
  "7913-0117-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0117-00.pdf",
-  "bytes": 1253647
+  "bytes": 1253647,
+  "lifecycle": "unknown"
  },
  "7913-0118-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0118-00.pdf",
-  "bytes": 3906677
+  "bytes": 3906677,
+  "lifecycle": "unknown"
  },
  "7913-0119-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0119-00.pdf",
-  "bytes": 4622239
+  "bytes": 4622239,
+  "lifecycle": "unknown"
  },
  "7913-0120-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0120-00.pdf",
-  "bytes": 5631803
+  "bytes": 5631803,
+  "lifecycle": "unknown"
  },
  "7913-0121-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0121-00.pdf",
-  "bytes": 4508635
+  "bytes": 4508635,
+  "lifecycle": "unknown"
  },
  "7913-0122-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0122-00.pdf",
-  "bytes": 2454514
+  "bytes": 2454514,
+  "lifecycle": "mentioned"
  },
  "7913-0123-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0123-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0123-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0124-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0124-00.pdf",
-  "bytes": 2218464
+  "bytes": 2218464,
+  "lifecycle": "unknown"
  },
  "7913-0125-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0125-00.pdf",
-  "bytes": 6339163
+  "bytes": 6339163,
+  "lifecycle": "unknown"
  },
  "7913-0126-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0126-00.pdf",
-  "bytes": 1039860
+  "bytes": 1039860,
+  "lifecycle": "unknown"
  },
  "7913-0127-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0127-00.pdf",
-  "bytes": 11814869
+  "bytes": 11814869,
+  "lifecycle": "unknown"
  },
  "7913-0128-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0128-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0128-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0129-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0129-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0129-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0130-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0130-00.pdf",
-  "bytes": 1658277
+  "bytes": 1658277,
+  "lifecycle": "unknown"
  },
  "7913-0131-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0131-00.pdf",
-  "bytes": 1980104
+  "bytes": 1980104,
+  "lifecycle": "unknown"
  },
  "7913-0132-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0132-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0132-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0133-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0133-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0133-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0134-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0134-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0134-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0135-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0135-00.pdf",
-  "bytes": 3710557
+  "bytes": 3710557,
+  "lifecycle": "unknown"
  },
  "7913-0136-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0136-00.pdf",
-  "bytes": 1225152
+  "bytes": 1225152,
+  "lifecycle": "unknown"
  },
  "7913-0137-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0137-00.pdf",
-  "bytes": 1272396
+  "bytes": 1272396,
+  "lifecycle": "denied"
  },
  "7913-0138-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0138-00.pdf",
-  "bytes": 1624193
+  "bytes": 1624193,
+  "lifecycle": "unknown"
  },
  "7913-0139-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0139-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0139-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0140-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0140-00.pdf",
-  "bytes": 16487572
+  "bytes": 16487572,
+  "lifecycle": "mentioned"
  },
  "7913-0141-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0141-00.pdf",
-  "bytes": 3144616
+  "bytes": 3144616,
+  "lifecycle": "unknown"
  },
  "7913-0142-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0142-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0142-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0143-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0143-00.pdf",
-  "bytes": 1791410
+  "bytes": 1791410,
+  "lifecycle": "unknown"
  },
  "7913-0144-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0144-00.pdf",
-  "bytes": 1516483
+  "bytes": 1516483,
+  "lifecycle": "unknown"
  },
  "7913-0145-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0145-00.pdf",
-  "bytes": 4986712
+  "bytes": 4986712,
+  "lifecycle": "unknown"
  },
  "7913-0146-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0146-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0146-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0147-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0147-00.pdf",
-  "bytes": 2067747
+  "bytes": 2067747,
+  "lifecycle": "unknown"
  },
  "7913-0148-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0148-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0148-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0149-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0149-00.pdf",
-  "bytes": 3587698
+  "bytes": 3587698,
+  "lifecycle": "adopted"
  },
  "7913-0150-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0150-00.pdf",
-  "bytes": 2833768
+  "bytes": 2833768,
+  "lifecycle": "unknown"
  },
  "7913-0151-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0151-00.pdf",
-  "bytes": 966371
+  "bytes": 966371,
+  "lifecycle": "unknown"
  },
  "7913-0152-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0152-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0152-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0153-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0153-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0153-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0154-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0154-00.pdf",
-  "bytes": 2220636
+  "bytes": 2220636,
+  "lifecycle": "adopted"
  },
  "7913-0155-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0155-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0155-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0156-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0156-00.pdf",
-  "bytes": 2968706
+  "bytes": 2968706,
+  "lifecycle": "adopted"
  },
  "7913-0157-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0157-00.pdf",
-  "bytes": 1379278
+  "bytes": 1379278,
+  "lifecycle": "unknown"
  },
  "7913-0158-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0158-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0158-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0159-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0159-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0159-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0160-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0160-00.pdf",
-  "bytes": 5034873
+  "bytes": 5034873,
+  "lifecycle": "unknown"
  },
  "7913-0161-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0161-00.pdf",
-  "bytes": 4514182
+  "bytes": 4514182,
+  "lifecycle": "unknown"
  },
  "7913-0162-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0162-00.pdf",
-  "bytes": 9934842
+  "bytes": 9934842,
+  "lifecycle": "unknown"
  },
  "7913-0163-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0163-00.pdf",
-  "bytes": 1212471
+  "bytes": 1212471,
+  "lifecycle": "unknown"
  },
  "7913-0164-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0164-00.pdf",
-  "bytes": 8391174
+  "bytes": 8391174,
+  "lifecycle": "unknown"
  },
  "7913-0165-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0165-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0165-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0166-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0166-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0166-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0167-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0167-00.pdf",
-  "bytes": 1315809
+  "bytes": 1315809,
+  "lifecycle": "unknown"
  },
  "7913-0168-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0168-00.pdf",
-  "bytes": 4899360
+  "bytes": 4899360,
+  "lifecycle": "unknown"
  },
  "7913-0169-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0169-00.pdf",
-  "bytes": 3623348
+  "bytes": 3623348,
+  "lifecycle": "unknown"
  },
  "7913-0170-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0170-00.pdf",
-  "bytes": 7880762
+  "bytes": 7880762,
+  "lifecycle": "unknown"
  },
  "7913-0171-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0171-00.pdf",
-  "bytes": 1474822
+  "bytes": 1474822,
+  "lifecycle": "unknown"
  },
  "7913-0172-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0172-00.pdf",
-  "bytes": 7414397
+  "bytes": 7414397,
+  "lifecycle": "unknown"
  },
  "7913-0173-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0173-00.pdf",
-  "bytes": 2095732
+  "bytes": 2095732,
+  "lifecycle": "unknown"
  },
  "7913-0174-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0174-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0174-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0175-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0175-00.pdf",
-  "bytes": 2179126
+  "bytes": 2179126,
+  "lifecycle": "unknown"
  },
  "7913-0176-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0176-00.pdf",
-  "bytes": 2822189
+  "bytes": 2822189,
+  "lifecycle": "adopted"
  },
  "7913-0177-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0177-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0177-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0178-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0178-00.pdf",
-  "bytes": 4106643
+  "bytes": 4106643,
+  "lifecycle": "unknown"
  },
  "7913-0179-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0179-00.pdf",
-  "bytes": 1827623
+  "bytes": 1827623,
+  "lifecycle": "unknown"
  },
  "7913-0180-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0180-00.pdf",
-  "bytes": 2158474
+  "bytes": 2158474,
+  "lifecycle": "unknown"
  },
  "7913-0181-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0181-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0181-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0182-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0182-00.pdf",
-  "bytes": 2702230
+  "bytes": 2702230,
+  "lifecycle": "unknown"
  },
  "7913-0183-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0183-00.pdf",
-  "bytes": 15041332
+  "bytes": 15041332,
+  "lifecycle": "unknown"
  },
  "7913-0184-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0184-00.pdf",
-  "bytes": 3277906
+  "bytes": 3277906,
+  "lifecycle": "unknown"
  },
  "7913-0185-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0185-00.pdf",
-  "bytes": 4804375
+  "bytes": 4804375,
+  "lifecycle": "unknown"
  },
  "7913-0186-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0186-00.pdf",
-  "bytes": 1496840
+  "bytes": 1496840,
+  "lifecycle": "unknown"
  },
  "7913-0187-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0187-00.pdf",
-  "bytes": 4968820
+  "bytes": 4968820,
+  "lifecycle": "unknown"
  },
  "7913-0188-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0188-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0188-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0189-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0189-00.pdf",
-  "bytes": 17034986
+  "bytes": 17034986,
+  "lifecycle": "unknown"
  },
  "7913-0190-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0190-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0190-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0191-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0191-00.pdf",
-  "bytes": 2497244
+  "bytes": 2497244,
+  "lifecycle": "unknown"
  },
  "7913-0192-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0192-00.pdf",
-  "bytes": 1889980
+  "bytes": 1889980,
+  "lifecycle": "unknown"
  },
  "7913-0193-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0193-00.pdf",
-  "bytes": 3014644
+  "bytes": 3014644,
+  "lifecycle": "adopted"
  },
  "7913-0194-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0194-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0194-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0195-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0195-00.pdf",
-  "bytes": 2225149
+  "bytes": 2225149,
+  "lifecycle": "unknown"
  },
  "7913-0196-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0196-00.pdf",
-  "bytes": 4132438
+  "bytes": 4132438,
+  "lifecycle": "unknown"
  },
  "7913-0197-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0197-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0197-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0198-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0198-00.pdf",
-  "bytes": 4258868
+  "bytes": 4258868,
+  "lifecycle": "unknown"
  },
  "7913-0199-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0199-00.pdf",
-  "bytes": 2705572
+  "bytes": 2705572,
+  "lifecycle": "unknown"
  },
  "7913-0200-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0200-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0200-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0201-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0201-00.pdf",
-  "bytes": 7719008
+  "bytes": 7719008,
+  "lifecycle": "unknown"
  },
  "7913-0202-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0202-00.pdf",
-  "bytes": 3727697
+  "bytes": 3727697,
+  "lifecycle": "unknown"
  },
  "7913-0203-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0203-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0203-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0204-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0204-00.pdf",
-  "bytes": 1658705
+  "bytes": 1658705,
+  "lifecycle": "unknown"
  },
  "7913-0205-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0205-00.pdf",
-  "bytes": 4016703
+  "bytes": 4016703,
+  "lifecycle": "unknown"
  },
  "7913-0206-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0206-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0206-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0207-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0207-00.pdf",
-  "bytes": 2449939
+  "bytes": 2449939,
+  "lifecycle": "unknown"
  },
  "7913-0208-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0208-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0208-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0209-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0209-00.pdf",
-  "bytes": 11967036
+  "bytes": 11967036,
+  "lifecycle": "unknown"
  },
  "7913-0210-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0210-00.pdf",
-  "bytes": 1203294
+  "bytes": 1203294,
+  "lifecycle": "unknown"
  },
  "7913-0211-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0211-00.pdf",
-  "bytes": 3923720
+  "bytes": 3923720,
+  "lifecycle": "unknown"
  },
  "7913-0212-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0212-00.pdf",
-  "bytes": 1189842
+  "bytes": 1189842,
+  "lifecycle": "unknown"
  },
  "7913-0213-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0213-00.pdf",
-  "bytes": 1922520
+  "bytes": 1922520,
+  "lifecycle": "unknown"
  },
  "7913-0214-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0214-00.pdf",
-  "bytes": 4381417
+  "bytes": 4381417,
+  "lifecycle": "unknown"
  },
  "7913-0215-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0215-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0215-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0216-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0216-00.pdf",
-  "bytes": 7440956
+  "bytes": 7440956,
+  "lifecycle": "unknown"
  },
  "7913-0217-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0217-00.pdf",
-  "bytes": 4869603
+  "bytes": 4869603,
+  "lifecycle": "unknown"
  },
  "7913-0218-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0218-00.pdf",
-  "bytes": 2655752
+  "bytes": 2655752,
+  "lifecycle": "unknown"
  },
  "7913-0219-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0219-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0219-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0220-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0220-00.pdf",
-  "bytes": 12094521
+  "bytes": 12094521,
+  "lifecycle": "unknown"
  },
  "7913-0221-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0221-00.pdf",
-  "bytes": 1019187
+  "bytes": 1019187,
+  "lifecycle": "unknown"
  },
  "7913-0222-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0222-00.pdf",
-  "bytes": 5568240
+  "bytes": 5568240,
+  "lifecycle": "unknown"
  },
  "7913-0223-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0223-00.pdf",
-  "bytes": 12551946
+  "bytes": 12551946,
+  "lifecycle": "unknown"
  },
  "7913-0224-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0224-00.pdf",
-  "bytes": 2816964
+  "bytes": 2816964,
+  "lifecycle": "unknown"
  },
  "7913-0225-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0225-00.pdf",
-  "bytes": 8850137
+  "bytes": 8850137,
+  "lifecycle": "unknown"
  },
  "7913-0226-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0226-00.pdf",
-  "bytes": 2453447
+  "bytes": 2453447,
+  "lifecycle": "unknown"
  },
  "7913-0227-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0227-00.pdf",
-  "bytes": 3542014
+  "bytes": 3542014,
+  "lifecycle": "unknown"
  },
  "7913-0228-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0228-00.pdf",
-  "bytes": 4279772
+  "bytes": 4279772,
+  "lifecycle": "adopted"
  },
  "7913-0229-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0229-00.pdf",
-  "bytes": 3494477
+  "bytes": 3494477,
+  "lifecycle": "unknown"
  },
  "7913-0230-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0230-00.pdf",
-  "bytes": 14183425
+  "bytes": 14183425,
+  "lifecycle": "unknown"
  },
  "7913-0231-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0231-00.pdf",
-  "bytes": 2421043
+  "bytes": 2421043,
+  "lifecycle": "unknown"
  },
  "7913-0232-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0232-00.pdf",
-  "bytes": 5702536
+  "bytes": 5702536,
+  "lifecycle": "unknown"
  },
  "7913-0233-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0233-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0233-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0234-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0234-00.pdf",
-  "bytes": 1039180
+  "bytes": 1039180,
+  "lifecycle": "unknown"
  },
  "7913-0235-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0235-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0235-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0236-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0236-00.pdf",
-  "bytes": 5859463
+  "bytes": 5859463,
+  "lifecycle": "unknown"
  },
  "7913-0237-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0237-00.pdf",
-  "bytes": 2351781
+  "bytes": 2351781,
+  "lifecycle": "unknown"
  },
  "7913-0238-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0238-00.pdf",
-  "bytes": 6306052
+  "bytes": 6306052,
+  "lifecycle": "unknown"
  },
  "7913-0239-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0239-00.pdf",
-  "bytes": 1964104
+  "bytes": 1964104,
+  "lifecycle": "unknown"
  },
  "7913-0240-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0240-00.pdf",
-  "bytes": 3810449
+  "bytes": 3810449,
+  "lifecycle": "unknown"
  },
  "7913-0241-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0241-00.pdf",
-  "bytes": 4492795
+  "bytes": 4492795,
+  "lifecycle": "unknown"
  },
  "7913-0242-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0242-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0242-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0243-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0243-00.pdf",
-  "bytes": 1521153
+  "bytes": 1521153,
+  "lifecycle": "adopted"
  },
  "7913-0244-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0244-00.pdf",
-  "bytes": 2610391
+  "bytes": 2610391,
+  "lifecycle": "unknown"
  },
  "7913-0245-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0245-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0245-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0246-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0246-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0246-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0247-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0247-00.pdf",
-  "bytes": 2339427
+  "bytes": 2339427,
+  "lifecycle": "unknown"
  },
  "7913-0248-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0248-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0248-00.pdf",
+  "lifecycle": "unknown"
  },
  "7913-0249-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0249-00.pdf",
-  "bytes": 2118935
+  "bytes": 2118935,
+  "lifecycle": "unknown"
  },
  "7913-0250-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7913-0250-00.pdf",
-  "bytes": 3764045
+  "bytes": 3764045,
+  "lifecycle": "unknown"
  },
  "7916-0001-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0001-00.pdf",
-  "bytes": 2145435
+  "bytes": 2145435,
+  "lifecycle": "unknown"
  },
  "7916-0002-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0002-00.pdf",
-  "bytes": 1554502
+  "bytes": 1554502,
+  "lifecycle": "unknown"
  },
  "7916-0003-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0003-00.pdf",
-  "bytes": 1741308
+  "bytes": 1741308,
+  "lifecycle": "unknown"
  },
  "7916-0004-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0004-00.pdf",
-  "bytes": 3307247
+  "bytes": 3307247,
+  "lifecycle": "unknown"
  },
  "7916-0005-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0005-00.pdf",
-  "bytes": 2798276
+  "bytes": 2798276,
+  "lifecycle": "adopted"
  },
  "7916-0006-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0006-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0006-00.pdf",
+  "lifecycle": "unknown"
  },
  "7916-0007-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0007-00.pdf",
-  "bytes": 1255945
+  "bytes": 1255945,
+  "lifecycle": "unknown"
  },
  "7916-0008-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0008-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0008-00.pdf",
+  "lifecycle": "unknown"
  },
  "7916-0009-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0009-00.pdf",
-  "bytes": 1362049
+  "bytes": 1362049,
+  "lifecycle": "unknown"
  },
  "7916-0010-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0010-00.pdf",
-  "bytes": 4351714
+  "bytes": 4351714,
+  "lifecycle": "mentioned"
  },
  "7916-0011-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0011-00.pdf",
-  "bytes": 6684601
+  "bytes": 6684601,
+  "lifecycle": "unknown"
  },
  "7916-0012-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0012-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0012-00.pdf",
+  "lifecycle": "unknown"
  },
  "7916-0013-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0013-00.pdf",
-  "bytes": 3043555
+  "bytes": 3043555,
+  "lifecycle": "third-reading"
  },
  "7916-0014-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0014-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0014-00.pdf",
+  "lifecycle": "unknown"
  },
  "7916-0015-00": {
   "status": "fetched",
   "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0015-00.pdf",
-  "bytes": 774434
+  "bytes": 774434,
+  "lifecycle": "unknown"
  },
  "7916-0016-00": {
   "status": "http-404",
-  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0016-00.pdf"
+  "url": "https://www.surrey.ca/sites/default/files/planning-reports/PLR_7916-0016-00.pdf",
+  "lifecycle": "unknown"
  }
 }

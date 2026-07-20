@@ -1,0 +1,93 @@
+{
+ "parcels": [
+  {
+   "id": "LOT 1",
+   "area": 812.0
+  },
+  {
+   "id": "LOT 2",
+   "area": 414.0
+  },
+  {
+   "id": "LOT 3",
+   "area": 355.0
+  },
+  {
+   "id": "LOT 4",
+   "area": 330.0
+  },
+  {
+   "id": "LOT 5",
+   "area": 464.0
+  },
+  {
+   "id": "LOT 6",
+   "area": 381.0
+  },
+  {
+   "id": "LOT 7",
+   "area": 348.0
+  },
+  {
+   "id": "LOT 8",
+   "area": 346.0
+  },
+  {
+   "id": "LOT 9",
+   "area": 324.0
+  },
+  {
+   "id": "LOT 10",
+   "area": 320.0
+  },
+  {
+   "id": "LOT 11",
+   "area": 370.0
+  },
+  {
+   "id": "LOT 12",
+   "area": 334.0
+  },
+  {
+   "id": "LOT 13",
+   "area": 373.0
+  },
+  {
+   "id": "LOT 14",
+   "area": 329.0
+  },
+  {
+   "id": "LOT 15",
+   "area": 320.0
+  },
+  {
+   "id": "LOT 16",
+   "area": 333.0
+  },
+  {
+   "id": "LOT 17",
+   "area": 431.0
+  },
+  {
+   "id": "LOT 18",
+   "area": 346.0
+  },
+  {
+   "id": "LOT 19",
+   "area": 346.0
+  }
+ ],
+ "_provenance": {
+  "source": "PLR_7914-0300-00.pdf",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "protocol": "single list prompt per page (no grid crops)",
+  "page_lot_counts": {
+   "5": 0,
+   "14": 1,
+   "15": 19,
+   "26": 19,
+   "27": 16
+  },
+  "n_lots": 19
+ }
+}

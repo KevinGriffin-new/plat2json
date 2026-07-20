@@ -1,0 +1,111 @@
+{
+ "parcels": [
+  {
+   "id": "LOT 1",
+   "area": 376.0
+  },
+  {
+   "id": "LOT 2",
+   "area": 297.0
+  },
+  {
+   "id": "LOT 3",
+   "area": 298.0
+  },
+  {
+   "id": "LOT 4",
+   "area": 295.0
+  },
+  {
+   "id": "LOT 5",
+   "area": 294.0
+  },
+  {
+   "id": "LOT 7",
+   "area": 291.0
+  },
+  {
+   "id": "LOT 8",
+   "area": 291.0
+  },
+  {
+   "id": "LOT 9",
+   "area": 291.0
+  },
+  {
+   "id": "LOT 10",
+   "area": 348.0
+  },
+  {
+   "id": "LOT 11",
+   "area": 348.0
+  },
+  {
+   "id": "LOT 12",
+   "area": 348.0
+  },
+  {
+   "id": "LOT 13",
+   "area": 347.0
+  },
+  {
+   "id": "LOT 14",
+   "area": 348.0
+  },
+  {
+   "id": "LOT 15",
+   "area": 348.0
+  },
+  {
+   "id": "LOT 16",
+   "area": 348.0
+  },
+  {
+   "id": "LOT 17",
+   "area": 348.0
+  },
+  {
+   "id": "LOT 18",
+   "area": 550.0
+  },
+  {
+   "id": "LOT 19",
+   "area": 481.0
+  },
+  {
+   "id": "LOT 20",
+   "area": 395.0
+  },
+  {
+   "id": "LOT 21",
+   "area": 474.0
+  },
+  {
+   "id": "LOT 22",
+   "area": 352.0
+  },
+  {
+   "id": "LOT 23",
+   "area": 293.0
+  },
+  {
+   "id": "LOT 29",
+   "area": 8460.0
+  },
+  {
+   "id": "LOT 30",
+   "area": 2550.0
+  }
+ ],
+ "_provenance": {
+  "source": "PLR_7914-0107-00.pdf",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "protocol": "single list prompt per page (no grid crops)",
+  "page_lot_counts": {
+   "12": 2,
+   "13": 22,
+   "20": 22
+  },
+  "n_lots": 24
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "7913-0002-00": {
+  "at": "2026-07-20T17:50:57+00:00",
+  "n_lots": 44,
+  "note": "",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "verdict": "reclassify"
+ },
+ "7913-0013-00": {
+  "at": "2026-07-20T17:58:11+00:00",
+  "category": "multi-unit townhome",
+  "n_lots": 24,
+  "note": "",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "verdict": "reclassify"
+ },
+ "7914-0109-00": {
+  "at": "2026-07-20T18:40:20+00:00",
+  "n_lots": 53,
+  "note": "rea smearing, 264.8 not on sheet.",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "verdict": "reject"
+ },
+ "7914-0118-00": {
+  "at": "2026-07-20T18:53:19+00:00",
+  "category": "multi-unit townhome",
+  "n_lots": 18,
+  "note": "duplex - special case",
+  "reader": "qwen3.5-397b-a17b via openrouter",
+  "verdict": "reclassify"
+ }
+}
