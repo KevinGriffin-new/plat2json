@@ -1,0 +1,2092 @@
+{
+ "7913-0014-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 15017.0,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 15039.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 15051.0,
+    "verdict": "unreadable"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 15073.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": 756.54,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 756.0,
+    "verdict": "closure-verified"
+   }
+  },
+  "n_lots": 5,
+  "n_read": 5,
+  "n_verified": 1
+ },
+ "7914-0137-00": {
+  "lots": {
+   "1": {
+    "computed_area": 26.38,
+    "misclosure_m": 7.8192,
+    "n_courses": 7,
+    "precision": "1:12",
+    "printed_area": 414.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 432.7,
+    "misclosure_m": 0.06,
+    "n_courses": 4,
+    "precision": "1:1597",
+    "printed_area": 433.0,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": 543.11,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 216.0,
+    "verdict": "closes-area-mismatch"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 649.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 589.0,
+    "verdict": "unreadable"
+   },
+   "6": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 582.0,
+    "verdict": "unreadable"
+   },
+   "7": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 443.0,
+    "verdict": "unreadable"
+   },
+   "8": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 449.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 8,
+  "n_read": 8,
+  "n_verified": 0
+ },
+ "7914-0147-00": {
+  "lots": {
+   "1": {
+    "computed_area": 597.49,
+    "misclosure_m": 5.0931,
+    "n_courses": 10,
+    "precision": "1:27",
+    "printed_area": 319.9,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 59.78,
+    "misclosure_m": 1.6327,
+    "n_courses": 8,
+    "precision": "1:50",
+    "printed_area": 391.2,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": 328.49,
+    "misclosure_m": 0.7963,
+    "n_courses": 11,
+    "precision": "1:148",
+    "printed_area": 342.6,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": 38.33,
+    "misclosure_m": 3.1866,
+    "n_courses": 5,
+    "precision": "1:27",
+    "printed_area": 358.0,
+    "verdict": "no-close"
+   },
+   "5": {
+    "computed_area": 237.79,
+    "misclosure_m": 8.8225,
+    "n_courses": 5,
+    "precision": "1:10",
+    "printed_area": 473.3,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 5,
+  "n_read": 5,
+  "n_verified": 0
+ },
+ "7914-0155-00": {
+  "lots": {
+   "1": {
+    "computed_area": 496.31,
+    "misclosure_m": 0.002,
+    "n_courses": 4,
+    "precision": "1:47330",
+    "printed_area": 551.3,
+    "verdict": "closes-area-mismatch"
+   },
+   "2": {
+    "computed_area": 306.16,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 340.5,
+    "verdict": "closes-area-mismatch"
+   },
+   "3": {
+    "computed_area": 306.16,
+    "misclosure_m": 0.0001,
+    "n_courses": 4,
+    "precision": "1:562753",
+    "printed_area": 340.5,
+    "verdict": "closes-area-mismatch"
+   },
+   "4": {
+    "computed_area": 306.16,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 340.5,
+    "verdict": "closes-area-mismatch"
+   },
+   "5": {
+    "computed_area": 306.28,
+    "misclosure_m": 0.0241,
+    "n_courses": 4,
+    "precision": "1:3383",
+    "printed_area": 340.5,
+    "verdict": "closes-area-mismatch"
+   },
+   "6": {
+    "computed_area": 306.16,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 340.9,
+    "verdict": "closes-area-mismatch"
+   }
+  },
+  "n_lots": 6,
+  "n_read": 6,
+  "n_verified": 0
+ },
+ "7914-0166-00": {
+  "lots": {
+   "1": {
+    "computed_area": 609.36,
+    "misclosure_m": 0.2519,
+    "n_courses": 4,
+    "precision": "1:401",
+    "printed_area": 617.8,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 617.75,
+    "misclosure_m": 0.001,
+    "n_courses": 4,
+    "precision": "1:102219",
+    "printed_area": 617.8,
+    "verdict": "closure-verified"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 1
+ },
+ "7914-0167-00": {
+  "lots": {
+   "1": {
+    "computed_area": 980.28,
+    "misclosure_m": 0.02,
+    "n_courses": 4,
+    "precision": "1:6886",
+    "printed_area": 965.3,
+    "verdict": "closes-area-mismatch"
+   },
+   "2": {
+    "computed_area": 29.36,
+    "misclosure_m": 6.5238,
+    "n_courses": 4,
+    "precision": "1:14",
+    "printed_area": 112.4,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0168-00": {
+  "lots": {
+   "1": {
+    "computed_area": 5131.51,
+    "misclosure_m": 30.4382,
+    "n_courses": 6,
+    "precision": "1:10",
+    "printed_area": 2435.5,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1859.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0177-00": {
+  "lots": {
+   "1": {
+    "computed_area": 1105.47,
+    "misclosure_m": 0.0004,
+    "n_courses": 4,
+    "precision": "1:303297",
+    "printed_area": 604.3,
+    "verdict": "closes-area-mismatch"
+   },
+   "2": {
+    "computed_area": 604.27,
+    "misclosure_m": 0.0021,
+    "n_courses": 4,
+    "precision": "1:52902",
+    "printed_area": 1105.5,
+    "verdict": "closes-area-mismatch"
+   },
+   "6": {
+    "computed_area": 5.96,
+    "misclosure_m": 39.8319,
+    "n_courses": 3,
+    "precision": "1:2",
+    "printed_area": 1105.5,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 3,
+  "n_read": 3,
+  "n_verified": 0
+ },
+ "7914-0178-00": {
+  "lots": {
+   "1": {
+    "computed_area": 59.93,
+    "misclosure_m": 2.5185,
+    "n_courses": 6,
+    "precision": "1:28",
+    "printed_area": 272.9,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 94.31,
+    "misclosure_m": 1.6222,
+    "n_courses": 12,
+    "precision": "1:78",
+    "printed_area": 269.9,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": 915.39,
+    "misclosure_m": 11.2523,
+    "n_courses": 6,
+    "precision": "1:12",
+    "printed_area": 296.9,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": 345.82,
+    "misclosure_m": 0.0111,
+    "n_courses": 4,
+    "precision": "1:6750",
+    "printed_area": 258.8,
+    "verdict": "closes-area-mismatch"
+   },
+   "5": {
+    "computed_area": 345.94,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 314.4,
+    "verdict": "closes-area-mismatch"
+   },
+   "6": {
+    "computed_area": 95.7,
+    "misclosure_m": 0.0224,
+    "n_courses": 4,
+    "precision": "1:3505",
+    "printed_area": 95.3,
+    "verdict": "closes-loose"
+   },
+   "7": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 333.6,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 7,
+  "n_read": 7,
+  "n_verified": 0
+ },
+ "7914-0190-00": {
+  "lots": {
+   "1": {
+    "computed_area": 16621.36,
+    "misclosure_m": 2.7056,
+    "n_courses": 12,
+    "precision": "1:265",
+    "printed_area": 14580.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 5895.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 2910.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 3,
+  "n_read": 3,
+  "n_verified": 0
+ },
+ "7914-0198-00": {
+  "lots": {
+   "1": {
+    "computed_area": 2345.84,
+    "misclosure_m": 0.0001,
+    "n_courses": 4,
+    "precision": "1:2098038",
+    "printed_area": 2346.0,
+    "verdict": "closure-verified"
+   },
+   "15": {
+    "computed_area": 4862.96,
+    "misclosure_m": 0.0005,
+    "n_courses": 6,
+    "precision": "1:593340",
+    "printed_area": 4863.0,
+    "verdict": "closure-verified"
+   },
+   "2": {
+    "computed_area": 2345.84,
+    "misclosure_m": 0.0001,
+    "n_courses": 4,
+    "precision": "1:2098038",
+    "printed_area": 1120.0,
+    "verdict": "closes-area-mismatch"
+   },
+   "3": {
+    "computed_area": 2345.84,
+    "misclosure_m": 0.0001,
+    "n_courses": 4,
+    "precision": "1:2098038",
+    "printed_area": 1120.0,
+    "verdict": "closes-area-mismatch"
+   }
+  },
+  "n_lots": 4,
+  "n_read": 4,
+  "n_verified": 2
+ },
+ "7914-0200-00": {
+  "lots": {
+   "1": {
+    "computed_area": 668.07,
+    "misclosure_m": 21.0753,
+    "n_courses": 4,
+    "precision": "1:4",
+    "printed_area": 218.77,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 23.12,
+    "misclosure_m": 3.6778,
+    "n_courses": 4,
+    "precision": "1:22",
+    "printed_area": 321.98,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0202-00": {
+  "lots": {
+   "3": {
+    "computed_area": 824.2,
+    "misclosure_m": 0.3212,
+    "n_courses": 4,
+    "precision": "1:381",
+    "printed_area": 827.2,
+    "verdict": "no-close"
+   },
+   "5": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 827.8,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0208-00": {
+  "lots": {
+   "1": {
+    "computed_area": 915.8,
+    "misclosure_m": 0.8129,
+    "n_courses": 12,
+    "precision": "1:450",
+    "printed_area": 3503.3,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 167.04,
+    "misclosure_m": 6.6268,
+    "n_courses": 4,
+    "precision": "1:38",
+    "printed_area": 3824.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0225-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 390.0,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 375.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": 65.65,
+    "misclosure_m": 0.1429,
+    "n_courses": 4,
+    "precision": "1:558",
+    "printed_area": 374.0,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 372.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 372.0,
+    "verdict": "unreadable"
+   },
+   "6": {
+    "computed_area": 546.18,
+    "misclosure_m": 8.62,
+    "n_courses": 6,
+    "precision": "1:12",
+    "printed_area": 523.0,
+    "verdict": "no-close"
+   },
+   "7": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1120.0,
+    "verdict": "unreadable"
+   },
+   "79": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 2880.2,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 8,
+  "n_read": 8,
+  "n_verified": 0
+ },
+ "7914-0232-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 765.05,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 786.99,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 783.56,
+    "verdict": "unreadable"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 783.56,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 765.05,
+    "verdict": "unreadable"
+   },
+   "6": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 765.05,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 6,
+  "n_read": 6,
+  "n_verified": 0
+ },
+ "7914-0242-00": {
+  "lots": {
+   "10": {
+    "computed_area": 142.54,
+    "misclosure_m": 7.4994,
+    "n_courses": 5,
+    "precision": "1:50",
+    "printed_area": 8759.58,
+    "verdict": "no-close"
+   },
+   "9": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 12995.3,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0243-00": {
+  "lots": {
+   "1": {
+    "computed_area": 585.15,
+    "misclosure_m": 2.807,
+    "n_courses": 4,
+    "precision": "1:39",
+    "printed_area": 585.1,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 659.65,
+    "misclosure_m": 4.9927,
+    "n_courses": 5,
+    "precision": "1:23",
+    "printed_area": 585.1,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": 788.89,
+    "misclosure_m": 11.4293,
+    "n_courses": 5,
+    "precision": "1:10",
+    "printed_area": 612.4,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": 696.04,
+    "misclosure_m": 0.1993,
+    "n_courses": 4,
+    "precision": "1:569",
+    "printed_area": 693.7,
+    "verdict": "no-close"
+   },
+   "5": {
+    "computed_area": 584.97,
+    "misclosure_m": 0.002,
+    "n_courses": 4,
+    "precision": "1:53999",
+    "printed_area": 585.0,
+    "verdict": "closure-verified"
+   },
+   "6": {
+    "computed_area": 585.03,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "1:3228181",
+    "printed_area": 585.0,
+    "verdict": "closure-verified"
+   }
+  },
+  "n_lots": 6,
+  "n_read": 6,
+  "n_verified": 2
+ },
+ "7914-0248-00": {
+  "lots": {
+   "1": {
+    "computed_area": 808.37,
+    "misclosure_m": 0.0059,
+    "n_courses": 4,
+    "precision": "1:20349",
+    "printed_area": 808.2,
+    "verdict": "closure-verified"
+   },
+   "2": {
+    "computed_area": 607.2,
+    "misclosure_m": 8.5691,
+    "n_courses": 9,
+    "precision": "1:17",
+    "printed_area": 725.3,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 1
+ },
+ "7914-0249-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 643.13,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 563.63,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 567.6,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 3,
+  "n_read": 3,
+  "n_verified": 0
+ },
+ "7914-0252-00": {
+  "lots": {
+   "1": {
+    "computed_area": 2332.68,
+    "misclosure_m": 23.7182,
+    "n_courses": 9,
+    "precision": "1:15",
+    "printed_area": 768.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 237.75,
+    "misclosure_m": 38.195,
+    "n_courses": 4,
+    "precision": "1:4",
+    "printed_area": 865.0,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": 508.94,
+    "misclosure_m": 8.0227,
+    "n_courses": 4,
+    "precision": "1:21",
+    "printed_area": 1100.0,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1145.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": 1962.98,
+    "misclosure_m": 29.2916,
+    "n_courses": 6,
+    "precision": "1:5",
+    "printed_area": 882.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 5,
+  "n_read": 5,
+  "n_verified": 0
+ },
+ "7914-0255-00": {
+  "lots": {
+   "2": {
+    "computed_area": 387.61,
+    "misclosure_m": 39.8105,
+    "n_courses": 5,
+    "precision": "1:3",
+    "printed_area": 23703.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 1,
+  "n_read": 1,
+  "n_verified": 0
+ },
+ "7914-0256-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 3086.0,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 3942.0,
+    "verdict": "unreadable"
+   },
+   "24": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 10880.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 18980.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 4,
+  "n_read": 4,
+  "n_verified": 0
+ },
+ "7914-0263-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 328.0,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": 33.79,
+    "misclosure_m": 2.1797,
+    "n_courses": 5,
+    "precision": "1:39",
+    "printed_area": 463.0,
+    "verdict": "no-close"
+   },
+   "28": {
+    "computed_area": 329.47,
+    "misclosure_m": 12.0576,
+    "n_courses": 11,
+    "precision": "1:12",
+    "printed_area": 4600.0,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 457.0,
+    "verdict": "unreadable"
+   },
+   "4": {
+    "computed_area": 96.69,
+    "misclosure_m": 6.1226,
+    "n_courses": 4,
+    "precision": "1:11",
+    "printed_area": 326.0,
+    "verdict": "no-close"
+   },
+   "5": {
+    "computed_area": 604.63,
+    "misclosure_m": 3.4462,
+    "n_courses": 4,
+    "precision": "1:29",
+    "printed_area": 565.0,
+    "verdict": "no-close"
+   },
+   "6": {
+    "computed_area": 159.41,
+    "misclosure_m": 4.0943,
+    "n_courses": 4,
+    "precision": "1:24",
+    "printed_area": 573.0,
+    "verdict": "no-close"
+   },
+   "7": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 566.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 8,
+  "n_read": 8,
+  "n_verified": 0
+ },
+ "7914-0266-00": {
+  "lots": {
+   "1": {
+    "computed_area": 11057.18,
+    "misclosure_m": 15.4636,
+    "n_courses": 7,
+    "precision": "1:42",
+    "printed_area": 14218.1,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 1835.72,
+    "misclosure_m": 24.3787,
+    "n_courses": 10,
+    "precision": "1:29",
+    "printed_area": 24348.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0278-00": {
+  "lots": {
+   "1": {
+    "computed_area": 384.8,
+    "misclosure_m": 0.9212,
+    "n_courses": 6,
+    "precision": "1:161",
+    "printed_area": 309.1,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 4238.17,
+    "misclosure_m": 3.6846,
+    "n_courses": 5,
+    "precision": "1:73",
+    "printed_area": 4234.4,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0293-00": {
+  "lots": {
+   "1": {
+    "computed_area": 345.45,
+    "misclosure_m": 11.0415,
+    "n_courses": 5,
+    "precision": "1:9",
+    "printed_area": 652.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 760.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": 79.99,
+    "misclosure_m": 7.9971,
+    "n_courses": 7,
+    "precision": "1:14",
+    "printed_area": 630.0,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": 2168.46,
+    "misclosure_m": 0.7478,
+    "n_courses": 4,
+    "precision": "1:273",
+    "printed_area": 375.0,
+    "verdict": "no-close"
+   },
+   "5": {
+    "computed_area": 375.0,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 375.0,
+    "verdict": "closure-verified"
+   },
+   "6": {
+    "computed_area": 374.8,
+    "misclosure_m": 0.8485,
+    "n_courses": 4,
+    "precision": "1:99",
+    "printed_area": 375.0,
+    "verdict": "no-close"
+   },
+   "7": {
+    "computed_area": 757.3,
+    "misclosure_m": 0.8163,
+    "n_courses": 6,
+    "precision": "1:134",
+    "printed_area": 375.0,
+    "verdict": "no-close"
+   },
+   "77": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1770.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 8,
+  "n_read": 8,
+  "n_verified": 1
+ },
+ "7914-0298-00": {
+  "lots": {
+   "1": {
+    "computed_area": 605.4,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 605.0,
+    "verdict": "closure-verified"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 605.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 605.0,
+    "verdict": "unreadable"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 643.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 4,
+  "n_read": 4,
+  "n_verified": 1
+ },
+ "7914-0299-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1928.2,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1854.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0305-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 348.0,
+    "verdict": "unreadable"
+   },
+   "100": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1179.0,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 377.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 385.0,
+    "verdict": "unreadable"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 665.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 5,
+  "n_read": 5,
+  "n_verified": 0
+ },
+ "7914-0307-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 612.2,
+    "verdict": "unreadable"
+   },
+   "18": {
+    "computed_area": 407.22,
+    "misclosure_m": 44.8421,
+    "n_courses": 6,
+    "precision": "1:6",
+    "printed_area": 5280.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 669.8,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": 38939.0,
+    "misclosure_m": 77854.0,
+    "n_courses": 4,
+    "precision": "1:1",
+    "printed_area": 771.2,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 889.3,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 974.6,
+    "verdict": "unreadable"
+   },
+   "6": {
+    "computed_area": 2780.23,
+    "misclosure_m": 2.6098,
+    "n_courses": 4,
+    "precision": "1:127",
+    "printed_area": 2427.6,
+    "verdict": "no-close"
+   },
+   "7": {
+    "computed_area": 741.25,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 2647.7,
+    "verdict": "closes-area-mismatch"
+   }
+  },
+  "n_lots": 8,
+  "n_read": 8,
+  "n_verified": 0
+ },
+ "7914-0308-00": {
+  "lots": {
+   "1": {
+    "computed_area": 1088.34,
+    "misclosure_m": 16.0484,
+    "n_courses": 6,
+    "precision": "1:10",
+    "printed_area": 1560.8,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1472.3,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 422.7,
+    "verdict": "unreadable"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1200.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1200.0,
+    "verdict": "unreadable"
+   },
+   "6": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 1200.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 6,
+  "n_read": 6,
+  "n_verified": 0
+ },
+ "7914-0310-00": {
+  "lots": {
+   "1": {
+    "computed_area": 6163.0,
+    "misclosure_m": 11.322,
+    "n_courses": 4,
+    "precision": "1:30",
+    "printed_area": 8550.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 28100.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0311-00": {
+  "lots": {
+   "1": {
+    "computed_area": 11200.33,
+    "misclosure_m": 96.8733,
+    "n_courses": 6,
+    "precision": "1:4",
+    "printed_area": 6864.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 15084.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 55904.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 3,
+  "n_read": 3,
+  "n_verified": 0
+ },
+ "7914-0313-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 266.0,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 302.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0314-00": {
+  "lots": {
+   "1": {
+    "computed_area": 416.62,
+    "misclosure_m": 2.964,
+    "n_courses": 5,
+    "precision": "1:27",
+    "printed_area": 379.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 361.53,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 362.0,
+    "verdict": "closure-verified"
+   },
+   "3": {
+    "computed_area": 361.53,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 355.0,
+    "verdict": "closes-area-mismatch"
+   },
+   "4": {
+    "computed_area": 341.43,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 341.0,
+    "verdict": "closure-verified"
+   },
+   "5": {
+    "computed_area": 341.43,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 341.0,
+    "verdict": "closure-verified"
+   },
+   "6": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 380.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 6,
+  "n_read": 6,
+  "n_verified": 3
+ },
+ "7914-0324-00": {
+  "lots": {
+   "1": {
+    "computed_area": 3640.75,
+    "misclosure_m": 2.4279,
+    "n_courses": 7,
+    "precision": "1:109",
+    "printed_area": 3228.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 98.0,
+    "verdict": "unreadable"
+   },
+   "29": {
+    "computed_area": 2920.6,
+    "misclosure_m": 11.0406,
+    "n_courses": 4,
+    "precision": "1:21",
+    "printed_area": 3925.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 3,
+  "n_read": 3,
+  "n_verified": 0
+ },
+ "7914-0333-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 682.0,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": 586.33,
+    "misclosure_m": 0.0378,
+    "n_courses": 4,
+    "precision": "1:2859",
+    "printed_area": 586.0,
+    "verdict": "closes-loose"
+   },
+   "3": {
+    "computed_area": 578.12,
+    "misclosure_m": 0.1773,
+    "n_courses": 5,
+    "precision": "1:598",
+    "printed_area": 579.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 3,
+  "n_read": 3,
+  "n_verified": 0
+ },
+ "7914-0342-00": {
+  "lots": {
+   "1": {
+    "computed_area": 576.75,
+    "misclosure_m": 0.079,
+    "n_courses": 4,
+    "precision": "1:1352",
+    "printed_area": 576.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 576.9,
+    "misclosure_m": 0.0852,
+    "n_courses": 4,
+    "precision": "1:1255",
+    "printed_area": 577.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0344-00": {
+  "lots": {
+   "1": {
+    "computed_area": 328.04,
+    "misclosure_m": 1.7926,
+    "n_courses": 4,
+    "precision": "1:52",
+    "printed_area": 142.3,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 1,
+  "n_read": 1,
+  "n_verified": 0
+ },
+ "7914-0345-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 606.3,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 3542.6,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": 438.0,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 338.0,
+    "verdict": "closes-area-mismatch"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 338.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": 4.93,
+    "misclosure_m": 2.7247,
+    "n_courses": 4,
+    "precision": "1:12",
+    "printed_area": 412.0,
+    "verdict": "no-close"
+   },
+   "6": {
+    "computed_area": 432.0,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 432.0,
+    "verdict": "closure-verified"
+   },
+   "7": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 432.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 7,
+  "n_read": 7,
+  "n_verified": 1
+ },
+ "7914-0346-00": {
+  "lots": {
+   "1": {
+    "computed_area": 136.67,
+    "misclosure_m": 18.3485,
+    "n_courses": 4,
+    "precision": "1:5",
+    "printed_area": 671.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 835.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 671.0,
+    "verdict": "unreadable"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 575.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 575.0,
+    "verdict": "unreadable"
+   },
+   "58": {
+    "computed_area": 573.75,
+    "misclosure_m": 0.1,
+    "n_courses": 4,
+    "precision": "1:1055",
+    "printed_area": 570.0,
+    "verdict": "no-close"
+   },
+   "6": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 570.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 7,
+  "n_read": 7,
+  "n_verified": 0
+ },
+ "7914-0349-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 6070.0,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": 143.96,
+    "misclosure_m": 47.5544,
+    "n_courses": 6,
+    "precision": "1:8",
+    "printed_area": 6070.0,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": 5041.63,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 5051.0,
+    "verdict": "closure-verified"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 5051.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 4,
+  "n_read": 4,
+  "n_verified": 1
+ },
+ "7914-0350-00": {
+  "lots": {
+   "1": {
+    "computed_area": 2894.41,
+    "misclosure_m": 9.2912,
+    "n_courses": 7,
+    "precision": "1:27",
+    "printed_area": 393.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 1089.02,
+    "misclosure_m": 10.1476,
+    "n_courses": 5,
+    "precision": "1:12",
+    "printed_area": 497.0,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": 3689.08,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 560.0,
+    "verdict": "closes-area-mismatch"
+   },
+   "34": {
+    "computed_area": 1003.93,
+    "misclosure_m": 32.5394,
+    "n_courses": 4,
+    "precision": "1:5",
+    "printed_area": 2837.0,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 560.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": 1810.89,
+    "misclosure_m": 28.2685,
+    "n_courses": 4,
+    "precision": "1:6",
+    "printed_area": 606.0,
+    "verdict": "no-close"
+   },
+   "6": {
+    "computed_area": 1114.51,
+    "misclosure_m": 28.2685,
+    "n_courses": 4,
+    "precision": "1:6",
+    "printed_area": 1065.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 7,
+  "n_read": 7,
+  "n_verified": 0
+ },
+ "7914-0354-00": {
+  "lots": {
+   "23": {
+    "computed_area": 3663.56,
+    "misclosure_m": 0.0003,
+    "n_courses": 4,
+    "precision": "1:739082",
+    "printed_area": 3663.5,
+    "verdict": "closure-verified"
+   },
+   "24": {
+    "computed_area": 3663.04,
+    "misclosure_m": 0.0006,
+    "n_courses": 4,
+    "precision": "1:410777",
+    "printed_area": 3663.0,
+    "verdict": "closure-verified"
+   },
+   "25": {
+    "computed_area": 3875.24,
+    "misclosure_m": 2.6218,
+    "n_courses": 5,
+    "precision": "1:95",
+    "printed_area": 3663.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 3,
+  "n_read": 3,
+  "n_verified": 2
+ },
+ "7914-0359-00": {
+  "lots": {
+   "1": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 742.77,
+    "verdict": "unreadable"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 738.43,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7914-0362-00": {
+  "lots": {
+   "43": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 10780.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 1,
+  "n_read": 1,
+  "n_verified": 0
+ },
+ "7914-0366-00": {
+  "lots": {
+   "1": {
+    "computed_area": 732.14,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 732.1,
+    "verdict": "closure-verified"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 942.9,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 1
+ },
+ "7914-0371-00": {
+  "lots": {
+   "1": {
+    "computed_area": 41467.13,
+    "misclosure_m": 5.1965,
+    "n_courses": 4,
+    "precision": "1:155",
+    "printed_area": 41800.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 83700.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 0
+ },
+ "7915-0002-00": {
+  "lots": {
+   "1": {
+    "computed_area": 80.26,
+    "misclosure_m": 14.7052,
+    "n_courses": 5,
+    "precision": "1:13",
+    "printed_area": 2346.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 931.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 838.0,
+    "verdict": "unreadable"
+   }
+  },
+  "n_lots": 3,
+  "n_read": 3,
+  "n_verified": 0
+ },
+ "7915-0003-00": {
+  "lots": {
+   "1": {
+    "computed_area": 16.92,
+    "misclosure_m": 2.9002,
+    "n_courses": 4,
+    "precision": "1:18",
+    "printed_area": 404.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 405.0,
+    "verdict": "unreadable"
+   },
+   "3": {
+    "computed_area": 365.29,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 385.0,
+    "verdict": "closes-area-mismatch"
+   },
+   "4": {
+    "computed_area": 330.98,
+    "misclosure_m": 2.9401,
+    "n_courses": 4,
+    "precision": "1:26",
+    "printed_area": 390.0,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 4,
+  "n_read": 4,
+  "n_verified": 0
+ },
+ "7915-0020-00": {
+  "lots": {
+   "4": {
+    "computed_area": 99601.78,
+    "misclosure_m": 0.0038,
+    "n_courses": 7,
+    "precision": "1:480626",
+    "printed_area": 72700.0,
+    "verdict": "closes-area-mismatch"
+   },
+   "5": {
+    "computed_area": 26915.29,
+    "misclosure_m": 0.0066,
+    "n_courses": 5,
+    "precision": "1:103377",
+    "printed_area": 26900.0,
+    "verdict": "closure-verified"
+   }
+  },
+  "n_lots": 2,
+  "n_read": 2,
+  "n_verified": 1
+ },
+ "7915-0028-00": {
+  "lots": {
+   "1": {
+    "computed_area": 74339.36,
+    "misclosure_m": 14.5855,
+    "n_courses": 7,
+    "precision": "1:79",
+    "printed_area": 76700.0,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 117060.53,
+    "misclosure_m": 156.8407,
+    "n_courses": 10,
+    "precision": "1:8",
+    "printed_area": 61500.0,
+    "verdict": "no-close"
+   },
+   "3": {
+    "computed_area": 15832.49,
+    "misclosure_m": 19.507,
+    "n_courses": 8,
+    "precision": "1:31",
+    "printed_area": 1533.0,
+    "verdict": "no-close"
+   },
+   "4": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 83000.0,
+    "verdict": "unreadable"
+   },
+   "5": {
+    "computed_area": 17843.94,
+    "misclosure_m": 181.9873,
+    "n_courses": 5,
+    "precision": "1:2",
+    "printed_area": 3333.3,
+    "verdict": "no-close"
+   },
+   "6": {
+    "computed_area": 137.8,
+    "misclosure_m": 4.3139,
+    "n_courses": 9,
+    "precision": "1:78",
+    "printed_area": 8201.0,
+    "verdict": "no-close"
+   },
+   "7": {
+    "computed_area": null,
+    "misclosure_m": null,
+    "n_courses": 0,
+    "precision": null,
+    "printed_area": 740.1,
+    "verdict": "unreadable"
+   },
+   "8": {
+    "computed_area": 623.31,
+    "misclosure_m": 2.3975,
+    "n_courses": 5,
+    "precision": "1:64",
+    "printed_area": 1256.8,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 8,
+  "n_read": 8,
+  "n_verified": 0
+ },
+ "7915-0033-00": {
+  "lots": {
+   "1": {
+    "computed_area": 366.63,
+    "misclosure_m": 3.6594,
+    "n_courses": 5,
+    "precision": "1:24",
+    "printed_area": 375.1,
+    "verdict": "no-close"
+   },
+   "2": {
+    "computed_area": 324.44,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 324.6,
+    "verdict": "closure-verified"
+   },
+   "3": {
+    "computed_area": 324.41,
+    "misclosure_m": 0.0,
+    "n_courses": 4,
+    "precision": "exact",
+    "printed_area": 324.6,
+    "verdict": "closure-verified"
+   },
+   "4": {
+    "computed_area": 324.37,
+    "misclosure_m": 0.001,
+    "n_courses": 4,
+    "precision": "1:74639",
+    "printed_area": 324.6,
+    "verdict": "closure-verified"
+   },
+   "5": {
+    "computed_area": 167.27,
+    "misclosure_m": 5.2606,
+    "n_courses": 5,
+    "precision": "1:11",
+    "printed_area": 330.3,
+    "verdict": "no-close"
+   }
+  },
+  "n_lots": 5,
+  "n_read": 5,
+  "n_verified": 3
+ }
+}

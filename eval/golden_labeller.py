@@ -244,6 +244,19 @@ with left:
     elif life and life != "unknown":
         st.info(f"📋 council status: **{life}** (minutes) — "
                 "not yet confirmed in parcel fabric")
+    cc_p = GOLDENS / "_closure_check.json"
+    if cc_p.exists():
+        cc = json.loads(cc_p.read_text()).get(app)
+        if cc:
+            n_v, n_l = cc["n_verified"], cc["n_lots"]
+            msg = (f"closure check: **{n_v}/{n_l}** lots closure-verified "
+                   f"({cc['n_read']} read)")
+            (st.success if n_v == n_l and n_l else
+             st.info if n_v else st.warning)(msg)
+            with st.expander("per-lot closure results"):
+                st.dataframe(
+                    [{"lot": k, **v} for k, v in cc["lots"].items()],
+                    hide_index=True)
     fc_p = GOLDENS / "_fabric_check.json"
     if fc_p.exists():
         fc = json.loads(fc_p.read_text()).get(app)
