@@ -2,11 +2,11 @@
  "parcels": [
   {
    "id": "LOT 1",
-   "area": 14218.1
+   "area": 14200.0
   },
   {
    "id": "LOT 2",
-   "area": 24348.0
+   "area": 24300.0
   }
  ],
  "_provenance": {
@@ -19,6 +19,7 @@
    "17": 2,
    "18": 2
   },
-  "n_lots": 2
+  "n_lots": 2,
+  "router_promotion": "best-of-three"
  }
 }

@@ -18,35 +18,35 @@
   },
   {
    "id": "LOT 5",
-   "area": 447.0
+   "area": 423.0
   },
   {
    "id": "LOT 6",
-   "area": 447.0
+   "area": 423.0
   },
   {
    "id": "LOT 7",
-   "area": 447.0
+   "area": 423.0
   },
   {
    "id": "LOT 8",
-   "area": 447.0
+   "area": 423.0
   },
   {
    "id": "LOT 9",
-   "area": 447.0
+   "area": 423.0
   },
   {
    "id": "LOT 10",
-   "area": 447.0
+   "area": 423.0
   },
   {
    "id": "LOT 11",
-   "area": 447.0
+   "area": 423.0
   },
   {
    "id": "LOT 12",
-   "area": 447.0
+   "area": 423.0
   },
   {
    "id": "LOT 13",
@@ -86,6 +86,7 @@
    "37": 0,
    "51": 2
   },
-  "n_lots": 18
+  "n_lots": 18,
+  "router_promotion": "best-of-three"
  }
 }

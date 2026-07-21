@@ -10,7 +10,7 @@
   },
   {
    "id": "LOT 3",
-   "area": 671.7
+   "area": 667.4
   },
   {
    "id": "LOT 4",
@@ -31,10 +31,6 @@
   {
    "id": "LOT 8",
    "area": 782.4
-  },
-  {
-   "id": "LOT 15",
-   "area": 157.5
   }
  ],
  "_provenance": {
@@ -46,6 +42,7 @@
    "16": 8,
    "17": 8
   },
-  "n_lots": 9
+  "n_lots": 9,
+  "router_promotion": "promote-new"
  }
 }

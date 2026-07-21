@@ -1,0 +1,803 @@
+{
+ "7913-0002-00": {
+  "dropped": [
+   11,
+   19,
+   20,
+   21
+  ],
+  "dropped_as": {
+   "11": "architecture",
+   "19": "landscape",
+   "20": "landscape",
+   "21": "landscape"
+  },
+  "golden": "plr_7913-0002-00.printed_areas.json",
+  "kept": [],
+  "lots": 44,
+  "pages": [
+   11,
+   19,
+   20,
+   21
+  ],
+  "tier": "invalid"
+ },
+ "7913-0013-00": {
+  "dropped": [
+   23
+  ],
+  "dropped_as": {
+   "23": "city-map"
+  },
+  "golden": "plr_7913-0013-00.printed_areas.json",
+  "kept": [
+   12
+  ],
+  "lots": 24,
+  "pages": [
+   12,
+   23
+  ],
+  "tier": "suspect"
+ },
+ "7914-0107-00": {
+  "dropped": [
+   20
+  ],
+  "dropped_as": {
+   "20": "landscape"
+  },
+  "golden": "plr_7914-0107-00.printed_areas.json",
+  "kept": [
+   12,
+   13
+  ],
+  "lots": 22,
+  "pages": [
+   12,
+   13,
+   20
+  ],
+  "tier": "suspect"
+ },
+ "7914-0118-00": {
+  "dropped": [
+   20,
+   21,
+   36,
+   37
+  ],
+  "dropped_as": {
+   "20": "architecture",
+   "21": "architecture",
+   "36": "landscape",
+   "37": "landscape"
+  },
+  "golden": "plr_7914-0118-00.printed_areas.json",
+  "kept": [
+   18,
+   19,
+   51
+  ],
+  "lots": 18,
+  "pages": [
+   18,
+   19,
+   20,
+   21,
+   36,
+   37,
+   51
+  ],
+  "tier": "suspect"
+ },
+ "7914-0138-00": {
+  "dropped": [
+   23,
+   24
+  ],
+  "dropped_as": {
+   "23": "landscape",
+   "24": "landscape"
+  },
+  "golden": "plr_7914-0138-00.printed_areas.json",
+  "kept": [
+   11,
+   14,
+   15
+  ],
+  "lots": 46,
+  "pages": [
+   11,
+   14,
+   15,
+   23,
+   24
+  ],
+  "tier": "suspect"
+ },
+ "7914-0155-00": {
+  "dropped": [
+   20,
+   24,
+   27
+  ],
+  "dropped_as": {
+   "20": "landscape",
+   "24": "architecture",
+   "27": "architecture"
+  },
+  "golden": "plr_7914-0155-00.printed_areas.json",
+  "kept": [
+   4,
+   13
+  ],
+  "lots": 6,
+  "pages": [
+   4,
+   13,
+   20,
+   24,
+   27
+  ],
+  "tier": "suspect"
+ },
+ "7914-0167-00": {
+  "dropped": [
+   7,
+   10
+  ],
+  "dropped_as": {
+   "10": "city-map",
+   "7": "landscape"
+  },
+  "golden": "plr_7914-0167-00.printed_areas.json",
+  "kept": [
+   8
+  ],
+  "lots": 2,
+  "pages": [
+   7,
+   8,
+   10
+  ],
+  "tier": "suspect"
+ },
+ "7914-0168-00": {
+  "dropped": [
+   18,
+   24,
+   25
+  ],
+  "dropped_as": {
+   "18": "city-map",
+   "24": "landscape",
+   "25": "landscape"
+  },
+  "golden": "plr_7914-0168-00.printed_areas.json",
+  "kept": [
+   13
+  ],
+  "lots": 2,
+  "pages": [
+   13,
+   18,
+   24,
+   25
+  ],
+  "tier": "suspect"
+ },
+ "7914-0177-00": {
+  "dropped": [
+   16
+  ],
+  "dropped_as": {
+   "16": "architecture"
+  },
+  "golden": "plr_7914-0177-00.printed_areas.json",
+  "kept": [
+   11,
+   12,
+   25
+  ],
+  "lots": 3,
+  "pages": [
+   11,
+   12,
+   16,
+   25
+  ],
+  "tier": "suspect"
+ },
+ "7914-0190-00": {
+  "dropped": [
+   28,
+   29
+  ],
+  "dropped_as": {
+   "28": "landscape",
+   "29": "landscape"
+  },
+  "golden": "plr_7914-0190-00.printed_areas.json",
+  "kept": [
+   22
+  ],
+  "lots": 3,
+  "pages": [
+   22,
+   28,
+   29
+  ],
+  "tier": "suspect"
+ },
+ "7914-0208-00": {
+  "dropped": [
+   23,
+   25,
+   27,
+   29,
+   39,
+   55
+  ],
+  "dropped_as": {
+   "23": "architecture",
+   "25": "architecture",
+   "27": "architecture",
+   "29": "architecture",
+   "39": "landscape",
+   "55": "city-map"
+  },
+  "golden": "plr_7914-0208-00.printed_areas.json",
+  "kept": [
+   21,
+   22
+  ],
+  "lots": 2,
+  "pages": [
+   21,
+   22,
+   23,
+   25,
+   27,
+   29,
+   39,
+   55
+  ],
+  "tier": "suspect"
+ },
+ "7914-0213-00": {
+  "dropped": [
+   15
+  ],
+  "dropped_as": {
+   "15": "city-map"
+  },
+  "golden": "plr_7914-0213-00.printed_areas.json",
+  "kept": [
+   43,
+   60,
+   70,
+   82
+  ],
+  "lots": 136,
+  "pages": [
+   15,
+   43,
+   60,
+   70,
+   82
+  ],
+  "tier": "suspect"
+ },
+ "7914-0242-00": {
+  "dropped": [
+   10,
+   13
+  ],
+  "dropped_as": {
+   "10": "architecture",
+   "13": "landscape"
+  },
+  "golden": "plr_7914-0242-00.printed_areas.json",
+  "kept": [],
+  "lots": 2,
+  "pages": [
+   10,
+   13
+  ],
+  "tier": "invalid"
+ },
+ "7914-0243-00": {
+  "dropped": [
+   20
+  ],
+  "dropped_as": {
+   "20": "landscape"
+  },
+  "golden": "plr_7914-0243-00.printed_areas.json",
+  "kept": [
+   9,
+   12,
+   22
+  ],
+  "lots": 6,
+  "pages": [
+   9,
+   12,
+   20,
+   22
+  ],
+  "tier": "suspect"
+ },
+ "7914-0252-00": {
+  "dropped": [
+   21
+  ],
+  "dropped_as": {
+   "21": "landscape"
+  },
+  "golden": "plr_7914-0252-00.printed_areas.json",
+  "kept": [
+   10,
+   13
+  ],
+  "lots": 5,
+  "pages": [
+   10,
+   13,
+   21
+  ],
+  "tier": "suspect"
+ },
+ "7914-0253-00": {
+  "dropped": [
+   25
+  ],
+  "dropped_as": {
+   "25": "landscape"
+  },
+  "golden": "plr_7914-0253-00.printed_areas.json",
+  "kept": [
+   15,
+   16,
+   43
+  ],
+  "lots": 13,
+  "pages": [
+   15,
+   16,
+   25,
+   43
+  ],
+  "tier": "suspect"
+ },
+ "7914-0255-00": {
+  "dropped": [
+   27,
+   47,
+   49,
+   51,
+   52,
+   54,
+   55
+  ],
+  "dropped_as": {
+   "27": "architecture",
+   "47": "landscape",
+   "49": "landscape",
+   "51": "landscape",
+   "52": "landscape",
+   "54": "landscape",
+   "55": "landscape"
+  },
+  "golden": "plr_7914-0255-00.printed_areas.json",
+  "kept": [
+   67,
+   72
+  ],
+  "lots": 1,
+  "pages": [
+   27,
+   47,
+   49,
+   51,
+   52,
+   54,
+   55,
+   67,
+   72
+  ],
+  "tier": "suspect"
+ },
+ "7914-0256-00": {
+  "dropped": [
+   19,
+   23,
+   27,
+   32,
+   33
+  ],
+  "dropped_as": {
+   "19": "architecture",
+   "23": "architecture",
+   "27": "landscape",
+   "32": "landscape",
+   "33": "landscape"
+  },
+  "golden": "plr_7914-0256-00.printed_areas.json",
+  "kept": [
+   20,
+   29,
+   50
+  ],
+  "lots": 4,
+  "pages": [
+   19,
+   20,
+   23,
+   27,
+   29,
+   32,
+   33,
+   50
+  ],
+  "tier": "suspect"
+ },
+ "7914-0261-00": {
+  "dropped": [
+   45,
+   54
+  ],
+  "dropped_as": {
+   "45": "landscape",
+   "54": "landscape"
+  },
+  "golden": "plr_7914-0261-00.printed_areas.json",
+  "kept": [
+   59
+  ],
+  "lots": 14,
+  "pages": [
+   45,
+   54,
+   59
+  ],
+  "tier": "suspect"
+ },
+ "7914-0265-00": {
+  "dropped": [
+   26,
+   28
+  ],
+  "dropped_as": {
+   "26": "city-map",
+   "28": "city-map"
+  },
+  "golden": "plr_7914-0265-00.printed_areas.json",
+  "kept": [
+   11,
+   15
+  ],
+  "lots": 11,
+  "pages": [
+   11,
+   15,
+   26,
+   28
+  ],
+  "tier": "suspect"
+ },
+ "7914-0266-00": {
+  "dropped": [
+   17,
+   18
+  ],
+  "dropped_as": {
+   "17": "architecture",
+   "18": "architecture"
+  },
+  "golden": "plr_7914-0266-00.printed_areas.json",
+  "kept": [
+   7,
+   11
+  ],
+  "lots": 2,
+  "pages": [
+   7,
+   11,
+   17,
+   18
+  ],
+  "tier": "suspect"
+ },
+ "7914-0284-00": {
+  "dropped": [
+   16,
+   17
+  ],
+  "dropped_as": {
+   "16": "landscape",
+   "17": "landscape"
+  },
+  "golden": "plr_7914-0284-00.printed_areas.json",
+  "kept": [
+   9
+  ],
+  "lots": 9,
+  "pages": [
+   9,
+   16,
+   17
+  ],
+  "tier": "suspect"
+ },
+ "7914-0298-00": {
+  "dropped": [
+   17
+  ],
+  "dropped_as": {
+   "17": "landscape"
+  },
+  "golden": "plr_7914-0298-00.printed_areas.json",
+  "kept": [
+   9
+  ],
+  "lots": 4,
+  "pages": [
+   9,
+   17
+  ],
+  "tier": "suspect"
+ },
+ "7914-0308-00": {
+  "dropped": [
+   20
+  ],
+  "dropped_as": {
+   "20": "landscape"
+  },
+  "golden": "plr_7914-0308-00.printed_areas.json",
+  "kept": [
+   13
+  ],
+  "lots": 6,
+  "pages": [
+   13,
+   20
+  ],
+  "tier": "suspect"
+ },
+ "7914-0312-00": {
+  "dropped": [
+   12
+  ],
+  "dropped_as": {
+   "12": "architecture"
+  },
+  "golden": "plr_7914-0312-00.printed_areas.json",
+  "kept": [],
+  "lots": 16,
+  "pages": [
+   12
+  ],
+  "tier": "invalid"
+ },
+ "7914-0322-00": {
+  "dropped": [
+   34,
+   35,
+   36,
+   37
+  ],
+  "dropped_as": {
+   "34": "landscape",
+   "35": "landscape",
+   "36": "landscape",
+   "37": "landscape"
+  },
+  "golden": "plr_7914-0322-00.printed_areas.json",
+  "kept": [
+   24,
+   25,
+   47,
+   54
+  ],
+  "lots": 47,
+  "pages": [
+   24,
+   25,
+   34,
+   35,
+   36,
+   37,
+   47,
+   54
+  ],
+  "tier": "suspect"
+ },
+ "7914-0323-00": {
+  "dropped": [
+   22,
+   23
+  ],
+  "dropped_as": {
+   "22": "landscape",
+   "23": "landscape"
+  },
+  "golden": "plr_7914-0323-00.printed_areas.json",
+  "kept": [
+   10,
+   13,
+   14
+  ],
+  "lots": 9,
+  "pages": [
+   10,
+   13,
+   14,
+   22,
+   23
+  ],
+  "tier": "suspect"
+ },
+ "7914-0324-00": {
+  "dropped": [
+   21,
+   22,
+   27,
+   31,
+   41,
+   48
+  ],
+  "dropped_as": {
+   "21": "architecture",
+   "22": "architecture",
+   "27": "architecture",
+   "31": "landscape",
+   "41": "landscape",
+   "48": "city-map"
+  },
+  "golden": "plr_7914-0324-00.printed_areas.json",
+  "kept": [
+   18,
+   19
+  ],
+  "lots": 3,
+  "pages": [
+   18,
+   19,
+   21,
+   22,
+   27,
+   31,
+   41,
+   48
+  ],
+  "tier": "suspect"
+ },
+ "7914-0338-00": {
+  "dropped": [
+   20,
+   21
+  ],
+  "dropped_as": {
+   "20": "landscape",
+   "21": "landscape"
+  },
+  "golden": "plr_7914-0338-00.printed_areas.json",
+  "kept": [
+   10,
+   11,
+   14
+  ],
+  "lots": 9,
+  "pages": [
+   10,
+   11,
+   14,
+   20,
+   21
+  ],
+  "tier": "suspect"
+ },
+ "7914-0354-00": {
+  "dropped": [
+   33,
+   34
+  ],
+  "dropped_as": {
+   "33": "landscape",
+   "34": "landscape"
+  },
+  "golden": "plr_7914-0354-00.printed_areas.json",
+  "kept": [
+   23,
+   24,
+   61
+  ],
+  "lots": 3,
+  "pages": [
+   23,
+   24,
+   33,
+   34,
+   61
+  ],
+  "tier": "suspect"
+ },
+ "7914-0362-00": {
+  "dropped": [
+   17
+  ],
+  "dropped_as": {
+   "17": "city-map"
+  },
+  "golden": "plr_7914-0362-00.printed_areas.json",
+  "kept": [
+   32
+  ],
+  "lots": 1,
+  "pages": [
+   17,
+   32
+  ],
+  "tier": "suspect"
+ },
+ "7915-0028-00": {
+  "dropped": [
+   19
+  ],
+  "dropped_as": {
+   "19": "architecture"
+  },
+  "golden": "plr_7915-0028-00.printed_areas.json",
+  "kept": [
+   12
+  ],
+  "lots": 8,
+  "pages": [
+   12,
+   19
+  ],
+  "tier": "suspect"
+ },
+ "7915-0031-00": {
+  "dropped": [
+   14,
+   37
+  ],
+  "dropped_as": {
+   "14": "architecture",
+   "37": "architecture"
+  },
+  "golden": "plr_7915-0031-00.printed_areas.json",
+  "kept": [],
+  "lots": 9,
+  "pages": [
+   14,
+   37
+  ],
+  "tier": "invalid"
+ },
+ "7915-0033-00": {
+  "dropped": [
+   18
+  ],
+  "dropped_as": {
+   "18": "landscape"
+  },
+  "golden": "plr_7915-0033-00.printed_areas.json",
+  "kept": [
+   7,
+   10
+  ],
+  "lots": 5,
+  "pages": [
+   7,
+   10,
+   18
+  ],
+  "tier": "suspect"
+ }
+}

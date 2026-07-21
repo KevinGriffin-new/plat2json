@@ -7,10 +7,6 @@
   {
    "id": "LOT 2",
    "area": 1105.5
-  },
-  {
-   "id": "LOT 6",
-   "area": 1105.5
   }
  ],
  "_provenance": {
@@ -23,6 +19,7 @@
    "16": 0,
    "25": 2
   },
-  "n_lots": 3
+  "n_lots": 3,
+  "router_promotion": "promote-new"
  }
 }

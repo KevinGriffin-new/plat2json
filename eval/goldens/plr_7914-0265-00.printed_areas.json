@@ -6,7 +6,7 @@
   },
   {
    "id": "LOT 2",
-   "area": 1040.0
+   "area": 1044.0
   },
   {
    "id": "LOT 3",
@@ -23,26 +23,6 @@
   {
    "id": "LOT 6",
    "area": 677.0
-  },
-  {
-   "id": "LOT 7",
-   "area": 700.0
-  },
-  {
-   "id": "LOT 8",
-   "area": 700.0
-  },
-  {
-   "id": "LOT 9",
-   "area": 700.0
-  },
-  {
-   "id": "LOT 10",
-   "area": 700.0
-  },
-  {
-   "id": "LOT 11",
-   "area": 700.0
   }
  ],
  "_provenance": {
@@ -55,6 +35,7 @@
    "26": 0,
    "28": 1
   },
-  "n_lots": 11
+  "n_lots": 11,
+  "router_promotion": "promote-new"
  }
 }

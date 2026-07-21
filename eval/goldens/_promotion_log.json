@@ -1,0 +1,361 @@
+{
+ "7913-0013-00": {
+  "decision": "keep-old",
+  "moved_lots": [
+   "LOT 14",
+   "LOT 10",
+   "LOT 11",
+   "LOT 12",
+   "LOT 5",
+   "LOT 6",
+   "LOT 4",
+   "LOT 13"
+  ],
+  "new_n": 11,
+  "notes": {},
+  "old_n": 24,
+  "probe": 24
+ },
+ "7914-0107-00": {
+  "decision": "keep-old",
+  "moved_lots": [
+   "LOT 1",
+   "LOT 3"
+  ],
+  "new_n": 24,
+  "notes": {},
+  "old_n": 22,
+  "probe": 22
+ },
+ "7914-0118-00": {
+  "decision": "best-of-three",
+  "moved_lots": [
+   "LOT 10",
+   "LOT 9",
+   "LOT 8",
+   "LOT 11",
+   "LOT 12",
+   "LOT 7",
+   "LOT 5",
+   "LOT 6"
+  ],
+  "new_n": 18,
+  "notes": {
+   "LOT 1": "3/3 reads agree",
+   "LOT 10": "2/3 reads agree",
+   "LOT 11": "2/3 reads agree",
+   "LOT 12": "2/3 reads agree",
+   "LOT 13": "3/3 reads agree",
+   "LOT 14": "3/3 reads agree",
+   "LOT 15": "3/3 reads agree",
+   "LOT 16": "3/3 reads agree",
+   "LOT 17": "3/3 reads agree",
+   "LOT 2": "3/3 reads agree",
+   "LOT 20": "3/3 reads agree",
+   "LOT 3": "3/3 reads agree",
+   "LOT 4": "3/3 reads agree",
+   "LOT 5": "2/3 reads agree",
+   "LOT 6": "2/3 reads agree",
+   "LOT 7": "2/3 reads agree",
+   "LOT 8": "2/3 reads agree",
+   "LOT 9": "2/3 reads agree"
+  },
+  "old_n": 18,
+  "probe": 17
+ },
+ "7914-0138-00": {
+  "decision": "best-of-three",
+  "moved_lots": [
+   "LOT 8",
+   "LOT 9"
+  ],
+  "new_n": 46,
+  "notes": {
+   "LOT 1": "3/3 reads agree",
+   "LOT 10": "3/3 reads agree",
+   "LOT 11": "3/3 reads agree",
+   "LOT 12": "3/3 reads agree",
+   "LOT 13": "3/3 reads agree",
+   "LOT 14": "3/3 reads agree",
+   "LOT 15": "3/3 reads agree",
+   "LOT 16": "3/3 reads agree",
+   "LOT 17": "3/3 reads agree",
+   "LOT 18": "3/3 reads agree",
+   "LOT 19": "3/3 reads agree",
+   "LOT 2": "3/3 reads agree",
+   "LOT 20": "3/3 reads agree",
+   "LOT 21": "3/3 reads agree",
+   "LOT 22": "3/3 reads agree",
+   "LOT 23": "3/3 reads agree",
+   "LOT 24": "3/3 reads agree",
+   "LOT 25": "3/3 reads agree",
+   "LOT 26": "3/3 reads agree",
+   "LOT 27": "3/3 reads agree",
+   "LOT 28": "3/3 reads agree",
+   "LOT 29": "3/3 reads agree",
+   "LOT 3": "3/3 reads agree",
+   "LOT 30": "3/3 reads agree",
+   "LOT 31": "3/3 reads agree",
+   "LOT 32": "3/3 reads agree",
+   "LOT 33": "3/3 reads agree",
+   "LOT 34": "3/3 reads agree",
+   "LOT 35": "3/3 reads agree",
+   "LOT 36": "3/3 reads agree",
+   "LOT 37": "3/3 reads agree",
+   "LOT 38": "3/3 reads agree",
+   "LOT 39": "3/3 reads agree",
+   "LOT 4": "3/3 reads agree",
+   "LOT 40": "3/3 reads agree",
+   "LOT 41": "3/3 reads agree",
+   "LOT 42": "3/3 reads agree",
+   "LOT 43": "3/3 reads agree",
+   "LOT 44": "3/3 reads agree",
+   "LOT 45": "3/3 reads agree",
+   "LOT 46": "3/3 reads agree",
+   "LOT 5": "3/3 reads agree",
+   "LOT 6": "3/3 reads agree",
+   "LOT 7": "3/3 reads agree",
+   "LOT 8": "2/3 reads agree",
+   "LOT 9": "2/3 reads agree"
+  },
+  "old_n": 46,
+  "probe": 40
+ },
+ "7914-0155-00": {
+  "decision": "keep-old",
+  "moved_lots": [
+   "LOT 2",
+   "LOT 5",
+   "LOT 3",
+   "LOT 6",
+   "LOT 4",
+   "LOT 1"
+  ],
+  "new_n": 7,
+  "notes": {},
+  "old_n": 6,
+  "probe": 6
+ },
+ "7914-0167-00": {
+  "decision": "review",
+  "moved_lots": [],
+  "new_n": 1,
+  "notes": {},
+  "old_n": 2,
+  "probe": 4
+ },
+ "7914-0168-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 2,
+  "notes": {},
+  "old_n": 2,
+  "probe": 2
+ },
+ "7914-0177-00": {
+  "decision": "promote-new",
+  "moved_lots": [],
+  "new_n": 2,
+  "notes": {},
+  "old_n": 3,
+  "probe": 2
+ },
+ "7914-0190-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 3,
+  "notes": {},
+  "old_n": 3,
+  "probe": 4
+ },
+ "7914-0208-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 2,
+  "notes": {},
+  "old_n": 2,
+  "probe": 2
+ },
+ "7914-0213-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 136,
+  "notes": {},
+  "old_n": 136,
+  "probe": 145
+ },
+ "7914-0243-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 6,
+  "notes": {},
+  "old_n": 6,
+  "probe": 6
+ },
+ "7914-0252-00": {
+  "decision": "review",
+  "moved_lots": [
+   "LOT 2",
+   "LOT 5",
+   "LOT 3",
+   "LOT 4",
+   "LOT 1"
+  ],
+  "new_n": 19,
+  "notes": {},
+  "old_n": 5,
+  "probe": 20
+ },
+ "7914-0253-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 13,
+  "notes": {},
+  "old_n": 13,
+  "probe": 9
+ },
+ "7914-0256-00": {
+  "decision": "best-of-three",
+  "moved_lots": [
+   "LOT 1",
+   "LOT 2",
+   "LOT 24"
+  ],
+  "new_n": 4,
+  "notes": {
+   "LOT 1": "2/3 reads agree",
+   "LOT 2": "no majority; kept OLD",
+   "LOT 24": "2/3 reads agree",
+   "LOT 3": "3/3 reads agree"
+  },
+  "old_n": 4,
+  "probe": 25
+ },
+ "7914-0265-00": {
+  "decision": "promote-new",
+  "moved_lots": [
+   "LOT 2"
+  ],
+  "new_n": 6,
+  "notes": {},
+  "old_n": 11,
+  "probe": 6
+ },
+ "7914-0266-00": {
+  "decision": "best-of-three",
+  "moved_lots": [
+   "LOT 2",
+   "LOT 1"
+  ],
+  "new_n": 2,
+  "notes": {
+   "LOT 1": "2/3 reads agree",
+   "LOT 2": "2/3 reads agree"
+  },
+  "old_n": 2,
+  "probe": 2
+ },
+ "7914-0284-00": {
+  "decision": "promote-new",
+  "moved_lots": [
+   "LOT 3"
+  ],
+  "new_n": 8,
+  "notes": {},
+  "old_n": 9,
+  "probe": 8
+ },
+ "7914-0298-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 4,
+  "notes": {},
+  "old_n": 4,
+  "probe": 4
+ },
+ "7914-0308-00": {
+  "decision": "best-of-three",
+  "moved_lots": [
+   "LOT 5",
+   "LOT 6",
+   "LOT 4"
+  ],
+  "new_n": 6,
+  "notes": {
+   "LOT 1": "3/3 reads agree",
+   "LOT 2": "3/3 reads agree",
+   "LOT 3": "3/3 reads agree",
+   "LOT 4": "2/3 reads agree",
+   "LOT 5": "2/3 reads agree",
+   "LOT 6": "2/3 reads agree"
+  },
+  "old_n": 6,
+  "probe": 6
+ },
+ "7914-0323-00": {
+  "decision": "best-of-three",
+  "moved_lots": [
+   "LOT 7"
+  ],
+  "new_n": 9,
+  "notes": {
+   "LOT 1": "3/3 reads agree",
+   "LOT 2": "3/3 reads agree",
+   "LOT 3": "3/3 reads agree",
+   "LOT 30": "3/3 reads agree",
+   "LOT 31": "3/3 reads agree",
+   "LOT 4": "3/3 reads agree",
+   "LOT 5": "3/3 reads agree",
+   "LOT 6": "3/3 reads agree",
+   "LOT 7": "2/3 reads agree"
+  },
+  "old_n": 9,
+  "probe": 6
+ },
+ "7914-0324-00": {
+  "decision": "review",
+  "moved_lots": [],
+  "new_n": 2,
+  "notes": {},
+  "old_n": 3,
+  "probe": 1
+ },
+ "7914-0338-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 9,
+  "notes": {},
+  "old_n": 9,
+  "probe": 9
+ },
+ "7914-0354-00": {
+  "decision": "review",
+  "moved_lots": [
+   "LOT 23",
+   "LOT 25",
+   "LOT 24"
+  ],
+  "new_n": 3,
+  "notes": {},
+  "old_n": 3,
+  "probe": 3
+ },
+ "7915-0028-00": {
+  "decision": "review",
+  "moved_lots": [
+   "LOT 6"
+  ],
+  "new_n": 6,
+  "notes": {},
+  "old_n": 8,
+  "probe": 5
+ },
+ "7915-0033-00": {
+  "decision": "identical",
+  "moved_lots": [],
+  "new_n": 5,
+  "notes": {},
+  "old_n": 5,
+  "probe": 5
+ }
+}

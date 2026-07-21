@@ -30,11 +30,11 @@
   },
   {
    "id": "LOT 8",
-   "area": 27680.0
+   "area": 1760.0
   },
   {
    "id": "LOT 9",
-   "area": 518.0
+   "area": 27680.0
   },
   {
    "id": "LOT 10",
@@ -196,6 +196,7 @@
    "23": 0,
    "24": 0
   },
-  "n_lots": 46
+  "n_lots": 46,
+  "router_promotion": "best-of-three"
  }
 }

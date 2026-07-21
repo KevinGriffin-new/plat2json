@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(HERE, "eval", "harness"))
 
 import nvidia_vlm
 from nvidia_vlm import vlm_chat
+from eval.sheet_discipline import lot_read_pages, load_store
 
 # NB: no literal example area values in this prompt — the model parrots
 # them on pages with no readable areas (observed: 100 fabricated lots all
@@ -132,6 +133,9 @@ def main():
                     help="where to write printed-areas goldens")
     ap.add_argument("--skip-existing", action="store_true",
                     help="skip apps that already have a golden")
+    ap.add_argument("--no-route", action="store_true",
+                    help="read every site page, ignoring the sheet-discipline "
+                         "router (eval/sheet_discipline.py)")
     ap.add_argument("--apps", default=None,
                     help="comma-separated app keys (e.g. 7915-0038-00) "
                          "to read, overriding year/lo/hi filters")
@@ -140,6 +144,7 @@ def main():
 
     manifest_path = Path(a.corpus) / "manifest.json"
     m = json.loads(manifest_path.read_text())
+    disciplines = {} if a.no_route else load_store()
 
     # filter to fetched apps with site-plan pages
     apps = []
@@ -161,8 +166,10 @@ def main():
             continue
         if a.hi is not None and num > a.hi:
             continue
-        # skip page 0 (report cover)
-        site = [p for p in v["site_pages"] if p != 0]
+        # skip page 0 (report cover), then drop the sheet classes that
+        # carry no lot table — the reader invents areas on those
+        site = ([p for p in v["site_pages"] if p != 0] if a.no_route
+                else lot_read_pages(k, m, store=disciplines))
         if not site:
             continue
         golden_path = os.path.join(a.out_dir, f"plr_{k}.printed_areas.json")
