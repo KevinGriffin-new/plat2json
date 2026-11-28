@@ -19,11 +19,16 @@ import argparse, json, math, os, re, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def dms(s):
-    """Tolerant bearing -> AZIMUTH degrees (0=N, cw). Requires a degree mark.
-    Handles quadrant bearings (N.88°52'W. -> 271.13) AND raw azimuths (98°15')
-    AND degrees-only (90°). Quadrant is applied when a leading N/S and trailing
-    E/W are present. Returns None if not a bearing."""
+_NS_RE = re.compile(r"(?<![A-Z])(NORTH|SOUTH|N|S)(?![A-Z])")
+_EW_RE = re.compile(r"(?<![A-Z])(EAST|WEST|E|W)(?![A-Z])")
+
+
+def _parse_dms(s):
+    """Parse a bearing string into (ang_deg, ns, ew) or None if not a bearing.
+
+    N/S is matched strictly as a whole token before '°'; E/W strictly as a whole
+    token after '°' so words like 'WEST' or 'MEASURED' never falsely match 'E'.
+    """
     s = str(s)
     if "°" not in s:
         return None
@@ -32,17 +37,31 @@ def dms(s):
         return None
     ang = int(g[0]) + (int(g[1]) / 60 if len(g) > 1 else 0) + \
         (int(g[2]) / 3600 if len(g) > 2 else 0)
-    u = s.upper()
-    ns = "N" if u.lstrip(". ").startswith("N") else ("S" if u.lstrip(". ").startswith("S") else None)
-    ew = "E" if "E" in u[1:] else ("W" if "W" in u[1:] else None)
+    pre, post = s.upper().split("°", 1)
+    m_ns = _NS_RE.search(pre)
+    m_ew = _EW_RE.search(post)
+    ns = m_ns.group(1)[0] if m_ns else None
+    ew = m_ew.group(1)[0] if m_ew else None
+    return ang, ns, ew
+
+
+def dms(s):
+    """Tolerant bearing -> AZIMUTH degrees (0=N, cw). Requires a degree mark.
+    Handles quadrant bearings (N.88°52'W. -> 271.13) AND raw azimuths (98°15')
+    AND degrees-only (90°). Quadrant is applied when a leading N/S and trailing
+    E/W are present. Returns None if not a bearing."""
+    parsed = _parse_dms(s)
+    if parsed is None:
+        return None
+    ang, ns, ew = parsed
     if ns and ew:  # quadrant bearing -> azimuth
         if ns == "N" and ew == "E":
-            return ang
+            return ang % 360
         if ns == "S" and ew == "E":
-            return 180 - ang
+            return (180 - ang) % 360
         if ns == "S" and ew == "W":
-            return 180 + ang
-        return 360 - ang  # N..W
+            return (180 + ang) % 360
+        return (360 - ang) % 360  # N..W
     return ang  # raw azimuth or degrees-only
 
 
@@ -57,17 +76,10 @@ def dms_cands(s):
     quadrant at all -> the raw azimuth (unchanged). Only ever widens matching
     when a quadrant letter is genuinely absent, so a fully-specified read cannot
     be credited to the wrong quadrant."""
-    s = str(s)
-    if "°" not in s:
+    parsed = _parse_dms(s)
+    if parsed is None:
         return []
-    g = re.findall(r"\d+", s)
-    if not g:
-        return []
-    ang = int(g[0]) + (int(g[1]) / 60 if len(g) > 1 else 0) + \
-        (int(g[2]) / 3600 if len(g) > 2 else 0)
-    u = s.upper()
-    ns = "N" if u.lstrip(". ").startswith("N") else ("S" if u.lstrip(". ").startswith("S") else None)
-    ew = "E" if "E" in u[1:] else ("W" if "W" in u[1:] else None)
+    ang, ns, ew = parsed
     qaz = {("N", "E"): ang, ("S", "E"): 180 - ang,
            ("S", "W"): 180 + ang, ("N", "W"): 360 - ang}
     if ns and ew:                       # fully specified -> single azimuth
@@ -99,7 +111,6 @@ def greedy_cands(truth, read_cands, tol, mod=True):
                     d = min(d % 180, 180 - d % 180)
                 if d <= bd:
                     bd, bi = d, i
-                    break
         if bi is not None:
             used[bi] = True
             hit += 1
@@ -121,8 +132,13 @@ def seglens(lines):
     return [math.hypot(L[2] - L[0], L[3] - L[1]) for L in lines]
 
 
-def segaz(lines):
-    return [math.degrees(math.atan2(L[2] - L[0], L[3] - L[1])) % 180 for L in lines]
+def segaz(lines, y_down=False):
+    """Survey azimuth mod 180 of each [x0, y0, x1, y1, ...] segment.
+    Default expects Y-up (north-up) world coordinates from plat2json.py; pass
+    y_down=True for raw Y-down PDF page coordinates."""
+    sign = -1.0 if y_down else 1.0
+    return [math.degrees(math.atan2(L[2] - L[0], sign * (L[3] - L[1]))) % 180
+            for L in lines]
 
 
 def greedy(reads, truth, tol, mod=False):
@@ -184,7 +200,8 @@ def main():
           f"{len(frag)} fragments  | plat2json {len(lines)} segments")
 
     # ---- self-check: labels vs geometry (no key needed) ----
-    gaz, gd = segaz(lines), sorted(seglens(lines), reverse=True)
+    y_down = bool(plat.get("y_down")) or plat.get("coords") == "y-down"
+    gaz, gd = segaz(lines, y_down=y_down), sorted(seglens(lines), reverse=True)
     if vd and gd:
         K = min(8, len(vd), len(gd))
         scale = statistics.median(sorted(vd, reverse=True)[k] / gd[k] for k in range(K))
@@ -200,7 +217,8 @@ def main():
         key = json.load(open(a.gt, encoding="utf-8"))
         # key bearings may be quadrant strings ("bearings_dms") or already
         # azimuths ("bearings_az", as ocr_fieldnotes.py emits)
-        gtb = sorted({round(dms(s) or 0, 5) for s in key.get("bearings_dms", []) if dms(s)})
+        gtb = sorted({round(v, 5) for s in key.get("bearings_dms", [])
+                      if (v := dms(s)) is not None})
         if not gtb and key.get("bearings_az"):
             gtb = sorted({round(float(x), 5) for x in key["bearings_az"]})
         gtd = sorted({round(float(d), 3) for d in
