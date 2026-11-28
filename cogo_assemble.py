@@ -61,10 +61,29 @@ def edge_walk_az(edges, nodes, ei, fwd):
     return math.degrees(math.atan2(x1 - x0, -(y1 - y0))) % 360
 
 
+def _bearing_matches(raw_a, val_a, raw_b, val_b, tol):
+    """True if two bearing reads agree (including when one dropped E/W)."""
+    if abs(val_a - val_b) <= tol:
+        return True
+    ca = score_run.dms_cands(raw_a) or [val_a]
+    cb = score_run.dms_cands(raw_b) or [val_b]
+    for a in ca:
+        for b in cb:
+            d = abs(a - b) % 360.0
+            if min(d, 360.0 - d) <= tol:
+                return True
+    return False
+
+
 def collect_courses(key, reads, crop_w, crop_ov):
-    """Per-segment reads -> deduped bearings/distances with window positions."""
+    """Per-segment reads -> deduped bearings/distances with window positions.
+
+    Deduplicates values repeated across adjacent overlapping windows (within
+    one window stride), NOT across the whole chain — subdivision lots
+    legitimately repeat identical distances (e.g. 50.00' x N) along one chain.
+    """
     per_seg = {}
-    step = max(1, crop_w - crop_ov)
+    step = max(1.0, crop_w - crop_ov)
     for name, items in reads.items():
         try:
             _, seg_s, w_s = name.split("_")
@@ -83,25 +102,53 @@ def collect_courses(key, reads, crop_w, crop_ov):
                 if v is not None:
                     per_seg.setdefault(seg, {"b": [], "d": []})["d"].append(
                         (win * step, raw, v))
-    # dedupe values repeated across overlapping windows
+    # Deduplicate only within one window stride (adjacent overlapping windows).
+    stride_tol = step + 1e-6
     for seg, bd in per_seg.items():
-        for k, tol in (("b", 0.01), ("d", 0.005)):
-            uniq = []
-            for pos, raw, v in sorted(bd[k]):
-                if not any(abs(v - u[2]) <= tol for u in uniq):
-                    uniq.append((pos, raw, v))
-            bd[k] = uniq
+        # Bearings: prefer full-quadrant read over dropped-E/W read when both
+        # appear in overlapping windows.
+        uniq_b = []
+        for pos, raw, v in sorted(bd["b"]):
+            n_cands = len(score_run.dms_cands(raw)) or 99
+            matched_idx = None
+            for idx, (upos, uraw, uv) in enumerate(uniq_b):
+                if abs(pos - upos) <= stride_tol and _bearing_matches(raw, v, uraw, uv, 0.01):
+                    matched_idx = idx
+                    break
+            if matched_idx is None:
+                uniq_b.append((pos, raw, v))
+            else:
+                prev_cands = len(score_run.dms_cands(uniq_b[matched_idx][1])) or 99
+                if n_cands < prev_cands:
+                    uniq_b[matched_idx] = (uniq_b[matched_idx][0], raw, v)
+        bd["b"] = uniq_b
+
+        uniq_d = []
+        for pos, raw, v in sorted(bd["d"]):
+            if not any(abs(pos - u[0]) <= stride_tol and abs(v - u[2]) <= 0.005
+                       for u in uniq_d):
+                uniq_d.append((pos, raw, v))
+        bd["d"] = uniq_d
     return per_seg
 
 
 def fit_rotation(per_seg, segs, inlier_tol=1.0):
     """One sheet rotation theta (mod 180) that explains bearing-vs-axis
-    residuals; RANSAC-lite: best inlier count, then median of inliers."""
-    res = []
+    residuals; RANSAC-lite: best inlier count, then median of inliers.
+    Prefers fully-specified (unambiguous) bearings so dropped-E/W reads do not
+    pollute the sheet rotation fit."""
+    unambig, all_res = [], []
     for seg, bd in per_seg.items():
+        if seg >= len(segs):
+            continue
         ax = seg_axis_az(*segs[seg])
         for _, raw, az in bd["b"]:
-            res.append(wrap180(az - ax))
+            cands = score_run.dms_cands(raw)
+            r = wrap180(az - ax)
+            all_res.append(r)
+            if len(cands) == 1:
+                unambig.append(wrap180(cands[0] - ax))
+    res = unambig if unambig else all_res
     if not res:
         return 0.0, 0, 0
     best_theta, best_n = 0.0, -1
@@ -119,6 +166,8 @@ def fit_scale(per_seg, segs):
     """ft-per-pt from single-course chains (printed distance / chain length)."""
     cands = []
     for seg, bd in per_seg.items():
+        if seg >= len(segs):
+            continue
         if len(bd["d"]) == 1:
             x0, y0, x1, y1 = segs[seg]
             L = math.hypot(x1 - x0, y1 - y0)
@@ -130,18 +179,21 @@ def fit_scale(per_seg, segs):
     return cands[len(cands) // 2], len(cands)
 
 
-def pair_bd(bd):
+def pair_bd(bd, max_gap=None):
     """Pair a chain's bearings with its distances by WINDOW POSITION (a
-    course's two labels stack at the same spot), not by list index."""
+    course's two labels stack at the same spot), not by list index.
+    When max_gap is provided, bearings and distances farther apart than
+    max_gap are left unpaired as partial courses."""
     bs, ds = list(bd["b"]), list(bd["d"])
     pairs, used = [], set()
+    limit = float("inf") if max_gap is None else float(max_gap)
     for b in bs:
-        best_j, best_gap = None, float("inf")
+        best_j, best_gap = None, limit
         for j, d in enumerate(ds):
             if j in used:
                 continue
             gap = abs(b[0] - d[0])
-            if gap < best_gap:
+            if gap <= best_gap and (best_j is None or gap < best_gap):
                 best_gap, best_j = gap, j
         if best_j is not None:
             used.add(best_j)
@@ -176,7 +228,8 @@ def assign_courses_to_edges(per_chain, edges, scale, halfwin):
                      key=lambda ei: edges[ei]["t0"])
         if not eis:
             continue
-        pairs = sorted(pair_bd(bd), key=lambda p: (p[0] or p[1])[0])
+        pairs = sorted(pair_bd(bd, max_gap=halfwin * 2.0),
+                       key=lambda p: (p[0] or p[1])[0])
         n, m = len(pairs), len(eis)
         if not n:
             continue
@@ -226,9 +279,10 @@ def assign_courses_to_edges(per_chain, edges, scale, halfwin):
 
 
 def build_courses(per_edge, edges, nodes, theta, scale, b_tol, d_tol):
-    """Edge-bound course dicts: resolve travel direction from the bearing
-    against the EDGE axis; flag residual outliers. `seg` indexes plan lines
-    (= planarized edges), keeping the consumer contract unchanged."""
+    """Edge-bound course dicts: resolve travel direction (and any dropped
+    trailing E/W via dms_cands) from the bearing against the EDGE axis + theta;
+    flag residual outliers. `seg` indexes plan lines (= planarized edges),
+    keeping the consumer contract unchanged."""
     courses = []
     for ei in sorted(per_edge):
         e = edges[ei]
@@ -243,10 +297,15 @@ def build_courses(per_edge, edges, nodes, theta, scale, b_tol, d_tol):
                 _, raw, az = b
                 c["bearing"] = raw
                 fwd = math.degrees(math.atan2(bx - ax, -(by - ay))) % 360
-                cands = [(abs(wrap360(az - ((fwd + theta) % 360))), +1),
-                         (abs(wrap360(az - ((fwd + 180 + theta) % 360))), -1)]
-                resid, sense = min(cands)
-                c["azimuth"] = round(az, 4)
+                az_cands = score_run.dms_cands(raw) or [az]
+                cands = [
+                    (abs(wrap360(cand_az - ((fwd + (0 if s == 1 else 180) + theta) % 360))),
+                     s, cand_az)
+                    for cand_az in az_cands
+                    for s in (+1, -1)
+                ]
+                resid, sense, resolved_az = min(cands)
+                c["azimuth"] = round(resolved_az, 4)
                 c["sense"] = sense
                 if resid > b_tol:
                     c["flags"].append(f"bearing_residual_{resid:.2f}deg")
@@ -283,9 +342,13 @@ def planarize(segs, tol=4.0):
 
     for i in range(len(segs)):
         xi0, yi0, xi1, yi1, Li = geo[i]
+        if Li <= 1e-9:
+            continue
         rix, riy = xi1 - xi0, yi1 - yi0
         for j in range(i + 1, len(segs)):
             xj0, yj0, xj1, yj1, Lj = geo[j]
+            if Lj <= 1e-9:
+                continue
             sjx, sjy = xj1 - xj0, yj1 - yj0
             den = rix * sjy - riy * sjx
             if abs(den) > 1e-9:
@@ -306,6 +369,8 @@ def planarize(segs, tol=4.0):
                 ((xi0, yi0), (xj0, yj0, sjx, sjy, Lj, j)),
                 ((xi1, yi1), (xj0, yj0, sjx, sjy, Lj, j)),
             ):
+                if La <= 1e-9:
+                    continue
                 tt = ((px - ax0) * rx + (py - ay0) * ry) / (La * La)
                 if 0.0 < tt < 1.0:
                     qx, qy = ax0 + tt * rx, ay0 + tt * ry
@@ -327,8 +392,10 @@ def planarize(segs, tol=4.0):
         grid.setdefault((cx, cy), []).append(len(nodes) - 1)
         return len(nodes) - 1
 
-    edges = []
+    edges, seen_edges = [], set()
     for i, (x0, y0, x1, y1, L) in enumerate(geo):
+        if L <= 1e-9:
+            continue
         ux, uy = (x1 - x0) / L, (y1 - y0) / L
         ts = sorted(cuts[i])
         merged = [ts[0]]
@@ -338,7 +405,9 @@ def planarize(segs, tol=4.0):
         for t0, t1 in zip(merged, merged[1:]):
             a = node_id(x0 + t0 * ux, y0 + t0 * uy)
             b = node_id(x0 + t1 * ux, y0 + t1 * uy)
-            if a != b:
+            ek = (a, b) if a < b else (b, a)
+            if a != b and ek not in seen_edges:
+                seen_edges.add(ek)
                 edges.append({"a": a, "b": b, "chain": i,
                               "t0": t0, "t1": t1})
     return nodes, edges
@@ -443,33 +512,35 @@ def close_faces(faces, edges, nodes, courses):
                for ei, fwd in face]
         theta_ring = _circ_median_180(res)
         dx = dy = per = 0.0
-        senses = {}
+        senses = []
         for ei, fwd in face:
             c = by_edge[ei]
             want = (edge_walk_az(edges, nodes, ei, fwd) + theta_ring) % 360
             az = c["azimuth"]
             if abs(wrap360(az - want)) > 90:
                 az = (az + 180) % 360
-            senses[ei] = 1 if abs(az - c["azimuth"]) < 1e-9 else -1
+            senses.append(1 if abs(az - c["azimuth"]) < 1e-9 else -1)
             a = math.radians(az)
             dx += c["distance"] * math.sin(a)
             dy += c["distance"] * math.cos(a)
             per += c["distance"]
         mis = math.hypot(dx, dy)
         rings.append({
-            "segs": [ei for ei, _ in face], "legs": len(face),
+            "segs": [ei for ei, _ in face],
+            "senses": senses,
+            "legs": len(face),
             "perimeter": round(per, 2),
             "misclosure": round(mis, 3),
             "theta_ring": round(theta_ring, 4),
             "precision": f"1:{int(per / mis)}" if mis > 1e-6 else "exact",
         })
-        # a PASSING face vindicates its members: bake the resolved senses and
-        # clear residual flags so consumers draw it as-is
+        # a PASSING face vindicates its members: clear residual flags without
+        # mutating shared course["sense"] (adjacent lots traverse a shared edge
+        # in opposite directions; per-ring senses live on ring["senses"]).
         ratio = mis / per if per else 1.0
         if ratio <= 1e-4 or mis <= 0.05:
             for ei, _ in face:
                 c = by_edge[ei]
-                c["sense"] = senses[ei]
                 c["flags"] = [f for f in c["flags"]
                               if not (f.startswith("bearing_residual")
                                       or f.startswith("distance_vs_length"))]
@@ -554,6 +625,25 @@ def validate_links(links, edges, nodes, courses, theta):
     return reports
 
 
+def to_world_lines(nodes, edges, scale=None, page_height_pt=None,
+                   layer="PROPERTY_LINE"):
+    """Convert Y-down PDF-point nodes/edges to north-up world-unit plan-JSON
+    lines `[x1, y1, x2, y2, LAYER]` matching plat2json.py / LS_IMPORTPLAN."""
+    y_ref = float(page_height_pt) if page_height_pt is not None \
+        else max((y for _, y in nodes), default=0.0)
+    s = float(scale) if scale else 1.0
+    out = []
+    for e in edges:
+        ax, ay = nodes[e["a"]]
+        bx, by = nodes[e["b"]]
+        out.append([
+            round(ax * s, 4), round((y_ref - ay) * s, 4),
+            round(bx * s, 4), round((y_ref - by) * s, 4),
+            layer,
+        ])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -580,8 +670,8 @@ def main():
     segs = [tuple(s) for s in key["segments"]]
     px_per_pt = key.get("dpi", 400) / 72.0
     # crop coords are px at dpi; window step must land in pt like the segments
-    per_seg = collect_courses(key, reads, a.crop_w / px_per_pt,
-                              a.crop_overlap / px_per_pt)
+    crop_w_pt = a.crop_w / px_per_pt
+    per_seg = collect_courses(key, reads, crop_w_pt, a.crop_overlap / px_per_pt)
 
     planar = key.get("planar")
     if planar:
@@ -593,23 +683,28 @@ def main():
         geom = [(*nodes[e["a"]], *nodes[e["b"]]) for e in edges]
         theta, n_in, n_b = fit_rotation(per_seg, geom)
         scale, n_s = fit_scale(per_seg, geom)
-        per_edge = {ei: pair_bd(bd) for ei, bd in per_seg.items()
-                    if ei < len(edges)}
+        per_edge = {ei: pair_bd(bd, max_gap=crop_w_pt)
+                    for ei, bd in per_seg.items() if ei < len(edges)}
     else:
         theta, n_in, n_b = fit_rotation(per_seg, segs)
         scale, n_s = fit_scale(per_seg, segs)
         # planarize here: chains -> atomic edges at X/T junctions
         nodes, edges = planarize(segs)
-        halfwin = (a.crop_w / px_per_pt) / 2.0
+        halfwin = crop_w_pt / 2.0
         per_edge = assign_courses_to_edges(per_seg, edges, scale, halfwin)
     faces = extract_faces(nodes, edges)
     courses = build_courses(per_edge, edges, nodes, theta, scale,
                             a.bearing_tol, a.dist_tol)
     rings, faces_full = close_faces(faces, edges, nodes, courses)
     link_reports = validate_links(links, edges, nodes, courses, theta)
-    elines = [[*(round(v, 2) for v in (*nodes[e["a"]], *nodes[e["b"]])),
-               "PROPERTY_LINE"]
-              for e in edges]
+    # Emit plan lines in north-up world units (matching plat2json.py, plan2dxf.py,
+    # LS_IMPORTPLAN, and civil3d-mcp) and align course["px"] to the same frame.
+    elines = to_world_lines(nodes, edges, scale=scale,
+                            page_height_pt=key.get("page_height_pt"))
+    for c in courses:
+        ei = c["seg"]
+        if 0 <= ei < len(elines):
+            c["px"] = list(elines[ei][:4])
 
     flagged = [c for c in courses if c["flags"]]
     clean = [c for c in courses if not c["flags"]]
@@ -622,6 +717,7 @@ def main():
     plan = {
         "schema": "plan2/assoc-v1",
         "unit": a.unit,
+        "coords": "world-north-up" if scale else "page-north-up",
         "source": {"key": os.path.basename(a.key),
                    "reads": os.path.basename(a.reads),
                    "pdf": key.get("pdf"), "page": key.get("page")},
@@ -633,10 +729,13 @@ def main():
         "rings": rings,
         "links": link_reports,
         # lines = the PLANARIZED edges (same ink as the chains, split at X/T
-        # junctions) as [x1, y1, x2, y2, layer] — the layer string is REQUIRED
-        # by LS_IMPORTPLAN's schema; course.seg and ring.segs index into this
-        # list, so every consumer (LS_IMPORTPLAN, both MCPs) keeps working
+        # junctions) as [x1, y1, x2, y2, layer] in north-up world units — the
+        # layer string is REQUIRED by LS_IMPORTPLAN's schema; course.seg and
+        # ring.segs index into this list, so every consumer keeps working.
         "lines": elines,
+        "arcs": [],
+        "circles": [],
+        "texts": [],
         "report": {
             "segments": len(segs),
             "edges": len(edges),
