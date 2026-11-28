@@ -153,6 +153,51 @@ class ScoreRunTests(unittest.TestCase):
             self.assertIn("bearing recall: 2/2", out)
             self.assertIn("bearings 2/2 match a segment azimuth", out)
 
+    def test_apostrophe_dms_and_mistagged_foot_distance_rescue(self):
+        # Real NCDOT randolph VLM outputs where ° was read as '
+        self.assertAlmostEqual(score_run.dms("N 04'24'25"), 4 + 24 / 60 + 25 / 3600, places=4)
+        cands = score_run.dms_cands("N 01'41'08")
+        self.assertEqual(len(cands), 2)
+        self.assertAlmostEqual(cands[1], 360 - (1 + 41 / 60 + 8 / 3600), places=4)
+        self.assertAlmostEqual(score_run.dms("104' 24'25"), 104 + 24 / 60 + 25 / 3600, places=4)
+        self.assertAlmostEqual(score_run.dms("N 86'27'46\" E"), 86 + 27 / 60 + 46 / 3600, places=4)
+        # Non-bearings must stay None
+        for junk in ("140.22'", "+45.00", "18+33.15", "PNC DB 1765 PG 656", "88", "10' 20'"):
+            self.assertIsNone(score_run.dms(junk), junk)
+
+        # End-to-end score_run rescue of mistagged "140.22'" (kind=bearing)
+        # while keeping station offsets "+45.00" / "18+33.15" rejected
+        slug = "_test_wave2_rescue"
+        with tempfile.TemporaryDirectory() as td:
+            src_dir = os.path.join(td, "_sources", slug)
+            os.makedirs(src_dir, exist_ok=True)
+            with open(os.path.join(src_dir, "_plan_plat2json.json"), "w") as f:
+                json.dump({"lines": [[0, 0, 100, 0]]}, f)
+            with open(os.path.join(src_dir, "_vlm_reads.json"), "w") as f:
+                json.dump([
+                    {"raw": "N 86'27'46", "kind": "bearing"},
+                    {"raw": "140.22'", "kind": "bearing"},
+                    {"raw": "+45.00", "kind": "bearing"},
+                    {"raw": "18+33.15", "kind": "bearing"},
+                ], f)
+            gt_path = os.path.join(td, "gt.json")
+            with open(gt_path, "w") as f:
+                json.dump({"bearings_dms": ['N86°27\'46"E'],
+                           "distances_m": [140.22, 45.0]}, f)
+            buf = io.StringIO()
+            old_argv, old_here = sys.argv, score_run.HERE
+            sys.argv = ["score_run.py", slug, "--gt", gt_path]
+            score_run.HERE = td
+            try:
+                with contextlib.redirect_stdout(buf):
+                    score_run.main()
+            finally:
+                sys.argv = old_argv
+                score_run.HERE = old_here
+            out = buf.getvalue()
+            self.assertIn("bearing recall: 1/1", out)
+            self.assertIn("distance recall: 1/2", out)  # 140.22 rescued, +45.00 rejected!
+
 
 class Plat2JsonRasterTests(unittest.TestCase):
     def test_raster_png_direct_load_two_parcels_and_short_lot_line(self):
