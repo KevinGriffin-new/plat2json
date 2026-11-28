@@ -43,6 +43,7 @@ def load_gray(path, dpi, page):
         pix = fitz.open(path)[page].get_pixmap(dpi=dpi, colorspace=fitz.csGRAY)
         return np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
     from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
     return np.asarray(Image.open(path).convert("L"))
 
 
