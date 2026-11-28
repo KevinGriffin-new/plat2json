@@ -16,5 +16,5 @@ range and section names or numbers; mineral-survey ("M.S.") numbers; lot/lode
 names; areas (acres/hectares); road/river names; scale bars; and legend/notes.
 
 Return ONLY a JSON array; each item
-{"raw":"<exact text>","kind":"bearing"|"distance","rotated":true|false}.
+{"raw":"<exact text>","kind":"bearing"|"distance"}.
 No prose, no code fence. If you can read nothing, return [].
