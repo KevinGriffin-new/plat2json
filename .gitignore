@@ -21,3 +21,4 @@ _*.png
 *.user
 Thumbs.db
 .DS_Store
+corpus/
