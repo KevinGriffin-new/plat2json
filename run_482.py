@@ -234,7 +234,8 @@ LOT_AREA_PROMPT = (
 
 
 def _ensure_plan(pdf, plan_path, page, bridge_gaps, plot_scale,
-                 cluster_crop=False, cluster_gap=1.0/3.0, long_joins=False):
+                 cluster_crop=False, cluster_gap=1.0/3.0, cluster_expand=None,
+                 long_joins=False):
     """Build or reuse a plat2json plan-JSON (page + --bridge-gaps route)."""
     if plan_path and os.path.exists(plan_path):
         print(f"       using existing plan {plan_path}")
@@ -247,6 +248,8 @@ def _ensure_plan(pdf, plan_path, page, bridge_gaps, plot_scale,
            "--plot-scale", str(plot_scale)]
     if cluster_crop:
         cmd += ["--cluster-crop", "--cluster-gap", str(cluster_gap)]
+        if cluster_expand is not None:
+            cmd += ["--cluster-expand", str(cluster_expand)]
     if long_joins:
         cmd += ["--long-joins"]
     print("       running", " ".join(cmd))
@@ -315,13 +318,14 @@ def read_lot_and_area(img, cx, cy, dpi, base, tag, url, cache):
 def associate_plat2json_faces(pdf, url, dpi, plan_path, page, bridge_gaps,
                               plot_scale, cache_path, crop_dir,
                               cluster_crop=False, cluster_gap=1.0/3.0,
-                              long_joins=False):
+                              cluster_expand=None, long_joins=False):
     """Live lot association on plat2json/face_check faces (no raster_lots, no golden)."""
     import fitz, numpy as np
     import assoc_assign as AA
 
     plan_path = _ensure_plan(pdf, plan_path, page, bridge_gaps, plot_scale,
                              cluster_crop=cluster_crop, cluster_gap=cluster_gap,
+                             cluster_expand=cluster_expand,
                              long_joins=long_joins)
     faces, nodes, edges, meta = AA.extract_faces(plan_path)
     doc = fitz.open(pdf)
@@ -408,6 +412,8 @@ def main():
                     help="pass --cluster-crop through to plat2json (default off)")
     ap.add_argument("--cluster-gap", type=float, default=1.0/3.0,
                     help="CC-proximity gap in inches for --cluster-crop")
+    ap.add_argument("--cluster-expand", type=float, default=None,
+                    help="max protrusion from the seed CC, in inches")
     ap.add_argument("--long-joins", action="store_true",
                     help="pass --long-joins through to plat2json (default off)")
     ap.add_argument("--crop-dir", default=None)
@@ -456,7 +462,7 @@ def main():
             a.pdf, a.url, a.dpi, a.plan, a.page, a.bridge_gaps,
             a.plot_scale, a.cache, crop_dir,
             cluster_crop=a.cluster_crop, cluster_gap=a.cluster_gap,
-            long_joins=a.long_joins)
+            cluster_expand=a.cluster_expand, long_joins=a.long_joins)
         scale, spread, slots = _native_validate(reads, area_tol=0.03)
         n_ok = sum(1 for L in slots if L["validated"])
         print(f"       native per-face: {n_ok}/{len(slots)} validated (spread {spread}%) "

@@ -632,7 +632,8 @@ def _corridor_frac(a, mask, step=4.0):
 
 
 
-def _cluster_linework_crop(boxes, W, H, gap_px, margin_frac=0.04):
+def _cluster_linework_crop(boxes, W, H, gap_px, margin_frac=0.04,
+                           max_expand_px=None):
     """Capture window from nearby linework CCs, no sheet-specific coordinates.
 
     `boxes` is a list of (bbox_area, x, y, w, h, ink_area). The largest
@@ -641,6 +642,11 @@ def _cluster_linework_crop(boxes, W, H, gap_px, margin_frac=0.04):
     `gap_px` of the growing union. That pulls in boundary legs that a
     label gap or monument split into their own components (the long
     missing-straight kind), without a fabric corridor.
+
+    `max_expand_px` caps how far a CC may stick out of the seed bbox
+    (None = unlimited). A 6-inch cap still reaches epp's west lots
+    (4.3 in from the seed) while stopping unbounded flood across a
+    dense sheet.
     Returns (x0, y0, x1, y1, n_clustered).
     """
     if not boxes:
@@ -663,12 +669,23 @@ def _cluster_linework_crop(boxes, W, H, gap_px, margin_frac=0.04):
     # *component*, not to the union bbox — a long dimension line would
     # otherwise inflate the bbox and swallow the title block / vicinity map.
     order = sorted(range(len(boxes)), key=lambda i: boxes[i][5], reverse=True)
-    used = {order[0]}
+    seed = order[0]
+    _, sx, sy, sw, sh, _ = boxes[seed]
+    sx1, sy1 = sx + sw, sy + sh
+
+    def outside_seed(i):
+        _, x, y, w, h, _ = boxes[i]
+        return max(max(0, sx - x), max(0, (x + w) - sx1),
+                   max(0, sy - y), max(0, (y + h) - sy1))
+
+    used = {seed}
     changed = True
     while changed:
         changed = False
         for i in range(len(boxes)):
             if i in used:
+                continue
+            if max_expand_px is not None and outside_seed(i) > max_expand_px:
                 continue
             if min(cc_gap(i, j) for j in used) <= gap_px:
                 used.add(i)
@@ -852,6 +869,10 @@ def main():
                     help="CC-proximity gap for --cluster-crop, in inches at "
                          "the render dpi (default 1/3). Ignored when cluster "
                          "crop is off.")
+    ap.add_argument("--cluster-expand", type=float, default=None,
+                    help="max protrusion of a clustered CC from the seed "
+                         "CC bbox, in inches at the render dpi (default: "
+                         "unlimited). 6 still covers epp's west block.")
     ap.add_argument("--long-joins", action=argparse.BooleanOptionalAction,
                     default=False,
                     help="allow ink-free-corridor corner joins and T-extends "
@@ -938,9 +959,14 @@ def main():
     boxes.sort(reverse=True)
     if args.cluster_crop:
         gap_px = args.cluster_gap * args.dpi
-        x0, y0, x1, y1, n_cl = _cluster_linework_crop(boxes, W, H, gap_px)
+        expand_px = (None if args.cluster_expand is None
+                     else args.cluster_expand * args.dpi)
+        x0, y0, x1, y1, n_cl = _cluster_linework_crop(
+            boxes, W, H, gap_px, max_expand_px=expand_px)
+        exp_s = "unlimited" if expand_px is None else f"{expand_px:.0f}px"
         print(f"  [crop] clustered {n_cl}/{len(boxes)} linework CCs "
-              f"({x0},{y0})-({x1},{y1}) gap={gap_px:.0f}px", file=sys.stderr)
+              f"({x0},{y0})-({x1},{y1}) gap={gap_px:.0f}px "
+              f"expand={exp_s}", file=sys.stderr)
     else:
         _, px, py, pw, ph, _ink = boxes[0]
         m = int(0.04 * max(pw, ph))
