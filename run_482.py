@@ -383,14 +383,21 @@ def associate_plat2json_faces(pdf, url, dpi, plan_path, page, bridge_gaps,
                         rotate_retry=rotate_retry,
                         line_angle=GC.longest_edge_angle_deg(ring),
                     )
-                    if GC.is_weak_lot_read(rec) and label_img is not None:
+                    if label_img is not None:
                         rec_l = RLC.read_one_crop(
                             label_img, tag + "_label", url, lot_max_side,
                             rotate_retry=rotate_retry,
                             line_angle=GC.longest_edge_angle_deg(ring),
                         )
-                        if RLC.score_lot_read(rec_l) > RLC.score_lot_read(rec):
+                        tok = set()
+                        for w in label_words:
+                            n = AA.normalize_lot_id(w.get("text"))
+                            if n:
+                                tok.add(n)
+                        agree = rec_l.get("lot") in tok
+                        if agree or RLC.score_lot_read(rec_l) > RLC.score_lot_read(rec):
                             rec_l["from_label_chip"] = True
+                            rec_l["agrees_with_text_layer"] = agree
                             rec = rec_l
                     cache[tag] = rec
                 else:

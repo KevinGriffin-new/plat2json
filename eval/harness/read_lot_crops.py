@@ -111,8 +111,26 @@ def _chat(arr, prompt, url, max_side, model="qwen2.5-vl", timeout=180):
     return out["choices"][0]["message"]["content"]
 
 
+# A lot/tract token, a bare lot number, or a single tract letter.
+_LABEL_TOKEN_RE = re.compile(
+    r"^(?:LOT|TRACT|PARCEL|BLOCK|RESERVE|[0-9]{1,6}[A-Z]?|[A-Z])$", re.I)
+
+
+def _transform_page_xy(pg, x, y):
+    """Map a PDF-space point into the visible page.rect (handles /Rotate)."""
+    import fitz
+    pt = fitz.Point(x, y) * pg.rotation_matrix
+    return pt.x, pt.y
+
+
 def load_lot_words_px(pdf, page, dpi):
-    """Text-layer words in page pixels (y down). Empty on image-only sheets."""
+    """Text-layer words in *rendered* page pixels (y down). Empty on image-only sheets.
+
+    get_text('words') is in unrotated mediabox space; a /Rotate 90 page (epp
+    p14 is one) is rendered via page.rect, so we apply rotation_matrix before
+    converting to pixels. Otherwise labels land off the pixmap and never
+    attach to a face.
+    """
     import fitz
     doc = fitz.open(pdf)
     try:
@@ -122,19 +140,35 @@ def load_lot_words_px(pdf, page, dpi):
         words = []
         for w in pg.get_text("words") or []:
             x0, y0, x1, y1, text = w[0], w[1], w[2], w[3], w[4]
+            # Transform all four corners, then take the axis-aligned box in
+            # visible page space (rotation can swap width/height).
+            corners = [
+                _transform_page_xy(pg, x0, y0),
+                _transform_page_xy(pg, x1, y0),
+                _transform_page_xy(pg, x0, y1),
+                _transform_page_xy(pg, x1, y1),
+            ]
+            xs, ys = [c[0] for c in corners], [c[1] for c in corners]
+            vx0, vy0, vx1, vy1 = min(xs), min(ys), max(xs), max(ys)
             words.append({
                 "text": text,
-                "x": ((x0 + x1) / 2.0 - ox) * sc,
-                "y": ((y0 + y1) / 2.0 - oy) * sc,
-                "x0": (x0 - ox) * sc, "y0": (y0 - oy) * sc,
-                "x1": (x1 - ox) * sc, "y1": (y1 - oy) * sc,
+                "x": ((vx0 + vx1) / 2.0 - ox) * sc,
+                "y": ((vy0 + vy1) / 2.0 - oy) * sc,
+                "x0": (vx0 - ox) * sc, "y0": (vy0 - oy) * sc,
+                "x1": (vx1 - ox) * sc, "y1": (vy1 - oy) * sc,
             })
         return words
     finally:
         doc.close()
 
 
-def words_in_ring_px(words, ring_px):
+def words_in_ring_px(words, ring_px, pad_px=60):
+    """Label-like text-layer tokens inside the face, or within pad_px of it.
+
+    Includes bare lot numbers and tract letters, not only the word LOT/TRACT:
+    many plats (and messy text layers) print just the number in the parcel.
+    A modest pad catches labels that sit just outside the vector ring.
+    """
     try:
         import cv2
         import numpy as np
@@ -145,11 +179,11 @@ def words_in_ring_px(words, ring_px):
     contour = np.array([[p[0], p[1]] for p in ring_px], dtype=np.float32).reshape((-1, 1, 2))
     hits = []
     for w in words:
-        if not GC.LOT_TEXT_RE.search(w.get("text") or ""):
-            # also keep a bare number sitting next to LOT on some plats
+        tok = (w.get("text") or "").strip()
+        if not (_LABEL_TOKEN_RE.match(tok) or GC.LOT_TEXT_RE.search(tok)):
             continue
-        r = cv2.pointPolygonTest(contour, (float(w["x"]), float(w["y"])), False)
-        if r >= 0:
+        d = cv2.pointPolygonTest(contour, (float(w["x"]), float(w["y"])), True)
+        if d >= -pad_px:
             hits.append(w)
     return hits
 
@@ -340,16 +374,24 @@ def main():
         rec = read_one_crop(face_img, tag, a.url, a.max_side,
                             rotate_retry=a.rotate_retry, line_angle=line_ang,
                             sleep_s=a.sleep)
-        # If the face crop missed the ID but a text-layer label chip exists, try it.
-        if GC.is_weak_lot_read(rec) and label_img is not None:
+        # When a text-layer label chip exists, read it too. Prefer a chip
+        # whose VLM id agrees with a token on the chip; otherwise keep the
+        # better-scoring read (so a weak face crop can still be rescued).
+        if label_img is not None:
             time.sleep(a.sleep)
             rec_l = read_one_crop(label_img, tag + "_label", a.url, a.max_side,
                                   rotate_retry=a.rotate_retry, line_angle=line_ang,
                                   sleep_s=a.sleep)
-            if score_lot_read(rec_l) > score_lot_read(rec):
+            tok = set()
+            for w in label_words:
+                n = AA.normalize_lot_id(w.get("text"))
+                if n:
+                    tok.add(n)
+            agree = rec_l.get("lot") in tok
+            if agree or score_lot_read(rec_l) > score_lot_read(rec):
                 rec_l["from_label_chip"] = True
-                # keep face-crop first pass for the first-vs-retry table
                 rec_l["face_first"] = rec.get("first")
+                rec_l["agrees_with_text_layer"] = agree
                 rec = rec_l
         row = {
             "face": fi,
