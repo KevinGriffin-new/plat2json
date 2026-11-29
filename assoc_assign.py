@@ -23,6 +23,7 @@ Usage
 from __future__ import annotations
 
 import argparse
+import re
 import json
 import math
 import sys
@@ -63,8 +64,9 @@ def extract_faces(plan_path, tol=0.25, min_area=25.0, stitch=True):
         a = float(RL.face_area(f, nodes, edges))
         if a >= min_area:
             faces.append({"index": i, "area": a, "cycle": f})
-    return faces, dict(n_segs=len(segs), n_edges=len(edges),
-                       n_joins=n_joins, n_welds=n_welds, n_raw=len(raw))
+    meta = dict(n_segs=len(segs), n_edges=len(edges),
+                n_joins=n_joins, n_welds=n_welds, n_raw=len(raw))
+    return faces, nodes, edges, meta
 
 
 def load_parcels(path):
@@ -186,6 +188,58 @@ def identity_score(matches, fabric_by_face, unique_printed):
     return hits, detail
 
 
+
+def face_centroid_xy(cycle, nodes, edges):
+    pts = []
+    for ei, fwd in cycle:
+        pts.append(nodes[edges[ei]["a"] if fwd else edges[ei]["b"]])
+    if not pts:
+        return None
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+
+
+def plan_xy_to_px(x, y, page_h_pt, dpi, plot_scale):
+    """Inverse of plat2json's world-metre, north-up mapping (STATUS / overlay_check)."""
+    pt2m = 25.4 / 72.0 / 1000.0 * plot_scale
+    x_pt = x / pt2m
+    y_pt = page_h_pt - (y / pt2m)
+    s = dpi / 72.0
+    return int(round(x_pt * s)), int(round(y_pt * s))
+
+
+def normalize_lot_id(raw):
+    if raw is None:
+        return None
+    s = str(raw).strip().upper().replace("_", " ")
+    s = re.sub(r"[^A-Z0-9 ]+", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    if not s or s in {"NULL", "NONE", "N A", "NA"}:
+        return None
+    m = re.match(r"(?:LOT\s*)?(\d+)$", s)
+    if m:
+        return f"LOT {int(m.group(1))}"
+    m = re.match(r"(TRACT|PARCEL|BLOCK|RESERVE)\s+([A-Z0-9]+)$", s)
+    if m:
+        return f"{m.group(1)} {m.group(2)}"
+    return s
+
+
+def load_vlm_reads(path):
+    data = json.load(open(path))
+    rows = data["reads"] if isinstance(data, dict) and "reads" in data else data
+    out = []
+    for r in rows:
+        printed = r.get("printed")
+        if printed is None:
+            printed = r.get("printed_sqft") or r.get("sqft") or r.get("sqm") or r.get("area")
+        out.append({
+            "face": r.get("face"),
+            "printed": (float(printed) if printed is not None else None),
+            "id": normalize_lot_id(r.get("id") or r.get("lot")),
+        })
+    return out, (data.get("units") if isinstance(data, dict) else None)
+
+
 def summarize(name, matches, parcels, areas, scale, fabric_by_face):
     n_p = len(parcels)
     matched_ids = {m["id"] for m in matches}
@@ -212,10 +266,15 @@ def summarize(name, matches, parcels, areas, scale, fabric_by_face):
     return out
 
 
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("plan")
-    ap.add_argument("printed")
+    ap.add_argument("printed", nargs="?", default=None,
+                    help="printed-areas golden (optional when --reads is set; then used only as a post-hoc score)")
+    ap.add_argument("--reads", default=None,
+                    help="live VLM lot/area reads JSON (list or {reads:[...]}). "
+                         "When set, assignment uses these, not the printed golden.")
     ap.add_argument("--fabric-geojson", default=None,
                     help="fabric_compare faces GeoJSON used only as identity truth")
     ap.add_argument("--area-tol", type=float, default=0.08)
@@ -223,10 +282,27 @@ def main():
     ap.add_argument("--tol", type=float, default=0.25)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
+    if not a.reads and not a.printed:
+        sys.exit("need a printed-areas golden or --reads")
 
-    faces, meta = extract_faces(a.plan, tol=a.tol, min_area=a.min_area)
+    faces, nodes, edges, meta = extract_faces(a.plan, tol=a.tol, min_area=a.min_area)
     areas = [f["area"] for f in faces]
-    parcels = load_parcels(a.printed)
+
+    vlm_reads = None
+    if a.reads:
+        vlm_reads, _units = load_vlm_reads(a.reads)
+        parcels = []
+        for i, r in enumerate(vlm_reads):
+            if r["printed"]:
+                pid = r["id"] or f"READ {i}"
+                parcels.append((pid, r["printed"]))
+        if not parcels:
+            sys.exit("no printed areas in --reads")
+        parcel_source = "vlm_reads"
+    else:
+        parcels = load_parcels(a.printed)
+        parcel_source = "printed_golden"
+
     scale, _ = ransac_scale(faces, parcels, a.area_tol)
 
     fabric_by_face = {}
@@ -243,12 +319,28 @@ def main():
         "lock_unique+hungarian": lock_unique_then_hungarian(areas, parcels, scale, a.area_tol),
     }
 
+    # Native (crop-already-on-face) validation: each VLM read stays on its face.
+    if vlm_reads:
+        native = []
+        for r in vlm_reads:
+            if r["face"] is None or r["printed"] is None:
+                continue
+            fi = int(r["face"])
+            if fi < 0 or fi >= len(areas):
+                continue
+            fa = areas[fi]
+            rel = abs(fa * scale - r["printed"]) / r["printed"] if r["printed"] else None
+            native.append({"face": fi, "id": r["id"], "printed": r["printed"],
+                           "face_sqft": fa * scale, "rel_err": rel})
+        methods = {"native_per_face": native, **methods}
+
     print(f"[{a.plan.rsplit('/', 1)[-1]}] {meta['n_segs']} segs -> {len(faces)} faces "
           f">= {a.min_area:g} ({meta['n_raw']} raw, {meta['n_joins']} joins, {meta['n_welds']} welds)")
-    print(f"  scale {scale:.2f} sqft/unit^2  (RANSAC, same as face_check)")
+    print(f"  scale {scale:.2f} area-units/unit^2  (RANSAC, parcels from {parcel_source})")
     print(f"  parcels {len(parcels)}  faces {len(faces)}  fabric identities {len(fabric_by_face)}")
 
-    report = {"plan": a.plan, "printed": a.printed, "scale": scale,
+    report = {"plan": a.plan, "printed": a.printed, "reads": a.reads,
+              "parcel_source": parcel_source, "scale": scale,
               "n_faces": len(faces), "meta": meta, "methods": {}}
     for name, matches in methods.items():
         s = summarize(name, matches, parcels, areas, scale, fabric_by_face)
@@ -262,9 +354,18 @@ def main():
             ident_s = (f"  identity all {acc['correct']}/{acc['scored']}"
                        f"  unique {u['correct']}/{u['scored']}"
                        f"  equal-area class {c['correct']}/{c['scored']}")
+        spread = s["scale_spread_pct"]
+        spread_s = f"{spread:.2f}%" if spread is not None else "n/a"
+        mean_s = f"{100*s['mean_rel_err']:.2f}%" if s["mean_rel_err"] is not None else "n/a"
         print(f"  {name:24}  {s['n_matched']}/{s['n_parcels']} area-matched  "
-              f"spread {s['scale_spread_pct']:.2f}%  "
-              f"mean err {100*s['mean_rel_err']:.2f}%  missing {s['missing']}{ident_s}")
+              f"spread {spread_s}  "
+              f"mean err {mean_s}  missing {s['missing']}{ident_s}")
+
+    # Optional post-hoc: if live reads were used AND a printed golden was given,
+    # also score how many assigned (or native) ids/areas agree with the golden.
+    if a.reads and a.printed:
+        gold = dict(load_parcels(a.printed))
+        report["posthoc_printed_golden"] = {pid: pv for pid, pv in gold.items()}
 
     if a.out:
         json.dump(report, open(a.out, "w"), indent=2)

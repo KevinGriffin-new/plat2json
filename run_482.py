@@ -218,65 +218,284 @@ def straight_lots(pdf, url, dpi, tables_path, cache_path):
     return (math.sqrt(s2) if s2 else None), spread, lots
 
 
+
+# Generic lot-id + area prompt (not tuned on 482). Accepts sqft, acres, or m2.
+LOT_AREA_PROMPT = (
+    "Read the image at {tile}. This is a crop from the interior of one parcel "
+    "on a survey plat. Transcribe the lot or tract identifier and the printed "
+    "parcel area if they are visible. The identifier looks like LOT 12 or "
+    "TRACT A. The area looks like 12,345 sq.ft., 1.50 acres, or 252 m2. "
+    "Copy the numbers you can see; do not compute or convert. If a field is "
+    'not visible, use null. Return ONLY JSON '
+    '{"lot":"<id or null>","sqft":<number or null>,"acres":<number or null>,'
+    '"sqm":<number or null>}. No prose, no fence.'
+)
+
+
+def _ensure_plan(pdf, plan_path, page, bridge_gaps, plot_scale):
+    """Build or reuse a plat2json plan-JSON (page + --bridge-gaps route)."""
+    if plan_path and os.path.exists(plan_path):
+        print(f"       using existing plan {plan_path}")
+        return plan_path
+    if not plan_path:
+        plan_path = os.path.join("out", f"plan_p{page}_bg{bridge_gaps}.json")
+    os.makedirs(os.path.dirname(os.path.abspath(plan_path)) or ".", exist_ok=True)
+    cmd = [sys.executable, os.path.join(HERE, "plat2json.py"), pdf, plan_path,
+           "--page", str(page), "--bridge-gaps", str(bridge_gaps),
+           "--plot-scale", str(plot_scale)]
+    print("       running", " ".join(cmd))
+    import subprocess
+    r = subprocess.run(cmd, check=False)
+    if r.returncode != 0 or not os.path.exists(plan_path):
+        sys.exit(f"plat2json failed (exit {r.returncode})")
+    return plan_path
+
+
+def _parse_lot_area_txt(txt):
+    import assoc_assign as AA
+    lot = None
+    m = re.search(r'"lot"\s*:\s*"(.*?)"', txt)
+    if m:
+        lot = AA.normalize_lot_id(m.group(1))
+    elif re.search(r'"lot"\s*:\s*null', txt, re.I) is None:
+        m = re.search(r'"lot"\s*:\s*([0-9]+)', txt)
+        if m:
+            lot = AA.normalize_lot_id(m.group(1))
+    sqft = acres = sqm = None
+    m = re.search(r'"sqft"\s*:\s*"?([\d,]+(?:\.\d+)?)"?', txt)
+    if m:
+        sqft = float(m.group(1).replace(",", ""))
+    m = re.search(r'"acres"\s*:\s*"?([\d.]+)"?', txt)
+    if m:
+        acres = float(m.group(1))
+    m = re.search(r'"sqm"\s*:\s*"?([\d,]+(?:\.\d+)?)"?', txt)
+    if m:
+        sqm = float(m.group(1).replace(",", ""))
+    printed, units = None, None
+    if sqft:
+        printed, units = sqft, "sqft"
+    elif acres:
+        printed, units = acres * 43560.0, "sqft_from_acres"
+    elif sqm:
+        printed, units = sqm, "sqm"
+    return lot, printed, units
+
+
+def read_lot_and_area(img, cx, cy, dpi, base, tag, url, cache):
+    """Centroid crop -> live VLM lot id + printed area. Same 150-pt radius as close_lots.read_area."""
+    if tag in cache:
+        return cache[tag]
+    import cv2
+    sc = dpi / 72.0
+    r = int(150 * sc)
+    h, w = img.shape[:2]
+    crop = img[max(0, cy - r):min(h, cy + r), max(0, cx - int(1.4 * r)):min(w, cx + int(1.4 * r))]
+    os.makedirs(base, exist_ok=True)
+    path = os.path.join(base, f"{tag}.png")
+    cv2.imwrite(path, crop)
+    rec = {"lot": None, "printed": None, "units": None, "raw": None}
+    try:
+        # _chat expects a numpy array (Image.fromarray), not a file path
+        txt = _chat(crop, LOT_AREA_PROMPT.replace("{tile}", tag), url, 1200)
+        rec["raw"] = txt
+        rec["lot"], rec["printed"], rec["units"] = _parse_lot_area_txt(txt)
+    except Exception as e:  # noqa: BLE001
+        print("   lot/area read fail", tag, e)
+        rec["error"] = str(e)
+    cache[tag] = rec
+    return rec
+
+
+def associate_plat2json_faces(pdf, url, dpi, plan_path, page, bridge_gaps,
+                              plot_scale, cache_path, crop_dir):
+    """Live lot association on plat2json/face_check faces (no raster_lots, no golden)."""
+    import fitz, numpy as np
+    import assoc_assign as AA
+
+    plan_path = _ensure_plan(pdf, plan_path, page, bridge_gaps, plot_scale)
+    faces, nodes, edges, meta = AA.extract_faces(plan_path)
+    doc = fitz.open(pdf)
+    page_h_pt = doc[page].rect.height
+    pix = doc[page].get_pixmap(dpi=dpi, colorspace=fitz.csGRAY)
+    img = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+    cache = json.load(open(cache_path)) if cache_path and os.path.exists(cache_path) else {}
+    reads = []
+    print(f"       {len(faces)} faces (>= min-area); reading lot id + area at each centroid ...")
+    for f in faces:
+        fi = f["index"]
+        # extract_faces filters >= min_area but keeps original extract index.
+        # Centroid uses the cycle stored on the face; nodes/edges are the stitched graph.
+        # Face index in extract_faces is raw index among unfiltered faces. After
+        # filtering, we should use enumerate order for assignment alignment with
+        # fabric geojson (which used faces >= 25 in extract order). Use the
+        # position in `faces` as the assignment index, not f["index"].
+        pass
+    # Re-index 0..n-1 in extract order among kept faces (matches fabric_compare).
+    kept = faces
+    for fi, f in enumerate(kept):
+        xy = AA.face_centroid_xy(f["cycle"], nodes, edges)
+        if not xy:
+            reads.append({"face": fi, "printed": None, "id": None, "area_pt": f["area"]})
+            continue
+        cx, cy = AA.plan_xy_to_px(xy[0], xy[1], page_h_pt, dpi, plot_scale)
+        tag = f"p2j_f{fi}_lotarea"
+        rec = read_lot_and_area(img, cx, cy, dpi, crop_dir, tag, url, cache)
+        reads.append({
+            "face": fi,
+            "printed": rec.get("printed"),
+            "id": rec.get("lot"),
+            "units": rec.get("units"),
+            "area_pt": f["area"],
+            "centroid_px": [cx, cy],
+        })
+        print(f"         face {fi:2d}  area_pt={f['area']:.1f}  "
+              f"vlm id={rec.get('lot')!s:10}  printed={rec.get('printed')}  "
+              f"units={rec.get('units')}")
+    if cache_path:
+        os.makedirs(os.path.dirname(os.path.abspath(cache_path)) or ".", exist_ok=True)
+        json.dump(cache, open(cache_path, "w"), indent=1)
+    return plan_path, kept, reads, meta
+
+
+def _native_validate(reads, area_tol=0.03):
+    """Per-face: use that face's own VLM printed area; one median scale."""
+    ratios = [r["printed"] / r["area_pt"] for r in reads
+              if r.get("printed") and r.get("area_pt")]
+    if not ratios:
+        return None, None, []
+    s2 = sorted(ratios)[len(ratios) // 2]
+    lots = []
+    for r in reads:
+        printed = r.get("printed")
+        area_sqft = r["area_pt"] * s2 if r.get("area_pt") else None
+        ok = bool(printed and area_sqft and abs(area_sqft - printed) / printed < area_tol)
+        lots.append({
+            "face": r["face"], "id": r.get("id"),
+            "area_sqft": round(area_sqft) if area_sqft else None,
+            "printed_sqft": printed,
+            "validated": ok, "source": "native_per_face",
+        })
+    spread = round((max(ratios) / min(ratios) - 1) * 100, 2)
+    return (math.sqrt(s2) if s2 else None), spread, lots
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("pdf"); ap.add_argument("--url", default="http://127.0.0.1:8080")
+    ap.add_argument("pdf")
+    ap.add_argument("--url", default="http://127.0.0.1:8080")
     ap.add_argument("--dpi", type=int, default=250)
-    ap.add_argument("--golden", required=True, help="hand-verified lots golden")
-    ap.add_argument("--tables-golden", required=True, help="machine-verified (L=R*delta) tables golden")
+    ap.add_argument("--golden", default=None, help="hand-verified lots golden (optional)")
+    ap.add_argument("--tables-golden", default=None, help="machine-verified tables golden (optional)")
     ap.add_argument("--cache", default=None)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--face-source", choices=["plat2json", "raster"], default="plat2json",
+                    help="plat2json/face_check faces (default) or the legacy raster_lots path")
+    ap.add_argument("--plan", default=None, help="existing plat2json plan-JSON (else build)")
+    ap.add_argument("--page", type=int, default=1)
+    ap.add_argument("--bridge-gaps", type=float, default=0.5)
+    ap.add_argument("--plot-scale", type=float, default=250.0)
+    ap.add_argument("--crop-dir", default=None)
+    ap.add_argument("--faces-only", action="store_true",
+                    help="skip 482-specific dedication/table/cogo-golden steps")
+    ap.add_argument("--score-printed", default=None,
+                    help="printed-areas golden used ONLY for post-hoc scoring, not assignment")
+    ap.add_argument("--fabric-geojson", default=None,
+                    help="fabric_compare GeoJSON used ONLY for post-hoc identity scoring")
+    ap.add_argument("--assign-out", default=None, help="write assoc_assign report JSON here")
     a = ap.parse_args()
 
-    # Tables: deterministic ground truth, banked + RE-VERIFIED here (live re-read is
-    # unreliable on the dense 24-row table). L=R*delta is the independent check.
-    print("[golden] loading + re-verifying line/curve tables (L=R*delta) ...")
-    tables = json.load(open(a.tables_golden))
-    nbad = sum(1 for c in tables["curve_table"]
-               if abs(c["radius"]*math.radians(sum(int(x)/60**i for i, x in enumerate(c["delta"].split("-"))))
-                      - c["length"]) >= 0.06)
-    tmp_tbl = a.tables_golden
-    print(f"       {len(tables['line_table'])} line + {len(tables['curve_table'])} curve rows;"
-          f" {len(tables['curve_table'])-nbad}/{len(tables['curve_table'])} pass L=R*delta")
+    if not a.faces_only:
+        if not a.tables_golden or not a.golden:
+            sys.exit("--golden and --tables-golden are required unless --faces-only")
 
-    print("[live] reading + closing the exterior boundary (dedication) ...")
-    bcourses = read_boundary(a.pdf, a.url)
-    br = CT.close_traverse(bcourses)
-    print(f"       {len(bcourses)} courses -> {br['precision']}, {br['area_acres']:.2f} ac")
+    crop_dir = a.crop_dir or os.path.join(os.path.dirname(os.path.abspath(a.out)) or ".", "lot_crops")
 
-    print("[live] raster faces -> per-edge VLM read -> area-validated lots ...")
-    scale, spread, slots = straight_lots(a.pdf, a.url, a.dpi, tmp_tbl, a.cache)
-    print(f"       {sum(1 for L in slots if L['validated'])}/{len(slots)} lots validated (spread {spread}%)")
+    tables = None
+    bcourses = br = None
+    if not a.faces_only:
+        print("[golden] loading + re-verifying line/curve tables (L=R*delta) ...")
+        tables = json.load(open(a.tables_golden))
+        nbad = sum(1 for c in tables["curve_table"]
+                   if abs(c["radius"] * math.radians(sum(int(x) / 60 ** i for i, x in enumerate(c["delta"].split("-"))))
+                          - c["length"]) >= 0.06)
+        print(f"       {len(tables['line_table'])} line + {len(tables['curve_table'])} curve rows;"
+              f" {len(tables['curve_table'])-nbad}/{len(tables['curve_table'])} pass L=R*delta")
 
-    print("[golden] loading hand-verified cul-de-sac lots ...")
-    gold = json.load(open(a.golden))
+        print("[live] reading + closing the exterior boundary (dedication) ...")
+        bcourses = read_boundary(a.pdf, a.url)
+        br = CT.close_traverse(bcourses)
+        print(f"       {len(bcourses)} courses -> {br['precision']}, {br['area_acres']:.2f} ac")
+
+    reads = None
+    plan_path = None
+    if a.face_source == "raster":
+        print("[live] raster faces -> per-edge VLM read -> area-validated lots ...")
+        if not a.tables_golden:
+            sys.exit("--face-source raster needs --tables-golden")
+        scale, spread, slots = straight_lots(a.pdf, a.url, a.dpi, a.tables_golden, a.cache)
+        print(f"       {sum(1 for L in slots if L['validated'])}/{len(slots)} lots validated (spread {spread}%)")
+    else:
+        print("[live] plat2json faces -> VLM lot/area reads -> assignment ...")
+        plan_path, kept, reads, meta = associate_plat2json_faces(
+            a.pdf, a.url, a.dpi, a.plan, a.page, a.bridge_gaps,
+            a.plot_scale, a.cache, crop_dir)
+        scale, spread, slots = _native_validate(reads, area_tol=0.03)
+        n_ok = sum(1 for L in slots if L["validated"])
+        print(f"       native per-face: {n_ok}/{len(slots)} validated (spread {spread}%) "
+              f"from {sum(1 for r in reads if r.get('printed'))} area reads / {len(kept)} faces")
+        # Hungarian / greedy on the VLM reads (not on the frozen printed golden).
+        import assoc_assign as AA
+        reads_path = os.path.splitext(a.out)[0] + ".vlm_reads.json"
+        json.dump({"units": "mixed", "reads": reads}, open(reads_path, "w"), indent=1)
+        print(f"       wrote {reads_path}")
+        assign_out = a.assign_out or (os.path.splitext(a.out)[0] + ".assign.json")
+        cmd = [sys.executable, os.path.join(HERE, "assoc_assign.py"), plan_path,
+               "--reads", reads_path, "--out", assign_out]
+        if a.score_printed:
+            cmd[3:3] = [a.score_printed]  # optional positional, after plan
+        if a.fabric_geojson:
+            cmd += ["--fabric-geojson", a.fabric_geojson]
+        import subprocess
+        print("       assigning ...")
+        subprocess.run(cmd, check=False)
+
     cogo = []
-    for L in gold["lots"]:
-        cogo.append({"id": L["id"], "frontage": L["frontage"], "source": "HAND-VERIFIED GOLDEN",
-                     **close_named(to_courses(L["courses"]), L["printed_sqft"])})
-        print(f"       {L['id']}: {cogo[-1]['precision']}, {cogo[-1]['area_pct_err']}% area")
+    if not a.faces_only and a.golden:
+        print("[golden] loading hand-verified cul-de-sac lots ...")
+        gold = json.load(open(a.golden))
+        for L in gold["lots"]:
+            cogo.append({"id": L["id"], "frontage": L["frontage"], "source": "HAND-VERIFIED GOLDEN",
+                         **close_named(to_courses(L["courses"]), L["printed_sqft"])})
+            print(f"       {L['id']}: {cogo[-1]['precision']}, {cogo[-1]['area_pct_err']}% area")
 
     plan = {
-        "plat": {"name": "Area Thirty3 Estates Subdivision",
+        "plat": {"name": "Area Thirty3 Estates Subdivision" if not a.faces_only else os.path.basename(a.pdf),
                  "legal": "Re-subdivision of Lot 1, Thiel Subdivision; SW1/4 Sec 33, T20N R105W, "
-                          "6th P.M., Sweetwater County, Wyoming",
-                 "source_pdf": os.path.basename(a.pdf), "scale_ft_per_pt": round(scale, 4) if scale else None},
-        "provenance": {"tables": "MACHINE-VERIFIED GOLDEN (L=R*delta), re-verified this run",
-                       "boundary": "LIVE VLM read this run",
-                       "straight_lots": "LIVE (raster faces + VLM + area oracle)",
-                       "cogo_lots": "HAND-VERIFIED GOLDEN (association not yet automated)",
+                          "6th P.M., Sweetwater County, Wyoming" if not a.faces_only else None,
+                 "source_pdf": os.path.basename(a.pdf),
+                 "scale_ft_per_pt": round(scale, 4) if scale else None,
+                 "face_source": a.face_source, "plan_json": plan_path},
+        "provenance": {"tables": ("MACHINE-VERIFIED GOLDEN (L=R*delta), re-verified this run"
+                                  if tables is not None else "skipped"),
+                       "boundary": "LIVE VLM read this run" if br is not None else "skipped",
+                       "straight_lots": ("LIVE (plat2json faces + VLM lot/area + assignment)"
+                                         if a.face_source == "plat2json"
+                                         else "LIVE (raster faces + VLM + area oracle)"),
+                       "cogo_lots": "HAND-VERIFIED GOLDEN (association not yet automated)" if cogo else "skipped",
                        "reader": "Qwen2.5-VL-7B on workstation-lewis", "url": a.url},
-        "boundary": {"source": "dedication metes-and-bounds [LIVE]", "courses": bcourses,
-                     "perimeter_ft": round(br["perimeter"], 2), "misclosure_ft": round(br["misclosure"], 4),
-                     "precision": br["precision"], "area_acres": round(br["area_acres"], 2),
-                     "area_stated_acres": 37.90},
-        "line_table": tables["line_table"], "curve_table": tables["curve_table"],
         "lots": {"auto_area_validated": {"scale_area_spread_pct": spread,
                                          "validated_count": sum(1 for L in slots if L["validated"]),
                                          "total": len(slots), "lots": slots},
                  "cogo_closed": {"note": "hand-verified golden; regression target for the "
-                                         "not-yet-automated association step", "lots": cogo}},
+                                         "not-yet-automated association step", "lots": cogo} if cogo else None},
     }
+    if br is not None:
+        plan["boundary"] = {"source": "dedication metes-and-bounds [LIVE]", "courses": bcourses,
+                            "perimeter_ft": round(br["perimeter"], 2), "misclosure_ft": round(br["misclosure"], 4),
+                            "precision": br["precision"], "area_acres": round(br["area_acres"], 2),
+                            "area_stated_acres": 37.90}
+        plan["line_table"] = tables["line_table"]
+        plan["curve_table"] = tables["curve_table"]
     json.dump(plan, open(a.out, "w"), indent=1)
     print(f"-> {a.out}")
 
