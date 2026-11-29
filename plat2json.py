@@ -113,7 +113,7 @@ def merge_collinear(chains, ang_tol_deg=28.0, max_gap=5.0, tail=8):
 
 def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
                     ink=None, long_max=0.0, min_anchor=100.0, absorb=True,
-                    long_joins=False):
+                    long_joins=False, long_corners=None, long_t=None):
     """Close the breaks that block face formation. Label text printed on a
     line, scan dropouts, and corner monument symbols leave dangling ends —
     planarize+extract_faces formed ~0 lot faces at ANY snap tolerance until
@@ -152,6 +152,10 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
 
     Operates on simplified (x, y) vertex arrays; returns the repaired list."""
     import numpy as np
+    if long_corners is None:
+        long_corners = long_joins
+    if long_t is None:
+        long_t = long_joins
     polys = [np.asarray(p, dtype=np.float64) for p in polys]
 
     def end_dir(a, end):
@@ -307,7 +311,7 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
                 continue
             if ti <= max_gap and tj <= max_gap:
                 cands.append((ti + tj, k, j, p + ti * d))
-            elif (long_joins and long_max and ink is not None
+            elif (long_corners and long_max and ink is not None
                   and ti <= long_max and tj <= long_max):
                 X = p + ti * d
                 if corridor_free(p, X) and corridor_free(pj, X):
@@ -398,7 +402,7 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
     # on a long straight). Same guard as long bridges: a road crossing
     # always has curb ink and is rejected.
     nC2 = 0
-    if (long_joins and tree is not None and long_max and ink is not None
+    if (long_t and tree is not None and long_max and ink is not None
             and long_max > max_gap):
         for k, (ci, e, p, d) in enumerate(ends):
             if plen_of[ci] < min_anchor:
@@ -429,7 +433,7 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
             nC2 += 1
     msg = (f"  [repair] joins: {nA} bridge + {nL} long-bridge + {nB} corner "
            f"+ {nB2} junction + {nC} T-extend")
-    if long_joins:
+    if long_t or long_corners:
         msg += f" + {nC2} long-T"
     print(msg, file=sys.stderr)
 
@@ -703,7 +707,8 @@ def _cluster_linework_crop(boxes, W, H, gap_px, margin_frac=0.04,
 
 def trace_polylines(skel, eps, min_len, merge=True, bridge_px=0.0, ink=None,
                     absorb=True, corridor_mask=None, rescue_floor=0.4,
-                    chain_dump=None, long_joins=False):
+                    chain_dump=None, long_joins=False,
+                    long_corners=None, long_t=None):
     """Walk a 1-px skeleton into ordered polylines, replacing Hough's fragment-
     soup (one curve -> many short stray segments) with one ordered polyline per
     edge. Split the skeleton graph at endpoints/junctions (degree != 2), trace
@@ -781,10 +786,16 @@ def trace_polylines(skel, eps, min_len, merge=True, bridge_px=0.0, ink=None,
         # fragment's own ink, and min_len later deletes it, leaving a hole).
         # Corner/T/junction phases gate on min_anchor internally so ticks and
         # debris can't manufacture structure.
+        if long_corners is None:
+            long_corners = long_joins
+        if long_t is None:
+            long_t = long_joins
+        use_long = bool(long_corners or long_t)
         simp = repair_topology(simp, max_gap=bridge_px, ink=ink,
-                               long_max=(8.0 if long_joins else 4.0) * bridge_px,
+                               long_max=(8.0 if use_long else 4.0) * bridge_px,
                                min_anchor=min_len * 0.5, absorb=absorb,
-                               long_joins=long_joins)
+                               long_joins=use_long,
+                               long_corners=long_corners, long_t=long_t)
     # NOTE: an "extension rescue" (keep 0.4-1.0x min_len chains that collinearly
     # continue an accepted chain's end) was tried and REVERTED: it re-admitted a
     # chain that cut LOT 8's closed ring (-1 parcel) without closing the lots it
@@ -817,6 +828,72 @@ def trace_polylines(skel, eps, min_len, merge=True, bridge_px=0.0, ink=None,
         print(f"  [rescue] {n_resc} sub-min_len chain(s) rescued in corridor",
               file=sys.stderr)
     return out  # spur / tick / mesh-detail / glyph debris dropped
+
+
+
+def _seed_cc_crop(boxes, W, H, which="densest", margin_frac=0.04):
+    """Capture window from one seed CC plus a relative margin."""
+    if not boxes:
+        return 0, 0, W, H
+    if which == "densest":
+        i = max(range(len(boxes)), key=lambda k: boxes[k][5])
+    else:
+        i = 0
+    _, px, py, pw, ph, _ = boxes[i]
+    m = int(margin_frac * max(pw, ph))
+    return (max(0, px - m), max(0, py - m), min(W, px + pw + m), min(H, py + ph + m))
+
+
+def _end_near_rect(poly, rx0, ry0, rx1, ry1, band):
+    import numpy as np
+    a = np.asarray(poly, dtype=np.float64)
+    if len(a) < 2:
+        return False
+    for p in (a[0], a[-1]):
+        x, y = float(p[0]), float(p[1])
+        on_x = ((abs(x - rx0) <= band or abs(x - rx1) <= band)
+                and (ry0 - band <= y <= ry1 + band))
+        on_y = ((abs(y - ry0) <= band or abs(y - ry1) <= band)
+                and (rx0 - band <= x <= rx1 + band))
+        if on_x or on_y:
+            return True
+    return False
+
+
+def _trace_crop(geom, bw, x0, y0, x1, y1, args, line_px,
+                corridor_mask=None, chain_dump=None, long_joins=False,
+                long_corners=None, long_t=None, tag="", dash_bw=None):
+    """Trace + optional dash trains in a page window; return PAGE-pixel polys.
+
+    `dash_bw` defaults to `bw`. The halo pass must pass the core-erased
+    mask, otherwise dash_trains treats core ink as unmatched dashes.
+    """
+    import numpy as np
+    from skimage.morphology import skeletonize
+    skel = skeletonize(geom[y0:y1, x0:x1] > 0).astype(np.uint8) * 255
+    polys = trace_polylines(skel, args.simplify_eps, args.min_len or line_px * 3,
+                            merge=args.merge_collinear,
+                            bridge_px=args.bridge_gaps * args.dpi,
+                            ink=geom[y0:y1, x0:x1] > 0,
+                            absorb=args.absorb_fragments,
+                            corridor_mask=corridor_mask,
+                            rescue_floor=args.rescue_floor,
+                            chain_dump=chain_dump,
+                            long_joins=long_joins,
+                            long_corners=long_corners,
+                            long_t=long_t)
+    if args.dash_trains:
+        src = bw if dash_bw is None else dash_bw
+        trains = dash_trains(src[y0:y1, x0:x1], line_px, polys)
+        print(f"  [dash{tag}] {len(trains)} dashed line(s) reconstructed",
+              file=sys.stderr)
+        polys = list(polys) + list(trains)
+    out = []
+    origin = np.array([x0, y0], dtype=np.float64)
+    for p in polys:
+        a = np.asarray(p, dtype=np.float64) + origin
+        out.append(a)
+    return out
 
 
 def main():
@@ -879,6 +956,23 @@ def main():
                          "past the blind --bridge-gaps cap, with long_max at "
                          "8x bridge_px (default off: long_max stays 4x and "
                          "only collinear long-bridges run past the cap).")
+    ap.add_argument("--long-corners", action=argparse.BooleanOptionalAction,
+                    default=None,
+                    help="only the long ink-free corner-join half of "
+                         "--long-joins (default: follow --long-joins).")
+    ap.add_argument("--long-t", action=argparse.BooleanOptionalAction,
+                    default=None,
+                    help="only the long ink-free T-extend half of "
+                         "--long-joins (default: follow --long-joins).")
+    ap.add_argument("--core-halo", action=argparse.BooleanOptionalAction,
+                    default=False,
+                    help="with --cluster-crop, trace the ink-densest seed crop "
+                         "as a stable core (baseline joins) and only stitch "
+                         "the remaining clustered halo at the core boundary. "
+                         "If clustering added at least as much area as the "
+                         "seed (a second large block), fall back to a single "
+                         "pass over the clustered window, which honors "
+                         "--long-joins / --long-t.")
     ap.add_argument("--rescue-corridor", default=None,
                     help="corridor JSON from fabric_compare --corridor-out "
                          "({halfwidth, polylines} in plan units): sub-min_len "
@@ -1029,49 +1123,115 @@ def main():
             print(f"  [rescue] erased {n_er} corner-monument disc(s) "
                   f"(r={r_er}px) on corridor rings", file=sys.stderr)
 
-    skel = skeletonize(geom[y0:y1, x0:x1] > 0).astype(np.uint8) * 255
+    core_halo_polys = None
+    if args.cluster_crop and args.core_halo:
+        cx0, cy0, cx1, cy1 = _seed_cc_crop(boxes, W, H, "densest")
+        # If clustering found a second large block (added area at least
+        # the seed crop), stitch-at-boundary would split that block.
+        # Fall back to a single pass over the clustered window.
+        core_a = max(1, (cx1 - cx0) * (cy1 - cy0))
+        full_a = max(0, (x1 - x0) * (y1 - y0))
+        extra_ratio = (full_a - core_a) / core_a
+        if extra_ratio >= 1.0:
+            print(f"  [core-halo] fallback to single-pass cluster "
+                  f"(added crop area {extra_ratio:.2f}x the seed)",
+                  file=sys.stderr)
+        elif x0 < cx0 or y0 < cy0 or x1 > cx1 or y1 > cy1:
+            print(f"  [core-halo] core ({cx0},{cy0})-({cx1},{cy1})  "
+                  f"halo-window ({x0},{y0})-({x1},{y1})  "
+                  f"added={extra_ratio:.2f}x", file=sys.stderr)
+            # Core always uses baseline joins so interior rings stay
+            # stable; the halo honors --long-joins / --long-t.
+            core_polys = _trace_crop(
+                geom, bw, cx0, cy0, cx1, cy1, args, line_px,
+                long_joins=False, long_corners=False, long_t=False,
+                tag="-core")
+            halo_geom = geom.copy()
+            halo_geom[cy0:cy1, cx0:cx1] = 0
+            # Modest halos are stitched with baseline joins so a long-T
+            # cannot reach back into the core. --long-joins / --long-t
+            # apply to the single-pass fallback (a large second block).
+            halo_polys = _trace_crop(
+                halo_geom, bw, x0, y0, x1, y1, args, line_px,
+                long_joins=False, long_corners=False, long_t=False,
+                tag="-halo", dash_bw=halo_geom)
+            band = max(8.0, 0.1 * args.dpi)
+            core_bound, core_int = [], []
+            for poly in core_polys:
+                (core_bound if _end_near_rect(poly, cx0, cy0, cx1, cy1, band)
+                 else core_int).append(poly)
+            print(f"  [core-halo] core {len(core_polys)} polys "
+                  f"({len(core_bound)} at boundary, {len(core_int)} interior)  "
+                  f"halo {len(halo_polys)}", file=sys.stderr)
+            seam_in = core_bound + halo_polys
+            if seam_in and args.bridge_gaps > 0:
+                seam = repair_topology(
+                    seam_in, max_gap=args.bridge_gaps * args.dpi,
+                    ink=geom > 0,
+                    long_max=4.0 * args.bridge_gaps * args.dpi,
+                    min_anchor=(args.min_len or line_px * 3) * 0.5,
+                    absorb=args.absorb_fragments,
+                    long_joins=False, long_corners=False, long_t=False)
+            else:
+                seam = seam_in
+            core_halo_polys = core_int + list(seam)
+            print(f"  [core-halo] stitched {len(core_halo_polys)} polys",
+                  file=sys.stderr)
+            # Conversion uses page-pixel coordinates.
+            x0, y0 = 0, 0
 
     def tf(xpx, ypx):
         xpt, ypt = (xpx + x0) / sc, (ypx + y0) / sc
         return [round(xpt * pt2m, 4), round((h_pt - ypt) * pt2m, 4)]  # metres, north-up
 
     corridor_mask = None
-    if cor is not None:
+    skel = None
+    if core_halo_polys is None:
+        skel = skeletonize(geom[y0:y1, x0:x1] > 0).astype(np.uint8) * 255
+        if cor is not None:
 
-        def inv_tf(xu, yu):  # plan units -> skeleton-crop px (tf inverted)
-            return ((xu / pt2m) * sc - x0, (h_pt - yu / pt2m) * sc - y0)
+            def inv_tf(xu, yu):  # plan units -> skeleton-crop px (tf inverted)
+                return ((xu / pt2m) * sc - x0, (h_pt - yu / pt2m) * sc - y0)
 
-        corridor_mask = np.zeros(skel.shape, np.uint8)
-        th = max(3, int(round(2 * cor["halfwidth"] / pt2m * sc)))
-        for pl in cor["polylines"]:
-            cpts = np.array([inv_tf(x, y) for x, y in pl], np.int32)
-            cv2.polylines(corridor_mask, [cpts], False, 255, th)
-        print(f"  [rescue] corridor: {len(cor['polylines'])} ring(s) "
-              f"({', '.join(cor.get('lots', []))}), band {th}px wide",
-              file=sys.stderr)
+            corridor_mask = np.zeros(skel.shape, np.uint8)
+            th = max(3, int(round(2 * cor["halfwidth"] / pt2m * sc)))
+            for pl in cor["polylines"]:
+                cpts = np.array([inv_tf(x, y) for x, y in pl], np.int32)
+                cv2.polylines(corridor_mask, [cpts], False, 255, th)
+            print(f"  [rescue] corridor: {len(cor['polylines'])} ring(s) "
+                  f"({', '.join(cor.get('lots', []))}), band {th}px wide",
+                  file=sys.stderr)
 
     lines, polylines, npoly = [], [], 0
     chain_dump = [] if args.dump_chains else None
     if args.vectorize == "trace":
-        polys = trace_polylines(skel, args.simplify_eps, args.min_len or line_px * 3,
-                                merge=args.merge_collinear,
-                                bridge_px=args.bridge_gaps * args.dpi,
-                                ink=geom[y0:y1, x0:x1] > 0,
-                                absorb=args.absorb_fragments,
-                                corridor_mask=corridor_mask,
-                                rescue_floor=args.rescue_floor,
-                                chain_dump=chain_dump,
-                                long_joins=args.long_joins)
-        if chain_dump is not None:
-            for c in chain_dump:  # px -> plan units for corridor autopsy
-                c["pts_unit"] = [tf(x, y) for x, y in c.pop("pts_px")]
-            json.dump({"chains": chain_dump}, open(args.dump_chains, "w"))
-            print(f"  [dump] {len(chain_dump)} post-repair chains -> "
-                  f"{args.dump_chains}", file=sys.stderr)
-        if args.dash_trains:
-            trains = dash_trains(bw[y0:y1, x0:x1], line_px, polys)
-            print(f"  [dash] {len(trains)} dashed line(s) reconstructed", file=sys.stderr)
-            polys = polys + trains
+        if core_halo_polys is not None:
+            polys = core_halo_polys
+            if chain_dump is not None:
+                print("  [dump] core-halo path skips crop-local chain dump",
+                      file=sys.stderr)
+        else:
+            polys = trace_polylines(skel, args.simplify_eps, args.min_len or line_px * 3,
+                                    merge=args.merge_collinear,
+                                    bridge_px=args.bridge_gaps * args.dpi,
+                                    ink=geom[y0:y1, x0:x1] > 0,
+                                    absorb=args.absorb_fragments,
+                                    corridor_mask=corridor_mask,
+                                    rescue_floor=args.rescue_floor,
+                                    chain_dump=chain_dump,
+                                    long_joins=args.long_joins,
+                                    long_corners=args.long_corners,
+                                    long_t=args.long_t)
+            if chain_dump is not None:
+                for c in chain_dump:  # px -> plan units for corridor autopsy
+                    c["pts_unit"] = [tf(x, y) for x, y in c.pop("pts_px")]
+                json.dump({"chains": chain_dump}, open(args.dump_chains, "w"))
+                print(f"  [dump] {len(chain_dump)} post-repair chains -> "
+                      f"{args.dump_chains}", file=sys.stderr)
+            if args.dash_trains:
+                trains = dash_trains(bw[y0:y1, x0:x1], line_px, polys)
+                print(f"  [dash] {len(trains)} dashed line(s) reconstructed", file=sys.stderr)
+                polys = polys + trains
         npoly = len(polys)
         for poly in polys:
             world = [tf(x, y) for x, y in poly]
