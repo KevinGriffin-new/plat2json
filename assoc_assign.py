@@ -350,10 +350,14 @@ def main():
         u = ident.get("unique", {})
         c = ident.get("class", {})
         ident_s = ""
-        if acc:
+        # Identity is read from the native per-face VLM crop, not from
+        # area assignment (Hungarian reshuffles equal-area IDs).
+        if acc and name == "native_per_face":
             ident_s = (f"  identity all {acc['correct']}/{acc['scored']}"
                        f"  unique {u['correct']}/{u['scored']}"
                        f"  equal-area class {c['correct']}/{c['scored']}")
+        elif acc and name != "native_per_face":
+            ident_s = "  identity (native IDs only; area-only method)"
         spread = s["scale_spread_pct"]
         spread_s = f"{spread:.2f}%" if spread is not None else "n/a"
         mean_s = f"{100*s['mean_rel_err']:.2f}%" if s["mean_rel_err"] is not None else "n/a"

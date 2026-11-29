@@ -302,8 +302,15 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
             v = pj - p
             ti = float(np.cross(v, dj)) / den    # p + ti*d = intersection
             tj = float(np.cross(v, d)) / den     # pj + tj*dj = same point
-            if 0.0 <= ti <= max_gap and 0.0 <= tj <= max_gap and ti + tj > 1.0:
+            if ti < 0.0 or tj < 0.0 or ti + tj <= 1.0:
+                continue
+            if ti <= max_gap and tj <= max_gap:
                 cands.append((ti + tj, k, j, p + ti * d))
+            elif (long_max and ink is not None
+                  and ti <= long_max and tj <= long_max):
+                X = p + ti * d
+                if corridor_free(p, X) and corridor_free(pj, X):
+                    cands.append((ti + tj, k, j, X))
     nB = 0
     for _, k, j, X in sorted(cands, key=lambda t: t[0]):
         if k not in taken and j not in taken:
@@ -352,6 +359,7 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
 
     # ---- C: T-extend remaining free ends onto crossing linework ----
     nC = 0
+    t_extended = set()
     dense, owner = [], []
     for ci, a in enumerate(polys):
         for s in range(len(a) - 1):
@@ -382,9 +390,43 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
                     else:
                         polys[ci] = np.vstack([polys[ci], ext[None, :]])
                     nC += 1
+                    t_extended.add((ci, e))
                     break
+    # C2: long T-extend — a free end whose ray hits other linework beyond
+    # max_gap, with an ink-free corridor (inline label / monument dropout
+    # on a long straight). Same guard as long bridges: a road crossing
+    # always has curb ink and is rejected.
+    nC2 = 0
+    if tree is not None and long_max and ink is not None and long_max > max_gap:
+        for k, (ci, e, p, d) in enumerate(ends):
+            if plen_of[ci] < min_anchor:
+                continue
+            # skip ends already consumed by A/B (links) or already T-extended
+            if (ci, e) in links or (ci, e) in t_extended:
+                continue
+            hit_t = None
+            blocked = False
+            for t in np.arange(max_gap, long_max, 3.0):
+                q = p + t * d
+                dd, jj = tree.query(q, k=8)
+                hit = [x for x, di in zip(np.atleast_1d(jj), np.atleast_1d(dd))
+                       if di <= 2.5 and owner[x] != ci]
+                if hit:
+                    if not corridor_free(p, q):
+                        blocked = True
+                        break
+                    hit_t = t
+                    break
+            if hit_t is None or blocked:
+                continue
+            ext = p + (hit_t + 3.0) * d
+            if e == 0:
+                polys[ci] = np.vstack([ext[None, :], polys[ci]])
+            else:
+                polys[ci] = np.vstack([polys[ci], ext[None, :]])
+            nC2 += 1
     print(f"  [repair] joins: {nA} bridge + {nL} long-bridge + {nB} corner "
-          f"+ {nB2} junction + {nC} T-extend", file=sys.stderr)
+          f"+ {nB2} junction + {nC} T-extend + {nC2} long-T", file=sys.stderr)
 
     # ---- assemble A/B links into merged polylines ----
     merged, seen = [], set()
@@ -584,6 +626,59 @@ def _corridor_frac(a, mask, step=4.0):
     return hits / max(1, tot)
 
 
+
+def _cluster_linework_crop(boxes, W, H, gap_px, margin_frac=0.04):
+    """Capture window from nearby linework CCs, no sheet-specific coordinates.
+
+    `boxes` is a list of (bbox_area, x, y, w, h, ink_area). The largest
+    bounding box is often a nearly-empty frame or title rule, so we seed
+    from the ink-densest CC and repeatedly add any CC whose bbox is within
+    `gap_px` of the growing union. That pulls in boundary legs that a
+    label gap or monument split into their own components (the long
+    missing-straight kind), without a fabric corridor.
+    Returns (x0, y0, x1, y1, n_clustered).
+    """
+    if not boxes:
+        return 0, 0, W, H, 0
+    def cc_gap(i, j):
+        _, ax, ay, aw, ah, _ = boxes[i]
+        _, bx, by, bw, bh, _ = boxes[j]
+        ax1, ay1, bx1, by1 = ax + aw, ay + ah, bx + bw, by + bh
+        ox = ax1 >= bx and ax <= bx1
+        oy = ay1 >= by and ay <= by1
+        if ox:
+            return 0.0 if oy else min(abs(ay1 - by), abs(ay - by1))
+        if oy:
+            return min(abs(ax1 - bx), abs(ax - bx1))
+        dx = min(abs(ax1 - bx), abs(ax - bx1))
+        dy = min(abs(ay1 - by), abs(ay - by1))
+        return (dx * dx + dy * dy) ** 0.5
+
+    # Seed from the ink-densest CC. Grow by proximity to an already-included
+    # *component*, not to the union bbox — a long dimension line would
+    # otherwise inflate the bbox and swallow the title block / vicinity map.
+    order = sorted(range(len(boxes)), key=lambda i: boxes[i][5], reverse=True)
+    used = {order[0]}
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(boxes)):
+            if i in used:
+                continue
+            if min(cc_gap(i, j) for j in used) <= gap_px:
+                used.add(i)
+                changed = True
+    xs0 = [boxes[i][1] for i in used]
+    ys0 = [boxes[i][2] for i in used]
+    xs1 = [boxes[i][1] + boxes[i][3] for i in used]
+    ys1 = [boxes[i][2] + boxes[i][4] for i in used]
+    ux0, uy0, ux1, uy1 = min(xs0), min(ys0), max(xs1), max(ys1)
+    m = int(margin_frac * max(ux1 - ux0, uy1 - uy0))
+    x0, y0 = max(0, ux0 - m), max(0, uy0 - m)
+    x1, y1 = min(W, ux1 + m), min(H, uy1 + m)
+    return x0, y0, x1, y1, len(used)
+
+
 def trace_polylines(skel, eps, min_len, merge=True, bridge_px=0.0, ink=None,
                     absorb=True, corridor_mask=None, rescue_floor=0.4,
                     chain_dump=None):
@@ -665,7 +760,7 @@ def trace_polylines(skel, eps, min_len, merge=True, bridge_px=0.0, ink=None,
         # Corner/T/junction phases gate on min_anchor internally so ticks and
         # debris can't manufacture structure.
         simp = repair_topology(simp, max_gap=bridge_px, ink=ink,
-                               long_max=4.0 * bridge_px,
+                               long_max=8.0 * bridge_px,
                                min_anchor=min_len * 0.5, absorb=absorb)
     # NOTE: an "extension rescue" (keep 0.4-1.0x min_len chains that collinearly
     # continue an accepted chain's end) was tried and REVERTED: it re-admitted a
@@ -809,15 +904,21 @@ def main():
             if w > 0.9 * W and hh > 0.9 * H:
                 continue  # the page border rectangle
             geom[lab == i] = 255
-            boxes.append((w * hh, x, y, w, hh))
+            boxes.append((w * hh, x, y, w, hh, int(area)))
     if not boxes:
         sys.exit("no linework found — is this a vector plat?")
 
+    # Include ink area so the crop can seed from the densest linework, not
+    # the largest empty frame. boxes: (bbox_area, x, y, w, h, ink_area)
     boxes.sort(reverse=True)
-    _, px, py, pw, ph = boxes[0]  # largest non-border linework CC = the parcel
-    m = int(0.04 * max(pw, ph))
-    x0, y0 = max(0, px - m), max(0, py - m)
-    x1, y1 = min(W, px + pw + m), min(H, py + ph + m)
+    # ~1/3 paper-inch: enough to pick up a label-split boundary leg beside
+    # the main mesh, tight enough not to chain into a detached title strip
+    # (measured: 100 px keeps epp's west lots and drops the title; 150 px
+    # swallows it). Not scaled to bridge-gaps, which is a vertex-join cap.
+    gap_px = args.dpi / 3.0
+    x0, y0, x1, y1, n_cl = _cluster_linework_crop(boxes, W, H, gap_px)
+    print(f"  [crop] clustered {n_cl}/{len(boxes)} linework CCs "
+          f"({x0},{y0})-({x1},{y1}) gap={gap_px:.0f}px", file=sys.stderr)
 
     cor = None
     if args.rescue_corridor:

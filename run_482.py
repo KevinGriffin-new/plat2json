@@ -223,10 +223,11 @@ def straight_lots(pdf, url, dpi, tables_path, cache_path):
 LOT_AREA_PROMPT = (
     "Read the image at {tile}. This is a crop from the interior of one parcel "
     "on a survey plat. Transcribe the lot or tract identifier and the printed "
-    "parcel area if they are visible. The identifier looks like LOT 12 or "
-    "TRACT A. The area looks like 12,345 sq.ft., 1.50 acres, or 252 m2. "
-    "Copy the numbers you can see; do not compute or convert. If a field is "
-    'not visible, use null. Return ONLY JSON '
+    "parcel area if they are visible. The identifier looks like LOT n or "
+    "TRACT X. The area looks like n sq.ft., n acres, or n m2. "
+    "Copy only digits printed on the plat; do not invent or copy placeholders, "
+    "and do not compute or convert. If a field is not visible, use null. "
+    'Return ONLY JSON '
     '{"lot":"<id or null>","sqft":<number or null>,"acres":<number or null>,'
     '"sqm":<number or null>}. No prose, no fence.'
 )
