@@ -1061,7 +1061,24 @@ def main():
                     help="write ALL post-repair chains (pre min-len cut, plan "
                          "units, kept/rescued/corridor_frac) to this JSON for "
                          "autopsy")
+    ap.add_argument("--compare-recipe", action="store_true",
+                    help="run flags-off and the opt-in recipe (--cluster-crop "
+                         "--cluster-expand 6 --core-halo --long-t) on the same "
+                         "PDF/page; write baseline geometry as the primary "
+                         "output and set report.needs_human when they disagree. "
+                         "Does not change default (no-flag) geometry output.")
     args = ap.parse_args()
+    if args.compare_recipe:
+        import compare_recipe
+        try:
+            report = compare_recipe.run_pair_on_pdf(
+                args.pdf, args.out, page=args.page, dpi=args.dpi)
+        except RuntimeError as e:
+            sys.exit(str(e))
+        print(f"  [compare-recipe] primary={report['primary']} "
+              f"needs_human={report['needs_human']} "
+              f"reasons={report['disagree_reasons']}", file=sys.stderr)
+        return
 
     try:
         import fitz  # PyMuPDF
