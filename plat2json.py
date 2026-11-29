@@ -373,12 +373,15 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
             t = np.linspace(0, 1, n)[:, None]
             dense.append(a[s] + t * (a[s+1] - a[s]))
             owner.extend([ci] * n)
-    dense = np.vstack(dense); owner = np.asarray(owner)
-    try:
-        from scipy.spatial import cKDTree
-        tree = cKDTree(dense)
-    except ImportError:
-        tree = None
+    # Empty halo / no segments: skip T-extend rather than crash on vstack.
+    tree = None
+    if dense:
+        dense = np.vstack(dense); owner = np.asarray(owner)
+        try:
+            from scipy.spatial import cKDTree
+            tree = cKDTree(dense)
+        except ImportError:
+            tree = None
     if tree is not None:
         for k, (ci, e, p, d) in enumerate(ends):
             if k in taken or plen_of[ci] < min_anchor:
@@ -831,6 +834,71 @@ def trace_polylines(skel, eps, min_len, merge=True, bridge_px=0.0, ink=None,
 
 
 
+def _largest_cc_crop(boxes, W, H, margin_frac=0.04):
+    """Flags-off capture window: largest-bbox linework CC plus a relative margin."""
+    if not boxes:
+        return 0, 0, W, H
+    _, px, py, pw, ph, _ = boxes[0]
+    m = int(margin_frac * max(pw, ph))
+    return (max(0, px - m), max(0, py - m),
+            min(W, px + pw + m), min(H, py + ph + m))
+
+
+def _cluster_keeps_baseline(geom, cluster, baseline,
+                            min_ink_frac=0.85, min_area_frac=0.50):
+    """Whether a cluster window still holds the flags-off (largest-CC) crop.
+
+    Cluster-crop seeds from the ink-densest CC, which can be a stamp or a
+    neighbouring strip rather than the main block. If the window then drops
+    most of the largest-CC ink, or collapses in area, callers should fall
+    back to the baseline crop (same single-pass as flags-off).
+
+    Thresholds are generic: 85% of baseline ink (a sliver of margin/edge
+    mismatch is fine; a different strip is not) and 50% of baseline area
+    (a tighter window around the same ink is fine; a stamp-sized window
+    is not).
+
+    Returns (ok, covered_ink_frac, area_ratio).
+    """
+    x0, y0, x1, y1 = cluster
+    bx0, by0, bx1, by1 = baseline
+    b_area = max(1, (bx1 - bx0) * (by1 - by0))
+    c_area = max(0, (x1 - x0) * (y1 - y0))
+    area_ratio = c_area / b_area
+    if by1 > by0 and bx1 > bx0:
+        b_ink = int((geom[by0:by1, bx0:bx1] > 0).sum())
+    else:
+        b_ink = 0
+    ix0, iy0 = max(bx0, x0), max(by0, y0)
+    ix1, iy1 = min(bx1, x1), min(by1, y1)
+    if b_ink and ix1 > ix0 and iy1 > iy0:
+        ink_frac = int((geom[iy0:iy1, ix0:ix1] > 0).sum()) / b_ink
+    else:
+        ink_frac = 0.0
+    ok = ink_frac >= min_ink_frac and area_ratio >= min_area_frac
+    return ok, ink_frac, area_ratio
+
+
+def _polys_cover_ink(geom, polys, rect, stroke=3):
+    """Count linework-ink pixels in `rect` that lie under a polyline stroke."""
+    import cv2
+    import numpy as np
+    x0, y0, x1, y1 = [int(v) for v in rect]
+    if x1 <= x0 or y1 <= y0:
+        return 0
+    mask = np.zeros((y1 - y0, x1 - x0), np.uint8)
+    for poly in polys:
+        a = np.asarray(poly, dtype=np.int32)
+        if len(a) < 2:
+            continue
+        a = a.copy()
+        a[:, 0] -= x0
+        a[:, 1] -= y0
+        cv2.polylines(mask, [a], False, 255, stroke)
+    ink = geom[y0:y1, x0:x1] > 0
+    return int(((mask > 0) & ink).sum())
+
+
 def _seed_cc_crop(boxes, W, H, which="densest", margin_frac=0.04):
     """Capture window from one seed CC plus a relative margin."""
     if not boxes:
@@ -1051,6 +1119,11 @@ def main():
     # not cropped off (a 1/3-inch gap keeps epp's west lots and drops the
     # title; 1/2-inch swallowed the title). Not scaled to bridge-gaps.
     boxes.sort(reverse=True)
+    bx0, by0, bx1, by1 = _largest_cc_crop(boxes, W, H)
+    _, px, py, pw, ph, _ink = boxes[0]
+    m = int(0.04 * max(pw, ph))
+    cluster_ok = False
+    cluster_fallback = False
     if args.cluster_crop:
         gap_px = args.cluster_gap * args.dpi
         expand_px = (None if args.cluster_expand is None
@@ -1061,11 +1134,20 @@ def main():
         print(f"  [crop] clustered {n_cl}/{len(boxes)} linework CCs "
               f"({x0},{y0})-({x1},{y1}) gap={gap_px:.0f}px "
               f"expand={exp_s}", file=sys.stderr)
+        ok, ink_frac, area_frac = _cluster_keeps_baseline(
+            geom, (x0, y0, x1, y1), (bx0, by0, bx1, by1))
+        if not ok:
+            print(f"  [crop] cluster rejected (covers {ink_frac:.0%} of "
+                  f"largest-CC ink, area {area_frac:.2f}x); "
+                  f"falling back to largest-CC crop "
+                  f"({bx0},{by0})-({bx1},{by1})",
+                  file=sys.stderr)
+            x0, y0, x1, y1 = bx0, by0, bx1, by1
+            cluster_fallback = True
+        else:
+            cluster_ok = True
     else:
-        _, px, py, pw, ph, _ink = boxes[0]
-        m = int(0.04 * max(pw, ph))
-        x0, y0 = max(0, px - m), max(0, py - m)
-        x1, y1 = min(W, px + pw + m), min(H, py + ph + m)
+        x0, y0, x1, y1 = bx0, by0, bx1, by1
         print(f"  [crop] largest CC ({x0},{y0})-({x1},{y1}) "
               f"{pw}x{ph}px +{m}px margin", file=sys.stderr)
 
@@ -1124,7 +1206,7 @@ def main():
                   f"(r={r_er}px) on corridor rings", file=sys.stderr)
 
     core_halo_polys = None
-    if args.cluster_crop and args.core_halo:
+    if cluster_ok and args.core_halo:
         cx0, cy0, cx1, cy1 = _seed_cc_crop(boxes, W, H, "densest")
         # If clustering found a second large block (added area at least
         # the seed crop), stitch-at-boundary would split that block.
@@ -1175,8 +1257,24 @@ def main():
             else:
                 seam = seam_in
             core_halo_polys = core_int + list(seam)
-            print(f"  [core-halo] stitched {len(core_halo_polys)} polys",
-                  file=sys.stderr)
+            # Seam repair can chew up core-boundary linework (a matchline
+            # or a dense edge). If the stitch covers less of the core ink
+            # than the unmodified core pass, keep the core alone — that is
+            # the flags-off trace of the seed — rather than publish a
+            # worse interior.
+            core_cov = _polys_cover_ink(geom, core_polys, (cx0, cy0, cx1, cy1))
+            stitch_cov = _polys_cover_ink(
+                geom, core_halo_polys, (cx0, cy0, cx1, cy1))
+            if core_cov and stitch_cov < 0.98 * core_cov:
+                print(f"  [core-halo] stitch rejected (core ink coverage "
+                      f"{stitch_cov}/{core_cov} = {stitch_cov / core_cov:.3f}); "
+                      f"keeping unmodified core",
+                      file=sys.stderr)
+                core_halo_polys = list(core_polys)
+            else:
+                print(f"  [core-halo] stitched {len(core_halo_polys)} polys"
+                      f" (core ink coverage {stitch_cov}/{core_cov})",
+                      file=sys.stderr)
             # Conversion uses page-pixel coordinates.
             x0, y0 = 0, 0
 
@@ -1211,6 +1309,12 @@ def main():
                 print("  [dump] core-halo path skips crop-local chain dump",
                       file=sys.stderr)
         else:
+            # A rejected cluster must reproduce flags-off exactly: same
+            # window and baseline joins. Leaving --long-t on the fallback
+            # crop can still change the segment bag.
+            if cluster_fallback:
+                print("  [crop] baseline joins on fallback crop",
+                      file=sys.stderr)
             polys = trace_polylines(skel, args.simplify_eps, args.min_len or line_px * 3,
                                     merge=args.merge_collinear,
                                     bridge_px=args.bridge_gaps * args.dpi,
@@ -1219,9 +1323,9 @@ def main():
                                     corridor_mask=corridor_mask,
                                     rescue_floor=args.rescue_floor,
                                     chain_dump=chain_dump,
-                                    long_joins=args.long_joins,
-                                    long_corners=args.long_corners,
-                                    long_t=args.long_t)
+                                    long_joins=args.long_joins and not cluster_fallback,
+                                    long_corners=args.long_corners and not cluster_fallback,
+                                    long_t=args.long_t and not cluster_fallback)
             if chain_dump is not None:
                 for c in chain_dump:  # px -> plan units for corridor autopsy
                     c["pts_unit"] = [tf(x, y) for x, y in c.pop("pts_px")]
