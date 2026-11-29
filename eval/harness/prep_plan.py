@@ -69,10 +69,11 @@ def main():
     if len(xs) == 0:
         sys.exit("blank page")
     m = 40
-    x0, y0 = max(0, xs.min() - m), max(0, ys.min() - m)
-    x1, y1 = min(g.shape[1], xs.max() + m), min(g.shape[0], ys.max() + m)
+    x0, y0 = max(0, int(xs.min() - m)), max(0, int(ys.min() - m))
+    x1, y1 = min(g.shape[1], int(xs.max() + m)), min(g.shape[0], int(ys.max() + m))
+    ink_box = [x0, y0, x1, y1]  # on the full-page render (px)
     img = Image.fromarray(g[y0:y1, x0:x1]); W, H = img.size
-    print(f"ink-cropped to {W}x{H}")
+    print(f"ink-cropped to {W}x{H}  (page origin {x0},{y0})")
 
     ov = img.copy(); ov.thumbnail((1000, 1600)); ov.save(os.path.join(out, "_overview.png"))
 
@@ -90,21 +91,29 @@ def main():
             if float((np.asarray(crop) < 200).mean()) < 0.002:
                 continue  # near-blank
             fn = os.path.join(tdir, f"tile_r{r}c{c}.png"); crop.save(fn)
-            tiles.append(os.path.abspath(fn))
+            tiles.append({
+                "path": os.path.abspath(fn),
+                "row": r, "col": c,
+                "box_in_ink": [cx0, cy0, cx1, cy1],
+                "box_on_page": [x0 + cx0, y0 + cy0, x0 + cx1, y0 + cy1],
+            })
     print(f"grid {rows}x{cols}, kept {len(tiles)} tiles (overlap {a.overlap}px)")
 
     plat = None if a.tiles_only else os.path.join(out, "_plan_plat2json.json")
     if not a.tiles_only:
         try:
             r = subprocess.run([sys.executable, PLAT2JSON, a.input, plat,
-                                "--plot-scale", str(a.scale)],
+                                "--plot-scale", str(a.scale),
+                                "--page", str(a.page)],
                                capture_output=True, text=True, timeout=600)
             print("plat2json:", (r.stdout or r.stderr).strip().splitlines()[-1] if (r.stdout or r.stderr) else "ok")
         except Exception as e:  # noqa: BLE001
             print("plat2json FAILED:", e); plat = None
 
     readplan = {"slug": a.slug, "input": os.path.abspath(a.input),
-                "scale": a.scale, "tiles": tiles, "plat2json": plat,
+                "scale": a.scale, "dpi": a.dpi, "page": a.page,
+                "ink_box": ink_box, "page_shape": [int(g.shape[1]), int(g.shape[0])],
+                "tiles": tiles, "plat2json": plat,
                 "read_prompt_template": READ_PROMPT,
                 "next": "spawn 1 BLIND general-purpose subagent per tile with "
                         "read_prompt_template.format(tile=path); save union to "

@@ -33,6 +33,8 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import geom_crops as GC
 
 
 def load_readplan(slug):
@@ -41,6 +43,80 @@ def load_readplan(slug):
     if not os.path.exists(rp):
         sys.exit(f"no _readplan.json under {base} - run prep_plan.py {slug} first")
     return base, json.load(open(rp, encoding="utf-8"))
+
+
+
+def tile_path(t):
+    return t["path"] if isinstance(t, dict) else t
+
+
+def tile_page_box(t, plan):
+    if isinstance(t, dict) and t.get("box_on_page"):
+        return t["box_on_page"]
+    return None
+
+
+def page_height_pt(pdf_path, page):
+    try:
+        import fitz
+        return fitz.open(pdf_path)[page].rect.height
+    except Exception:
+        return None
+
+
+def line_angle_for_tile(t, plan, geom):
+    box = tile_page_box(t, plan)
+    if not box or not geom:
+        return None
+    pdf = plan.get("input")
+    page = plan.get("page", 0)
+    dpi = plan.get("dpi", 300)
+    scale = plan.get("scale", 250.0)
+    h_pt = page_height_pt(pdf, page) if pdf else None
+    if h_pt is None:
+        return None
+    segs = GC.segs_in_rect(geom.get("lines") or [], box, h_pt, dpi, scale)
+    return GC.dominant_line_angle_deg(segs)
+
+
+def encode_array(arr, max_side):
+    from PIL import Image
+    im = Image.fromarray(arr).convert("RGB")
+    if max_side and max(im.size) > max_side:
+        s = max_side / max(im.size)
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format="PNG")
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def post_chat(b64, prompt, url, model, temp, timeout):
+    body = json.dumps({
+        "model": model,
+        "temperature": temp,
+        "messages": [{"role": "user", "content": [
+            {"type": "text", "text": prompt},
+            {"type": "image_url",
+             "image_url": {"url": "data:image/png;base64," + b64}},
+        ]}],
+    }).encode()
+    req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions",
+                                 data=body,
+                                 headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            out = json.load(r)
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:300].replace("\n", " ")
+        raise RuntimeError(f"HTTP {e.code}: {detail}") from None
+    txt = out["choices"][0]["message"]["content"]
+    clean = []
+    for it in extract_array(txt):
+        if isinstance(it, dict) and "raw" in it:
+            clean.append({"raw": str(it["raw"]),
+                          "kind": it.get("kind", ""),
+                          "rotated": bool(it.get("rotated", False))})
+    return clean, txt
 
 
 def encode_tile(path, max_side):
@@ -79,34 +155,50 @@ def extract_array(text):
 def read_tile(path, prompt_tmpl, url, model, max_side, temp, timeout):
     prompt = prompt_tmpl.replace("{tile}", os.path.basename(path))
     b64 = encode_tile(path, max_side)
-    body = json.dumps({
-        "model": model,
-        "temperature": temp,
-        "messages": [{"role": "user", "content": [
-            {"type": "text", "text": prompt},
-            {"type": "image_url",
-             "image_url": {"url": "data:image/png;base64," + b64}},
-        ]}],
-    }).encode()
-    req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions",
-                                 data=body,
-                                 headers={"Content-Type": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            out = json.load(r)
-    except urllib.error.HTTPError as e:
-        # surface the server's actual reason (e.g. "model has no vision encoder",
-        # CUDA OOM) instead of a bare "500 Internal Server Error"
-        detail = e.read().decode("utf-8", "replace")[:300].replace("\n", " ")
-        raise RuntimeError(f"HTTP {e.code}: {detail}") from None
-    txt = out["choices"][0]["message"]["content"]
-    clean = []
-    for it in extract_array(txt):
-        if isinstance(it, dict) and "raw" in it:
-            clean.append({"raw": str(it["raw"]),
-                          "kind": it.get("kind", ""),
-                          "rotated": bool(it.get("rotated", False))})
+    clean, _txt = post_chat(b64, prompt, url, model, temp, timeout)
     return path, clean
+
+
+def read_tile_rotate_retry(tile, prompt_tmpl, url, model, max_side, temp, timeout,
+                           plan=None, geom=None):
+    """First-pass at the native crop; if the read is empty or fails format
+    checks, deskew to the nearest line direction and retry +/-90/180.
+
+    Returns (path, final_items, trace) where trace records every attempt so
+    first-pass vs retry can be scored separately.
+    """
+    import numpy as np
+    from PIL import Image
+    path = tile_path(tile)
+    prompt = prompt_tmpl.replace("{tile}", os.path.basename(path))
+    b64 = encode_tile(path, max_side)
+    first, _ = post_chat(b64, prompt, url, model, temp, timeout)
+    trace = [{"tag": "orig", "n": len(first), "n_valid": GC.count_valid_items(first),
+              "items": first}]
+    best = first
+    best_n = GC.count_valid_items(first)
+    if not GC.is_weak_course_read(first):
+        return path, best, trace
+    # Weak first pass: try deskewed variants (skip orig, already done).
+    arr = np.asarray(Image.open(path).convert("L"))
+    ang = line_angle_for_tile(tile, plan or {}, geom or {})
+    for tag, im in GC.rotation_variants(arr, ang):
+        if tag == "orig":
+            continue
+        b64 = encode_array(im, max_side)
+        items, _ = post_chat(b64, prompt, url, model, temp, timeout)
+        for it in items:
+            it["rotated"] = True
+            it["rotate_tag"] = tag
+        n = GC.count_valid_items(items)
+        trace.append({"tag": tag, "n": len(items), "n_valid": n, "line_angle": ang})
+        if n > best_n:
+            best, best_n = items, n
+        if not GC.is_weak_course_read(items) and n >= best_n:
+            # Keep going only if a later variant is strictly better; a
+            # valid read already beats an empty first pass.
+            pass
+    return path, best, trace
 
 
 def main():
@@ -131,6 +223,11 @@ def main():
                     help="override the read prompt (e.g. eval/read_prompt_local.txt); "
                          "default: _readplan.json template, else read_prompt.txt")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--rotate-retry", action="store_true",
+                    help="if a tile's first read is empty or fails format checks, "
+                         "deskew to the nearest plat2json line direction (and "
+                         "+/-90/180) and keep the best-validated read. Forces "
+                         "workers=1 (single-slot server).")
     a = ap.parse_args()
 
     base, plan = load_readplan(a.slug)
@@ -145,30 +242,87 @@ def main():
         prompt_tmpl = plan.get("read_prompt_template") or \
             open(os.path.join(HERE, "..", "read_prompt.txt"), encoding="utf-8").read()
     out_path = a.out or os.path.join(base, "_vlm_reads.json")
+    first_path = os.path.splitext(out_path)[0] + ".first.json"
+
+    workers = 1 if a.rotate_retry else a.workers
+    geom = None
+    if a.rotate_retry and plan.get("plat2json") and os.path.exists(plan["plat2json"]):
+        try:
+            geom = json.load(open(plan["plat2json"], encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            print(f"  [rotate-retry] could not load plan geometry: {e}")
 
     print(f"[{a.slug}] {len(tiles)} tiles -> {a.url}  "
-          f"(model={a.model}, max_side={a.max_side}, workers={a.workers})")
-    union, done, failed = [], 0, 0
-    with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
-        futs = {ex.submit(read_tile, t, prompt_tmpl, a.url, a.model,
-                          a.max_side, a.temp, a.timeout): t for t in tiles}
-        for fut in cf.as_completed(futs):
-            t = futs[fut]
+          f"(model={a.model}, max_side={a.max_side}, workers={workers}"
+          f"{', rotate-retry' if a.rotate_retry else ''})")
+    union, first_union, done, failed, n_retried, n_improved = [], [], 0, 0, 0, 0
+    traces = []
+    # Sequential when rotate-retry is on (single VLM slot). Otherwise the
+    # existing thread pool, still typically workers=1 on 8 GB.
+    def _one(t):
+        if a.rotate_retry:
+            return read_tile_rotate_retry(t, prompt_tmpl, a.url, a.model,
+                                          a.max_side, a.temp, a.timeout,
+                                          plan=plan, geom=geom)
+        path, items = read_tile(tile_path(t), prompt_tmpl, a.url, a.model,
+                                a.max_side, a.temp, a.timeout)
+        return path, items, [{"tag": "orig", "n": len(items),
+                              "n_valid": GC.count_valid_items(items)}]
+
+    if workers <= 1:
+        results = []
+        for t in tiles:
             try:
-                _, items = fut.result()
-                union.extend(items)
-                done += 1
-                print(f"  ok   {os.path.basename(t):22s} +{len(items):3d}  "
-                      f"({done}/{len(tiles)})")
+                results.append((t, _one(t), None))
             except Exception as e:  # noqa: BLE001
-                failed += 1
-                print(f"  FAIL {os.path.basename(t):22s} {type(e).__name__}: {e}")
+                results.append((t, None, e))
+    else:
+        results = []
+        with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+            futs = {ex.submit(_one, t): t for t in tiles}
+            for fut in cf.as_completed(futs):
+                t = futs[fut]
+                try:
+                    results.append((t, fut.result(), None))
+                except Exception as e:  # noqa: BLE001
+                    results.append((t, None, e))
+
+    for t, got, err in results:
+        name = os.path.basename(tile_path(t))
+        if err is not None:
+            failed += 1
+            print(f"  FAIL {name:22s} {type(err).__name__}: {err}")
+            continue
+        path, items, trace = got
+        first_items = trace[0]["items"] if trace and "items" in trace[0] else items
+        first_union.extend(first_items)
+        union.extend(items)
+        done += 1
+        first_n = GC.count_valid_items(first_items)
+        final_n = GC.count_valid_items(items)
+        if len(trace) > 1:
+            n_retried += 1
+            if final_n > first_n:
+                n_improved += 1
+        traces.append({"tile": name, "trace": [
+            {k: v for k, v in tr.items() if k != "items"} for tr in trace
+        ]})
+        print(f"  ok   {name:22s} +{len(items):3d} (valid {final_n}"
+              f"{'' if final_n == first_n else f', first {first_n}'})  "
+              f"({done}/{len(tiles)})")
 
     json.dump(union, open(out_path, "w", encoding="utf-8"), ensure_ascii=False)
+    if a.rotate_retry:
+        json.dump(first_union, open(first_path, "w", encoding="utf-8"), ensure_ascii=False)
+        json.dump(traces, open(os.path.splitext(out_path)[0] + ".retry_trace.json",
+                               "w", encoding="utf-8"), indent=1)
     nb = sum(1 for x in union if x["kind"] == "bearing")
     nd = sum(1 for x in union if x["kind"] == "distance")
     print(f"\n-> {out_path}: {len(union)} labels "
           f"({nb} bearings, {nd} distances) from {done} tiles, {failed} failed")
+    if a.rotate_retry:
+        print(f"   rotate-retry: {n_retried} tiles retried, {n_improved} improved; "
+              f"first pass also at {first_path}")
     print(f"   next: python {os.path.join('score', 'score_run.py')} {a.slug}")
 
 

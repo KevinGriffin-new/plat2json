@@ -143,10 +143,15 @@ def greedy(reads, truth, tol, mod=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slug"); ap.add_argument("--gt", default=None)
+    ap.add_argument("--reads", default=None,
+                    help="override path to a _vlm_reads JSON (e.g. first-pass)")
+    ap.add_argument("--label", default=None,
+                    help="printed next to the slug so first-pass vs retry can be tabulated")
     a = ap.parse_args()
     base = os.path.join(HERE, "_sources", a.slug)
     plan_path = os.path.join(base, "_plan_plat2json.json")
-    reads_path = os.path.join(base, "_vlm_reads.json")
+    reads_path = a.reads or os.path.join(base, "_vlm_reads.json")
+    slug = a.slug if not a.label else f"{a.slug} {a.label}"
     # Guard inputs: a missing/short prep or geometry step for this slug must
     # produce an explicit, greppable NA line -- not an uncaught exception that
     # prints nothing and gets recorded as a bogus NA (or, worse, masks a real 0).
@@ -180,7 +185,7 @@ def main():
     vd = sorted({round(num(x["raw"]), 3) for x in reads if is_d(x) and num(x["raw"]) is not None})
     frag = [x["raw"] for x in reads
             if (is_b(x) and dms(x["raw"]) is None) or (is_d(x) and num(x["raw"]) is None)]
-    print(f"[{a.slug}] VLM: {len(vb)} complete bearings, {len(vd)} distances, "
+    print(f"[{slug}] VLM: {len(vb)} complete bearings, {len(vd)} distances, "
           f"{len(frag)} fragments  | plat2json {len(lines)} segments")
 
     # ---- self-check: labels vs geometry (no key needed) ----

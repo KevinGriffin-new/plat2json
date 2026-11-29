@@ -23,6 +23,13 @@ import cogo_assemble as CA
 import close_arc_traverse as CT
 import close_lots as CL
 
+# Geometry-aware lot crops (eval/harness is already on sys.path).
+try:
+    import geom_crops as GC
+    import read_lot_crops as RLC
+except ImportError:
+    GC = RLC = None
+
 
 def _chat(arr, prompt, url, max_side):
     from PIL import Image
@@ -320,7 +327,8 @@ def read_lot_and_area(img, cx, cy, dpi, base, tag, url, cache):
 def associate_plat2json_faces(pdf, url, dpi, plan_path, page, bridge_gaps,
                               plot_scale, cache_path, crop_dir,
                               cluster_crop=False, cluster_gap=1.0/3.0,
-                              cluster_expand=None, long_joins=False, core_halo=False):
+                              cluster_expand=None, long_joins=False, core_halo=False,
+                              tight_crops=True, rotate_retry=True, lot_max_side=1200):
     """Live lot association on plat2json/face_check faces (no raster_lots, no golden)."""
     import fitz, numpy as np
     import assoc_assign as AA
@@ -337,37 +345,79 @@ def associate_plat2json_faces(pdf, url, dpi, plan_path, page, bridge_gaps,
     img = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
     cache = json.load(open(cache_path)) if cache_path and os.path.exists(cache_path) else {}
     reads = []
-    print(f"       {len(faces)} faces (>= min-area); reading lot id + area at each centroid ...")
-    for f in faces:
-        fi = f["index"]
-        # extract_faces filters >= min_area but keeps original extract index.
-        # Centroid uses the cycle stored on the face; nodes/edges are the stitched graph.
-        # Face index in extract_faces is raw index among unfiltered faces. After
-        # filtering, we should use enumerate order for assignment alignment with
-        # fabric geojson (which used faces >= 25 in extract order). Use the
-        # position in `faces` as the assignment index, not f["index"].
-        pass
-    # Re-index 0..n-1 in extract order among kept faces (matches fabric_compare).
     kept = faces
+    mode = "tight face crop" if tight_crops else "150-pt centroid crop"
+    print(f"       {len(faces)} faces (>= min-area); reading lot id + area "
+          f"({mode}{', rotate-retry' if rotate_retry else ''}) ...")
+    words = []
+    if tight_crops and RLC is not None:
+        try:
+            words = RLC.load_lot_words_px(pdf, page, dpi)
+        except Exception as e:  # noqa: BLE001
+            print(f"       [words] {e}; continuing without text-layer chips")
     for fi, f in enumerate(kept):
         xy = AA.face_centroid_xy(f["cycle"], nodes, edges)
-        if not xy:
-            reads.append({"face": fi, "printed": None, "id": None, "area_pt": f["area"]})
-            continue
-        cx, cy = AA.plan_xy_to_px(xy[0], xy[1], page_h_pt, dpi, plot_scale)
-        tag = f"p2j_f{fi}_lotarea"
-        rec = read_lot_and_area(img, cx, cy, dpi, crop_dir, tag, url, cache)
+        cx = cy = None
+        if xy:
+            cx, cy = AA.plan_xy_to_px(xy[0], xy[1], page_h_pt, dpi, plot_scale)
+        rec = {"lot": None, "printed": None, "units": None}
+        label_n = 0
+        if tight_crops and RLC is not None and GC is not None:
+            ring = GC.face_ring_px(f["cycle"], nodes, edges, page_h_pt, dpi, plot_scale)
+            if len(ring) >= 3:
+                label_words = RLC.words_in_ring_px(words, ring)
+                label_n = len(label_words)
+                face_img, box, label_img, _lb = RLC.choose_crop(img, ring, label_words)
+                tag = f"p2j_f{fi}_tight"
+                if tag in cache and not cache[tag].get("error"):
+                    rec = cache[tag]
+                elif face_img is not None:
+                    os.makedirs(crop_dir, exist_ok=True)
+                    try:
+                        import cv2
+                        cv2.imwrite(os.path.join(crop_dir, f"{tag}.png"), face_img)
+                    except Exception:
+                        pass
+                    rec = RLC.read_one_crop(
+                        face_img, tag, url, lot_max_side,
+                        rotate_retry=rotate_retry,
+                        line_angle=GC.longest_edge_angle_deg(ring),
+                    )
+                    if GC.is_weak_lot_read(rec) and label_img is not None:
+                        rec_l = RLC.read_one_crop(
+                            label_img, tag + "_label", url, lot_max_side,
+                            rotate_retry=rotate_retry,
+                            line_angle=GC.longest_edge_angle_deg(ring),
+                        )
+                        if RLC.score_lot_read(rec_l) > RLC.score_lot_read(rec):
+                            rec_l["from_label_chip"] = True
+                            rec = rec_l
+                    cache[tag] = rec
+                else:
+                    rec = {"lot": None, "printed": None, "units": None, "error": "empty_crop"}
+            else:
+                rec = {"lot": None, "printed": None, "units": None, "error": "empty_ring"}
+        else:
+            if not xy:
+                reads.append({"face": fi, "printed": None, "id": None, "area_pt": f["area"]})
+                continue
+            tag = f"p2j_f{fi}_lotarea"
+            rec = read_lot_and_area(img, int(cx), int(cy), dpi, crop_dir, tag, url, cache)
         reads.append({
             "face": fi,
             "printed": rec.get("printed"),
             "id": rec.get("lot"),
             "units": rec.get("units"),
             "area_pt": f["area"],
-            "centroid_px": [cx, cy],
+            "centroid_px": [cx, cy] if cx is not None else None,
+            "from_label_chip": bool(rec.get("from_label_chip")),
+            "rotate_tag": rec.get("tag"),
         })
         print(f"         face {fi:2d}  area_pt={f['area']:.1f}  "
               f"vlm id={rec.get('lot')!s:10}  printed={rec.get('printed')}  "
-              f"units={rec.get('units')}")
+              f"units={rec.get('units')}"
+              f"{'  label_chip' if rec.get('from_label_chip') else ''}"
+              f"{'  words='+str(label_n) if label_n else ''}")
     if cache_path:
         os.makedirs(os.path.dirname(os.path.abspath(cache_path)) or ".", exist_ok=True)
         json.dump(cache, open(cache_path, "w"), indent=1)
@@ -429,6 +479,16 @@ def main():
     ap.add_argument("--fabric-geojson", default=None,
                     help="fabric_compare GeoJSON used ONLY for post-hoc identity scoring")
     ap.add_argument("--assign-out", default=None, help="write assoc_assign report JSON here")
+    ap.add_argument("--tight-crops", action="store_true", default=True,
+                    help="tight upright face/label crops (default). Identity stays native per-face.")
+    ap.add_argument("--centroid-crop", action="store_true",
+                    help="legacy 150-pt radius centroid crop instead of tight face crops")
+    ap.add_argument("--rotate-retry", action="store_true", default=True,
+                    help="deskew a weak lot-id crop to the nearest line direction and retry")
+    ap.add_argument("--no-rotate-retry", action="store_true",
+                    help="disable geometry-aware rotate-and-retry")
+    ap.add_argument("--lot-max-side", type=int, default=1200,
+                    help="lot-crop max side (existing lot setting; course tiles stay at 896)")
     a = ap.parse_args()
 
     if not a.faces_only:
@@ -468,7 +528,10 @@ def main():
             a.plot_scale, a.cache, crop_dir,
             cluster_crop=a.cluster_crop, cluster_gap=a.cluster_gap,
             cluster_expand=a.cluster_expand, long_joins=a.long_joins,
-            core_halo=a.core_halo)
+            core_halo=a.core_halo,
+            tight_crops=not a.centroid_crop,
+            rotate_retry=not a.no_rotate_retry,
+            lot_max_side=a.lot_max_side)
         scale, spread, slots = _native_validate(reads, area_tol=0.03)
         n_ok = sum(1 for L in slots if L["validated"])
         print(f"       native per-face: {n_ok}/{len(slots)} validated (spread {spread}%) "
