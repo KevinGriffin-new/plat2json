@@ -155,16 +155,20 @@ def main():
     # Guard inputs: a missing/short prep or geometry step for this slug must
     # produce an explicit, greppable NA line -- not an uncaught exception that
     # prints nothing and gets recorded as a bogus NA (or, worse, masks a real 0).
-    missing = [p for p in (plan_path, reads_path) if not os.path.exists(p)]
-    if missing:
-        print(f"[{a.slug}] no prepped source ({', '.join(os.path.basename(m) for m in missing)})")
+    if not os.path.exists(reads_path):
+        print(f"[{a.slug}] no prepped source ({os.path.basename(reads_path)})")
         if a.gt:
             print("  bearing recall: NA (no prepped source)")
             print("  distance recall: NA (no prepped source)")
         return
     try:
-        plat = json.load(open(plan_path, encoding="utf-8"))
         reads = json.load(open(reads_path, encoding="utf-8"))
+        if os.path.exists(plan_path):
+            plat = json.load(open(plan_path, encoding="utf-8"))
+        else:
+            plat = {"lines": []}
+            print(f"[{a.slug}] no plat2json geometry (image-only or failed vectorization); "
+                  f"scoring labels against the key only")
     except (json.JSONDecodeError, ValueError) as e:
         print(f"[{a.slug}] unreadable prepped source: {e}")
         if a.gt:
