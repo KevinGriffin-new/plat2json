@@ -112,7 +112,8 @@ def merge_collinear(chains, ang_tol_deg=28.0, max_gap=5.0, tail=8):
 
 
 def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
-                    ink=None, long_max=0.0, min_anchor=100.0, absorb=True):
+                    ink=None, long_max=0.0, min_anchor=100.0, absorb=True,
+                    long_joins=False):
     """Close the breaks that block face formation. Label text printed on a
     line, scan dropouts, and corner monument symbols leave dangling ends —
     planarize+extract_faces formed ~0 lot faces at ANY snap tolerance until
@@ -306,7 +307,7 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
                 continue
             if ti <= max_gap and tj <= max_gap:
                 cands.append((ti + tj, k, j, p + ti * d))
-            elif (long_max and ink is not None
+            elif (long_joins and long_max and ink is not None
                   and ti <= long_max and tj <= long_max):
                 X = p + ti * d
                 if corridor_free(p, X) and corridor_free(pj, X):
@@ -397,7 +398,8 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
     # on a long straight). Same guard as long bridges: a road crossing
     # always has curb ink and is rejected.
     nC2 = 0
-    if tree is not None and long_max and ink is not None and long_max > max_gap:
+    if (long_joins and tree is not None and long_max and ink is not None
+            and long_max > max_gap):
         for k, (ci, e, p, d) in enumerate(ends):
             if plen_of[ci] < min_anchor:
                 continue
@@ -425,8 +427,11 @@ def repair_topology(polys, max_gap=60.0, ang_tol_deg=25.0, tail_len=25.0,
             else:
                 polys[ci] = np.vstack([polys[ci], ext[None, :]])
             nC2 += 1
-    print(f"  [repair] joins: {nA} bridge + {nL} long-bridge + {nB} corner "
-          f"+ {nB2} junction + {nC} T-extend + {nC2} long-T", file=sys.stderr)
+    msg = (f"  [repair] joins: {nA} bridge + {nL} long-bridge + {nB} corner "
+           f"+ {nB2} junction + {nC} T-extend")
+    if long_joins:
+        msg += f" + {nC2} long-T"
+    print(msg, file=sys.stderr)
 
     # ---- assemble A/B links into merged polylines ----
     merged, seen = [], set()
@@ -681,7 +686,7 @@ def _cluster_linework_crop(boxes, W, H, gap_px, margin_frac=0.04):
 
 def trace_polylines(skel, eps, min_len, merge=True, bridge_px=0.0, ink=None,
                     absorb=True, corridor_mask=None, rescue_floor=0.4,
-                    chain_dump=None):
+                    chain_dump=None, long_joins=False):
     """Walk a 1-px skeleton into ordered polylines, replacing Hough's fragment-
     soup (one curve -> many short stray segments) with one ordered polyline per
     edge. Split the skeleton graph at endpoints/junctions (degree != 2), trace
@@ -760,8 +765,9 @@ def trace_polylines(skel, eps, min_len, merge=True, bridge_px=0.0, ink=None,
         # Corner/T/junction phases gate on min_anchor internally so ticks and
         # debris can't manufacture structure.
         simp = repair_topology(simp, max_gap=bridge_px, ink=ink,
-                               long_max=8.0 * bridge_px,
-                               min_anchor=min_len * 0.5, absorb=absorb)
+                               long_max=(8.0 if long_joins else 4.0) * bridge_px,
+                               min_anchor=min_len * 0.5, absorb=absorb,
+                               long_joins=long_joins)
     # NOTE: an "extension rescue" (keep 0.4-1.0x min_len chains that collinearly
     # continue an accepted chain's end) was tried and REVERTED: it re-admitted a
     # chain that cut LOT 8's closed ring (-1 parcel) without closing the lots it
@@ -836,6 +842,22 @@ def main():
                          "as a fraction of an inch at the render dpi (default 0.2 = "
                          "60 px at 300 dpi; MUST stay under the narrowest road width "
                          "or radial lot lines bridge across the right-of-way; 0 = off)")
+    ap.add_argument("--cluster-crop", action=argparse.BooleanOptionalAction,
+                    default=False,
+                    help="seed the capture window from the ink-densest linework "
+                         "CC and grow by nearby-CC proximity, so a label- or "
+                         "monument-split boundary leg is not cropped off. "
+                         "Default off: largest non-border linework CC only.")
+    ap.add_argument("--cluster-gap", type=float, default=1.0/3.0,
+                    help="CC-proximity gap for --cluster-crop, in inches at "
+                         "the render dpi (default 1/3). Ignored when cluster "
+                         "crop is off.")
+    ap.add_argument("--long-joins", action=argparse.BooleanOptionalAction,
+                    default=False,
+                    help="allow ink-free-corridor corner joins and T-extends "
+                         "past the blind --bridge-gaps cap, with long_max at "
+                         "8x bridge_px (default off: long_max stays 4x and "
+                         "only collinear long-bridges run past the cap).")
     ap.add_argument("--rescue-corridor", default=None,
                     help="corridor JSON from fabric_compare --corridor-out "
                          "({halfwidth, polylines} in plan units): sub-min_len "
@@ -908,17 +930,24 @@ def main():
     if not boxes:
         sys.exit("no linework found — is this a vector plat?")
 
-    # Include ink area so the crop can seed from the densest linework, not
-    # the largest empty frame. boxes: (bbox_area, x, y, w, h, ink_area)
+    # boxes: (bbox_area, x, y, w, h, ink_area). Default crop is the largest
+    # non-border linework CC. --cluster-crop seeds from the ink-densest CC
+    # and grows by proximity so a label- or monument-split boundary leg is
+    # not cropped off (a 1/3-inch gap keeps epp's west lots and drops the
+    # title; 1/2-inch swallowed the title). Not scaled to bridge-gaps.
     boxes.sort(reverse=True)
-    # ~1/3 paper-inch: enough to pick up a label-split boundary leg beside
-    # the main mesh, tight enough not to chain into a detached title strip
-    # (measured: 100 px keeps epp's west lots and drops the title; 150 px
-    # swallows it). Not scaled to bridge-gaps, which is a vertex-join cap.
-    gap_px = args.dpi / 3.0
-    x0, y0, x1, y1, n_cl = _cluster_linework_crop(boxes, W, H, gap_px)
-    print(f"  [crop] clustered {n_cl}/{len(boxes)} linework CCs "
-          f"({x0},{y0})-({x1},{y1}) gap={gap_px:.0f}px", file=sys.stderr)
+    if args.cluster_crop:
+        gap_px = args.cluster_gap * args.dpi
+        x0, y0, x1, y1, n_cl = _cluster_linework_crop(boxes, W, H, gap_px)
+        print(f"  [crop] clustered {n_cl}/{len(boxes)} linework CCs "
+              f"({x0},{y0})-({x1},{y1}) gap={gap_px:.0f}px", file=sys.stderr)
+    else:
+        _, px, py, pw, ph, _ink = boxes[0]
+        m = int(0.04 * max(pw, ph))
+        x0, y0 = max(0, px - m), max(0, py - m)
+        x1, y1 = min(W, px + pw + m), min(H, py + ph + m)
+        print(f"  [crop] largest CC ({x0},{y0})-({x1},{y1}) "
+              f"{pw}x{ph}px +{m}px margin", file=sys.stderr)
 
     cor = None
     if args.rescue_corridor:
@@ -1005,7 +1034,8 @@ def main():
                                 absorb=args.absorb_fragments,
                                 corridor_mask=corridor_mask,
                                 rescue_floor=args.rescue_floor,
-                                chain_dump=chain_dump)
+                                chain_dump=chain_dump,
+                                long_joins=args.long_joins)
         if chain_dump is not None:
             for c in chain_dump:  # px -> plan units for corridor autopsy
                 c["pts_unit"] = [tf(x, y) for x, y in c.pop("pts_px")]
