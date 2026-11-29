@@ -3,10 +3,9 @@
 
 Used as a library, a wrapper around two existing plan-JSON files, or as
 `python compare_recipe.py <pdf> <out.json>` which runs plat2json twice
-(baseline, then the opt-in recipe) and writes the baseline geometry plus a
-`report` block. Default published linework is unchanged: primary is always
-the baseline unless a future key-free lot self-check says otherwise (none
-is enabled).
+(baseline, then the opt-in recipe) and writes the chosen primary geometry (baseline by default; recipe when a
+key-free self-check is confident) plus a `report` block. Default
+plat2json (no --compare-recipe) geometry output is unchanged.
 
 Disagreement thresholds were calibrated on the NCDOT/Adams dev keys only
 (see plan.md); they are not derived from 482 or other frozen sheets.
@@ -24,6 +23,8 @@ import os
 import subprocess
 import sys
 import tempfile
+
+import selfcheck
 
 # ---------------------------------------------------------------------------
 # Calibrated thresholds (NCDOT + Adams dev; not 482 / frozen).
@@ -325,29 +326,43 @@ def disagree_reasons(metrics, thresholds=None):
     return reasons
 
 
-def choose_primary(metrics, reasons):
-    """Always baseline: a key-free 'recipe is better' test is not available.
+def choose_primary(metrics, reasons, features=None):
+    """Pick published geometry via the key-free self-check.
 
-    Printed-area / lot-identity checks need a key. Closure or face-count
-    alone is not a safe proxy (extra-panel sheets also add faces). Kept as
-    a single hook so a future self-check can flip this without changing
-    the report shape.
+    When the traces agree, primary stays baseline (they are the same).
+    When they disagree, selfcheck.decide_primary may select recipe or
+    baseline with needs_human=False, or keep baseline and flag. Features
+    come from added-linework connectivity, matchline side-of-ink, title
+    text, and closure; no sheet keys or printed-area keys are used.
     """
-    del metrics, reasons
-    return PRIMARY_BASELINE
+    primary, needs_human, why, conf = selfcheck.decide_primary(
+        features, disagreed=bool(reasons)
+    )
+    return primary, needs_human, why, conf
 
 
-def build_report(baseline, recipe, thresholds=None, tol=DEFAULT_MATCH_TOL_M):
+def build_report(baseline, recipe, thresholds=None, tol=DEFAULT_MATCH_TOL_M,
+                 pdf_path=None, page=None, plot_scale=250.0, words=None):
     metrics = compare_geometries(baseline, recipe, tol=tol)
     reasons = disagree_reasons(metrics, thresholds)
-    needs_human = bool(reasons)
-    primary = choose_primary(metrics, reasons)
+    features = selfcheck.selfcheck_features(
+        baseline, recipe, pdf_path=pdf_path, page=page,
+        plot_scale=plot_scale, tol=tol, words=words,
+    )
+    primary, needs_human, why, conf = choose_primary(metrics, reasons, features)
     report = {
         "needs_human": needs_human,
         "reason": REASON_DISAGREE if needs_human else None,
         "disagree_reasons": reasons,
         "primary": primary,
         "metrics": metrics,
+        "selfcheck": {
+            "decision": primary,
+            "needs_human": needs_human,
+            "confidence": conf,
+            "why": why,
+            "features": features,
+        },
     }
     return report
 
@@ -400,7 +415,7 @@ def run_pair_on_pdf(pdf, out_path, plat2json=None, page=None, dpi=None,
             )
         baseline = load_geo(off_path)
         recipe = load_geo(on_path)
-        report = build_report(baseline, recipe)
+        report = build_report(baseline, recipe, pdf_path=pdf, page=page)
         # Keep the plat2json console fragments for diagnosis, not for scoring.
         report["baseline_log_tail"] = (off.stderr or "")[-2000:]
         report["recipe_log_tail"] = (on.stderr or "")[-2000:]
@@ -424,12 +439,21 @@ def _cli(argv=None):
     ap.add_argument("--plat2json", default=None, help="path to plat2json.py")
     ap.add_argument("--tol", type=float, default=DEFAULT_MATCH_TOL_M,
                     help="match tolerance in plan metres (default 0.50)")
+    ap.add_argument("--plot-scale", type=float, default=250.0,
+                    help="plot scale denominator, used to map PDF text to plan metres")
+    ap.add_argument("--pdf-for-text", default=None,
+                    help="PDF to read text from when comparing two existing JSONs")
     args = ap.parse_args(argv)
 
     if args.off and args.on:
         baseline = load_geo(args.off)
         recipe = load_geo(args.on)
-        report = build_report(baseline, recipe, tol=args.tol)
+        pdf_for_text = args.pdf_for_text or args.pdf
+        report = build_report(
+            baseline, recipe, tol=args.tol,
+            pdf_path=pdf_for_text, page=args.page,
+            plot_scale=args.plot_scale,
+        )
         if args.write_out:
             combined = apply_report_to_output(baseline, recipe, report)
             os.makedirs(os.path.dirname(os.path.abspath(args.write_out)) or ".", exist_ok=True)
@@ -447,7 +471,8 @@ def _cli(argv=None):
         plat2json=args.plat2json, page=args.page, dpi=args.dpi,
     )
     json.dump({k: report[k] for k in ("needs_human", "reason", "disagree_reasons",
-                                      "primary", "metrics")}, sys.stdout, indent=2)
+                                      "primary", "metrics", "selfcheck")},
+              sys.stdout, indent=2)
     sys.stdout.write("\n")
     return 0 if not report["needs_human"] else 2
 
