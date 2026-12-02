@@ -108,8 +108,8 @@ def close_best(courses):
     for combo in itertools.product((+1, -1), repeat=len(idx)):
         trial = [dict(c) for c in courses]
         for k, i in enumerate(idx):
-            R, delta, _ = trial[i]["curve"]
-            trial[i]["curve"] = (R, delta, combo[k])
+            cv = trial[i]["curve"]
+            trial[i]["curve"] = (cv[0], cv[1], combo[k], *cv[3:])
         r = close_traverse(trial)
         if best is None or r["misclosure"] < best["misclosure"]:
             best, best_turns = r, combo

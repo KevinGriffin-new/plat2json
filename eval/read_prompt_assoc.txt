@@ -21,6 +21,6 @@ township, range and section numbers; lot names; areas; road names; station
 numbers; curve-table rows; scale bars; legend and notes.
 
 Return ONLY a JSON array; each item
-{"raw":"<exact text>","kind":"bearing"|"distance","rotated":true|false}.
+{"raw":"<exact text>","kind":"bearing"|"distance"}.
 The central line often has NO label in this strip: then return [].
 No prose, no code fence.

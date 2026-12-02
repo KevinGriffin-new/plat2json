@@ -87,7 +87,10 @@ def edge_reads(img, seg_px, sc, base, tag, url, cache):
         p = os.path.join(base, f"{tag}_w{wi}.png")
         cv2.imwrite(p, w)
         try:
-            _, it = vlm_read.read_tile(p, EDGE_PROMPT, url, "qwen2.5-vl", 1100, 0.0, 180)
+            _, it = vlm_read.read_tile(
+                p, EDGE_PROMPT, url, "qwen2.5-vl", 1100, 0.0, 180,
+                use_schema=False,
+            )
             items += it
         except Exception as e:  # noqa: BLE001
             print("   read fail", tag, e)
@@ -104,10 +107,15 @@ def _chat(img_path, prompt, url, max_side):
         im = im.resize((round(im.width*s), round(im.height*s)), Image.LANCZOS)
     b = io.BytesIO(); im.save(b, format="PNG")
     b64 = base64.b64encode(b.getvalue()).decode()
-    body = json.dumps({"model": "qwen2.5-vl", "temperature": 0.0, "messages": [
-        {"role": "user", "content": [
-            {"type": "text", "text": prompt},
-            {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64}}]}]}).encode()
+    body = json.dumps({
+        "model": "qwen2.5-vl", "temperature": 0.0,
+        "max_tokens": 256, "repeat_penalty": 1.08,
+        "messages": [
+            {"role": "user", "content": [
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": "data:image/png;base64," + b64}},
+            ]}],
+    }).encode()
     req = urllib.request.Request(url.rstrip("/") + "/v1/chat/completions", data=body,
                                  headers={"Content-Type": "application/json"})
     txt = json.load(urllib.request.urlopen(req, timeout=180))["choices"][0]["message"]["content"]

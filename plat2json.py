@@ -112,17 +112,23 @@ def main():
     ap.add_argument("--simplify-eps", type=float, default=2.0,
                     help="Douglas-Peucker epsilon (px) for --vectorize trace (default 2.0)")
     ap.add_argument("--min-len", type=float, default=0.0,
-                    help="drop traced polylines shorter than N px (default 0 = 3x the "
-                         "linework threshold; filters spurs/ticks/mesh-detail/glyphs. "
-                         "Raise on detail-dense sheets, lower to keep short lot lines)")
+                    help="drop traced polylines shorter than N px (default 0 = 0.75x the "
+                         "linework threshold; filters spurs/ticks/mesh-detail/glyphs while "
+                         "preserving short lot lines)")
+    ap.add_argument("--largest-only", action="store_true",
+                    help="crop to the single largest linework connected component (legacy; "
+                         "default keeps the union of all non-border linework components so "
+                         "road-separated parcels are not dropped)")
     ap.add_argument("--mask-text", action=argparse.BooleanOptionalAction, default=True,
                     help="erase the PDF text layer's word boxes from the raster before "
                          "skeletonizing, so labels don't pollute the linework (default on; "
                          "no-ops on scans / stroked-glyph plats with no text layer)")
     args = ap.parse_args()
 
+    is_pdf = args.pdf.lower().endswith(".pdf")
     try:
-        import fitz  # PyMuPDF
+        if is_pdf:
+            import fitz  # PyMuPDF
         import cv2
         import numpy as np
         from skimage.morphology import skeletonize
@@ -133,10 +139,17 @@ def main():
     # 1 paper-point = 1/72 in = 25.4/72 mm; at 1:scale that's *scale ground-mm.
     pt2m = 25.4 / 72 / 1000 * args.plot_scale
 
-    page = fitz.open(args.pdf)[args.page]
-    h_pt = page.rect.height
-    pix = page.get_pixmap(dpi=args.dpi, colorspace=fitz.csGRAY)
-    g = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+    if is_pdf:
+        page = fitz.open(args.pdf)[args.page]
+        h_pt = page.rect.height
+        pix = page.get_pixmap(dpi=args.dpi, colorspace=fitz.csGRAY)
+        g = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
+    else:
+        page = None
+        g = cv2.imread(args.pdf, cv2.IMREAD_GRAYSCALE)
+        if g is None:
+            sys.exit(f"could not read raster image: {args.pdf}")
+        h_pt = g.shape[0] / sc
     H, W = g.shape
     _, bw = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
 
@@ -146,7 +159,7 @@ def main():
     # has no text layer (scans, stroked-glyph plats). Small gaps where a label sat
     # on a line are harmless to tracing (the chain just splits and re-traces).
     nmask = 0
-    if args.mask_text:
+    if args.mask_text and page is not None:
         ox, oy = page.rect.x0, page.rect.y0
         pad = 2
         for wx0, wy0, wx1, wy1, *_ in page.get_text("words"):
@@ -172,10 +185,17 @@ def main():
         sys.exit("no linework found — is this a vector plat?")
 
     boxes.sort(reverse=True)
-    _, px, py, pw, ph = boxes[0]  # largest non-border linework CC = the parcel
-    m = int(0.04 * max(pw, ph))
-    x0, y0 = max(0, px - m), max(0, py - m)
-    x1, y1 = min(W, px + pw + m), min(H, py + ph + m)
+    if args.largest_only:
+        _, px, py, pw, ph = boxes[0]
+        bx0, by0, bx1, by1 = px, py, px + pw, py + ph
+    else:
+        bx0 = min(x for _, x, _, _, _ in boxes)
+        by0 = min(y for _, _, y, _, _ in boxes)
+        bx1 = max(x + w for _, x, _, w, _ in boxes)
+        by1 = max(y + hh for _, _, y, _, hh in boxes)
+    m = int(0.04 * max(bx1 - bx0, by1 - by0))
+    x0, y0 = max(0, bx0 - m), max(0, by0 - m)
+    x1, y1 = min(W, bx1 + m), min(H, by1 + m)
 
     skel = skeletonize(geom[y0:y1, x0:x1] > 0).astype(np.uint8) * 255
 
@@ -185,7 +205,8 @@ def main():
 
     lines, polylines, npoly = [], [], 0
     if args.vectorize == "trace":
-        polys = trace_polylines(skel, args.simplify_eps, args.min_len or line_px * 3)
+        min_len = args.min_len or max(15.0, line_px * 0.75)
+        polys = trace_polylines(skel, args.simplify_eps, min_len)
         npoly = len(polys)
         for poly in polys:
             world = [tf(x, y) for x, y in poly]

@@ -19,30 +19,85 @@ import argparse, json, math, os, re, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def dms(s):
-    """Tolerant bearing -> AZIMUTH degrees (0=N, cw). Requires a degree mark.
-    Handles quadrant bearings (N.88°52'W. -> 271.13) AND raw azimuths (98°15')
-    AND degrees-only (90°). Quadrant is applied when a leading N/S and trailing
-    E/W are present. Returns None if not a bearing."""
+_NS_RE = re.compile(r"(?<![A-Z])(NORTH|SOUTH|N|S)(?![A-Z])")
+_EW_RE = re.compile(r"(?<![A-Z])(EAST|WEST|E|W)(?![A-Z])")
+_DEG_GLYPH_RE = re.compile(r"[°º˚⁰]")
+# Fallback when VLM transcribes a tiny degree circle as ' / ’ / ′ / ^ / d
+# (e.g. "N 04'24'25", "104' 24'25"): requires at least D'M' plus either
+# seconds or a cardinal letter, and valid DMS ranges.
+_FALLBACK_DMS_RE = re.compile(
+    r"^\s*(?P<pre>(?:NORTH|SOUTH|[NS])\.?\s*)?"
+    r"(?P<deg>\d{1,3})\s*['’′^d]\s*"
+    r"(?P<min>\d{1,2})\s*['’′]\s*"
+    r"(?:(?P<sec>\d{1,2}(?:\.\d+)?)\s*[\"”″']?\s*)?"
+    r"(?P<post>.*)$",
+    re.IGNORECASE,
+)
+_FOOT_DIST_RE = re.compile(r"^\s*\d+(?:,\d{3})*\.\d+\s*['′]?\s*$")
+
+
+def _parse_dms(s):
+    """Parse a bearing string into (ang_deg, ns, ew) or None if not a bearing.
+
+    N/S is matched strictly as a whole token before the degree separator; E/W
+    strictly as a whole token after it so words like 'WEST' or 'MEASURED' never
+    falsely match 'E'. Accepts °/º/˚/⁰ and unambiguous apostrophe-DMS strings
+    where a low-res degree circle was read as "'" (e.g. "N 04'24'25").
+    """
     s = str(s)
-    if "°" not in s:
+    m_deg = _DEG_GLYPH_RE.search(s)
+    if m_deg:
+        g = re.findall(r"\d+", s)
+        if not g:
+            return None
+        ang = int(g[0]) + (int(g[1]) / 60 if len(g) > 1 else 0) + \
+            (int(g[2]) / 3600 if len(g) > 2 else 0)
+        pre = s[:m_deg.start()].upper()
+        post = s[m_deg.end():].upper()
+        m_ns = _NS_RE.search(pre)
+        m_ew = _EW_RE.search(post)
+        ns = m_ns.group(1)[0] if m_ns else None
+        ew = m_ew.group(1)[0] if m_ew else None
+        return ang, ns, ew
+
+    m_fb = _FALLBACK_DMS_RE.match(s)
+    if not m_fb:
         return None
-    g = re.findall(r"\d+", s)
-    if not g:
+    deg = int(m_fb.group("deg"))
+    minutes = int(m_fb.group("min"))
+    sec = float(m_fb.group("sec")) if m_fb.group("sec") is not None else None
+    if deg > 360 or minutes >= 60 or (sec is not None and sec >= 60):
         return None
-    ang = int(g[0]) + (int(g[1]) / 60 if len(g) > 1 else 0) + \
-        (int(g[2]) / 3600 if len(g) > 2 else 0)
-    u = s.upper()
-    ns = "N" if u.lstrip(". ").startswith("N") else ("S" if u.lstrip(". ").startswith("S") else None)
-    ew = "E" if "E" in u[1:] else ("W" if "W" in u[1:] else None)
+    pre = (m_fb.group("pre") or "").upper()
+    post = (m_fb.group("post") or "").upper()
+    m_ns = _NS_RE.search(pre)
+    m_ew = _EW_RE.search(post)
+    ns = m_ns.group(1)[0] if m_ns else None
+    ew = m_ew.group(1)[0] if m_ew else None
+    if sec is None and not (ns or ew):
+        return None
+    ang = deg + minutes / 60.0 + ((sec or 0.0) / 3600.0)
+    return ang, ns, ew
+
+
+def dms(s):
+    """Tolerant bearing -> AZIMUTH degrees (0=N, cw). Requires a degree mark
+    (or unambiguous D'M'S apostrophe-DMS). Handles quadrant bearings
+    (N.88°52'W. -> 271.13), raw azimuths (98°15'), and degrees-only (90°).
+    Quadrant is applied when a leading N/S and trailing E/W are present.
+    Returns None if not a bearing."""
+    parsed = _parse_dms(s)
+    if parsed is None:
+        return None
+    ang, ns, ew = parsed
     if ns and ew:  # quadrant bearing -> azimuth
         if ns == "N" and ew == "E":
-            return ang
+            return ang % 360
         if ns == "S" and ew == "E":
-            return 180 - ang
+            return (180 - ang) % 360
         if ns == "S" and ew == "W":
-            return 180 + ang
-        return 360 - ang  # N..W
+            return (180 + ang) % 360
+        return (360 - ang) % 360  # N..W
     return ang  # raw azimuth or degrees-only
 
 
@@ -57,17 +112,10 @@ def dms_cands(s):
     quadrant at all -> the raw azimuth (unchanged). Only ever widens matching
     when a quadrant letter is genuinely absent, so a fully-specified read cannot
     be credited to the wrong quadrant."""
-    s = str(s)
-    if "°" not in s:
+    parsed = _parse_dms(s)
+    if parsed is None:
         return []
-    g = re.findall(r"\d+", s)
-    if not g:
-        return []
-    ang = int(g[0]) + (int(g[1]) / 60 if len(g) > 1 else 0) + \
-        (int(g[2]) / 3600 if len(g) > 2 else 0)
-    u = s.upper()
-    ns = "N" if u.lstrip(". ").startswith("N") else ("S" if u.lstrip(". ").startswith("S") else None)
-    ew = "E" if "E" in u[1:] else ("W" if "W" in u[1:] else None)
+    ang, ns, ew = parsed
     qaz = {("N", "E"): ang, ("S", "E"): 180 - ang,
            ("S", "W"): 180 + ang, ("N", "W"): 360 - ang}
     if ns and ew:                       # fully specified -> single azimuth
@@ -99,7 +147,6 @@ def greedy_cands(truth, read_cands, tol, mod=True):
                     d = min(d % 180, 180 - d % 180)
                 if d <= bd:
                     bd, bi = d, i
-                    break
         if bi is not None:
             used[bi] = True
             hit += 1
@@ -121,8 +168,13 @@ def seglens(lines):
     return [math.hypot(L[2] - L[0], L[3] - L[1]) for L in lines]
 
 
-def segaz(lines):
-    return [math.degrees(math.atan2(L[2] - L[0], L[3] - L[1])) % 180 for L in lines]
+def segaz(lines, y_down=False):
+    """Survey azimuth mod 180 of each [x0, y0, x1, y1, ...] segment.
+    Default expects Y-up (north-up) world coordinates from plat2json.py; pass
+    y_down=True for raw Y-down PDF page coordinates."""
+    sign = -1.0 if y_down else 1.0
+    return [math.degrees(math.atan2(L[2] - L[0], sign * (L[3] - L[1]))) % 180
+            for L in lines]
 
 
 def greedy(reads, truth, tol, mod=False):
@@ -173,18 +225,29 @@ def main():
         return x.get("kind", "") == "bearing" or ("kind" not in x and dms(x["raw"]) is not None)
 
     def is_d(x):
-        return x.get("kind", "") == "distance" or ("kind" not in x and num(x["raw"]) is not None)
+        if x.get("kind", "") == "distance":
+            return True
+        raw = str(x.get("raw", ""))
+        if "kind" not in x and num(raw) is not None:
+            return True
+        # Rescue foot-marked decimal distances (e.g. "140.22'") the VLM
+        # mistagged as "bearing" because of the trailing prime.
+        return (x.get("kind", "") == "bearing" and dms(raw) is None
+                and bool(_FOOT_DIST_RE.match(raw)))
+
     vb = sorted({round(dms(x["raw"]), 5) for x in reads if is_b(x) and dms(x["raw"]) is not None})
     # quadrant-tolerant candidate azimuths per read bearing (for recall vs key)
     vb_cands = [dms_cands(x["raw"]) for x in reads if is_b(x) and dms(x["raw"]) is not None]
     vd = sorted({round(num(x["raw"]), 3) for x in reads if is_d(x) and num(x["raw"]) is not None})
     frag = [x["raw"] for x in reads
-            if (is_b(x) and dms(x["raw"]) is None) or (is_d(x) and num(x["raw"]) is None)]
+            if (is_b(x) and not is_d(x) and dms(x["raw"]) is None)
+            or (is_d(x) and num(x["raw"]) is None)]
     print(f"[{a.slug}] VLM: {len(vb)} complete bearings, {len(vd)} distances, "
           f"{len(frag)} fragments  | plat2json {len(lines)} segments")
 
     # ---- self-check: labels vs geometry (no key needed) ----
-    gaz, gd = segaz(lines), sorted(seglens(lines), reverse=True)
+    y_down = bool(plat.get("y_down")) or plat.get("coords") == "y-down"
+    gaz, gd = segaz(lines, y_down=y_down), sorted(seglens(lines), reverse=True)
     if vd and gd:
         K = min(8, len(vd), len(gd))
         scale = statistics.median(sorted(vd, reverse=True)[k] / gd[k] for k in range(K))
@@ -200,7 +263,8 @@ def main():
         key = json.load(open(a.gt, encoding="utf-8"))
         # key bearings may be quadrant strings ("bearings_dms") or already
         # azimuths ("bearings_az", as ocr_fieldnotes.py emits)
-        gtb = sorted({round(dms(s) or 0, 5) for s in key.get("bearings_dms", []) if dms(s)})
+        gtb = sorted({round(v, 5) for s in key.get("bearings_dms", [])
+                      if (v := dms(s)) is not None})
         if not gtb and key.get("bearings_az"):
             gtb = sorted({round(float(x), 5) for x in key["bearings_az"]})
         gtd = sorted({round(float(d), 3) for d in

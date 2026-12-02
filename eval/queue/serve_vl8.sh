@@ -17,8 +17,8 @@ mkdir -p "$DIR"
 exec "$BIN" \
   -m "$MODEL" --mmproj "$MMPROJ" \
   --host 0.0.0.0 --port 8080 \
-  -ngl 99 -fa on \
+  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 \
   --parallel 1 --cache-ram 0 \
-  -c 4096 \
-  --mtmd-batch-max-tokens 512 --image-max-tokens 1024 \
+  -c 6144 \
+  --mtmd-batch-max-tokens 512 --image-max-tokens 2048 \
   >"$LOG" 2>&1

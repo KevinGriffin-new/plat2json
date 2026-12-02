@@ -139,6 +139,8 @@ def _page_segments(page, min_len, gap=8.0):
         if ri != rj:
             parent[rj] = ri
 
+    max_ka = int(round(90.0 / ANG_BIN))
+    half_period = int(round(180.0 / ANG_BIN))
     binmap = {}
     for i, (x0, y0, x1, y1) in enumerate(raw):
         dx, dy = x1 - x0, y1 - y0
@@ -151,10 +153,21 @@ def _page_segments(page, min_len, gap=8.0):
         ka, kr = int(round(th / ANG_BIN)), int(round(rho / RHO_BIN))
         keys.append((ka, kr))
         for da in (-1, 0, 1):
+            na = ka + da
             for dr in (-1, 0, 1):
-                k = (ka + da, kr + dr)
+                nr = kr + dr
+                k = (na, nr)
                 if k in binmap:
                     union(i, binmap[k])
+                # ±90° seam wrap-around: (th ± 180°, -rho) is the same infinite line
+                if na >= max_ka:
+                    kw = (na - half_period, -nr)
+                    if kw in binmap:
+                        union(i, binmap[kw])
+                elif na <= -max_ka:
+                    kw = (na + half_period, -nr)
+                    if kw in binmap:
+                        union(i, binmap[kw])
         binmap[keys[-1]] = i
     groups = {}
     for i in range(len(raw)):
@@ -248,32 +261,42 @@ def _bind(labels, segs):
 
 def _crop_windows(img, seg_px, band_px, max_w, overlap):
     """Oriented band crops along one segment (page raster, y-down px).
-    Rotation normalized to (-90, 90] so drafting-convention text is upright.
+    Rotation normalized to [-90.5, 89.5) so vertical N-S lines rotate -90 deg
+    (upright under US drafting convention). Pads the ROI onto a white (255)
+    square canvas before warpAffine so near-edge segments stay dead-center.
     Long bands are windowed at max_w with overlap. Returns list of arrays."""
     import cv2
     import numpy as np
     x0, y0, x1, y1 = seg_px
     ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
-    if ang > 90:
+    if ang >= 89.5:
         ang -= 180
-    elif ang <= -90:
+    elif ang < -90.5:
         ang += 180
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     slen = math.hypot(x1 - x0, y1 - y0)
-    w = int(slen + 2 * band_px)
-    h = int(2 * band_px)
-    # rotate a padded ROI (not the whole sheet) around the segment center
+    w = max(1, int(slen + 2 * band_px))
+    h = max(1, int(2 * band_px))
+    # Pad onto a white square canvas centered on (cx, cy) so segments near page
+    # edges remain dead-center in the rotated strip without border clipping.
     r = int(math.hypot(w, h) / 2) + 4
-    rx0, ry0 = max(0, int(cx - r)), max(0, int(cy - r))
-    roi = img[ry0:min(img.shape[0], int(cy + r)), rx0:min(img.shape[1], int(cx + r))]
-    if roi.size == 0:
+    side = 2 * r
+    ix0 = int(math.floor(cx)) - r
+    iy0 = int(math.floor(cy)) - r
+    H, W = img.shape[:2]
+    sx0, sy0 = max(0, ix0), max(0, iy0)
+    sx1, sy1 = min(W, ix0 + side), min(H, iy0 + side)
+    if sx1 <= sx0 or sy1 <= sy0:
         return []
-    M = cv2.getRotationMatrix2D((cx - rx0, cy - ry0), ang, 1.0)
-    rot = cv2.warpAffine(roi, M, (roi.shape[1], roi.shape[0]),
+    canvas = np.full((side, side) + img.shape[2:], 255, dtype=img.dtype)
+    canvas[sy0 - iy0:sy1 - iy0, sx0 - ix0:sx1 - ix0] = img[sy0:sy1, sx0:sx1]
+    ccx, ccy = cx - ix0, cy - iy0
+    M = cv2.getRotationMatrix2D((ccx, ccy), ang, 1.0)
+    rot = cv2.warpAffine(canvas, M, (side, side),
                          flags=cv2.INTER_CUBIC, borderValue=255)
-    bx0 = int(cx - rx0 - w / 2)
-    by0 = int(cy - ry0 - h / 2)
-    band = rot[max(0, by0):by0 + h, max(0, bx0):bx0 + w]
+    bx0 = max(0, int(round(ccx - w / 2)))
+    by0 = max(0, int(round(ccy - h / 2)))
+    band = rot[by0:by0 + h, bx0:bx0 + w]
     if band.size == 0:
         return []
     wins = []
@@ -357,7 +380,9 @@ def stage(a, base):
                 os.path.join(base, "crops", f"seg_{i:04d}_w{wi}.png"))
             n_crops += 1
 
+    h_pt = page.rect.height
     key = {"pdf": os.path.basename(a.pdf), "page": a.page, "dpi": a.dpi,
+           "page_height_pt": round(h_pt, 2),
            "band_px": round(band_px, 1), "glyph_px": round(glyph_px, 1),
            "segments": [[round(v, 2) for v in sg] for sg in segs],
            "labeled_ids": labeled_ids, "control_ids": control_ids,
@@ -367,8 +392,12 @@ def stage(a, base):
         key["crop_mode"] = "edges"
     json.dump(key, open(os.path.join(base, "_assoc_key.json"), "w",
                         encoding="utf-8"), ensure_ascii=False, indent=1)
-    # vector lines -> the standard plan json, so score_run's self-check works
-    json.dump({"lines": [list(sg) for sg in segs], "arcs": [], "circles": [],
+    # vector lines -> the standard plan json (Y-up north-up, matching plat2json.py
+    # and score_run.segaz) so score_run's self-check agrees on diagonal azimuths.
+    lines_yup = [[round(x0, 2), round(h_pt - y0, 2),
+                  round(x1, 2), round(h_pt - y1, 2)]
+                 for x0, y0, x1, y1 in segs]
+    json.dump({"lines": lines_yup, "arcs": [], "circles": [],
                "texts": []},
               open(os.path.join(base, "_plan_plat2json.json"), "w",
                    encoding="utf-8"))

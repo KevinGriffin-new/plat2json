@@ -26,8 +26,8 @@ echo "starting Qwen2.5-VL-7B on :8080  ->  logging to $LOG"
 exec "$BIN" \
   -m "$MODEL" --mmproj "$MMPROJ" \
   --host 0.0.0.0 --port 8080 \
-  -ngl 99 -fa on \
+  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 \
   --parallel 1 --cache-ram 0 \
-  -c 4096 \
+  -c 6144 \
   -lv 1 \
   >"$LOG" 2>&1
