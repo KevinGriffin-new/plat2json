@@ -38,6 +38,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "eval", "score"))
 import score_run  # dms / dms_cands / num - the same matching rules as the eval
+import read_parse  # split bearing+distance reads, drop window-boundary fragments
+
+# needs_human fires when more than this fraction of an assembly's courses carry
+# any flag (partial_course, bearing_residual_*, distance_vs_length_*).  See
+# docs/needs-human-threshold.md for how the value was chosen (dev data only).
+FLAGGED_COURSE_FRACTION_MAX = 0.50
 
 
 def wrap180(a):
@@ -91,20 +97,32 @@ def collect_courses(key, reads, crop_w, crop_ov):
         except ValueError:
             continue
         for it in items:
-            raw = it.get("raw", "")
-            if it.get("kind") == "bearing":
-                az = score_run.dms(raw)
+            # Classify by CONTENT, not the VLM's "kind" tag: a bearing string
+            # often carries the distance ('N37° 35\' 20"E 140.24\''), and a
+            # tagged-"bearing" read may be only a distance (or a fragment).
+            b_raw, d_raw = read_parse.split_bearing_distance(
+                it.get("raw", ""), it.get("kind"))
+            if b_raw:
+                az = score_run.dms(b_raw)
                 if az is not None:
                     per_seg.setdefault(seg, {"b": [], "d": []})["b"].append(
-                        (win * step, raw, az))
-            elif it.get("kind") == "distance":
-                v = score_run.num(raw)
+                        (win * step, b_raw, az))
+            if d_raw:
+                v = score_run.num(d_raw)
                 if v is not None:
                     per_seg.setdefault(seg, {"b": [], "d": []})["d"].append(
-                        (win * step, raw, v))
+                        (win * step, d_raw, v))
     # Deduplicate only within one window stride (adjacent overlapping windows).
     stride_tol = step + 1e-6
     for seg, bd in per_seg.items():
+        # Window boundaries cut labels: drop a read that is a truncated copy of
+        # a more complete read in the same / adjacent window BEFORE dedupe, so
+        # "637" / "62" / "N00°04'" never become candidates next to "637.09'" /
+        # "628.59'" / "N00°04'51\"W".
+        bd["b"] = read_parse.drop_fragments(
+            sorted(bd["b"]), read_parse.bearing_is_fragment, stride_tol)
+        bd["d"] = read_parse.drop_fragments(
+            sorted(bd["d"]), read_parse.distance_is_fragment, stride_tol)
         # Bearings: prefer full-quadrant read over dropped-E/W read when both
         # appear in overlapping windows.
         uniq_b = []
@@ -278,7 +296,23 @@ def assign_courses_to_edges(per_chain, edges, scale, halfwin):
     return per_edge
 
 
-def build_courses(per_edge, edges, nodes, theta, scale, b_tol, d_tol):
+def ew_hints(per_seg):
+    """Sheet-wide hints for reads whose trailing E/W was dropped: a bearing that
+    is read COMPLETE somewhere on the sheet ('N 89°54'51" W') supplies the
+    missing letter for an incomplete copy of the same numbers ('N 89°54'51"'),
+    but only when every complete copy agrees.  Without this the choice between
+    the two candidate quadrants is a coin flip on the sheet rotation estimate
+    for a near-axis line."""
+    seen = {}
+    for bd in per_seg.values():
+        for _, raw, _ in bd["b"]:
+            p = read_parse.bearing_parts(raw)
+            if p and p[0] and p[4]:
+                seen.setdefault(p[:4], set()).add(p[4])
+    return {k: next(iter(v)) for k, v in seen.items() if len(v) == 1}
+
+
+def build_courses(per_edge, edges, nodes, theta, scale, b_tol, d_tol, hints=None):
     """Edge-bound course dicts: resolve travel direction (and any dropped
     trailing E/W via dms_cands) from the bearing against the EDGE axis + theta;
     flag residual outliers. `seg` indexes plan lines (= planarized edges),
@@ -297,7 +331,11 @@ def build_courses(per_edge, edges, nodes, theta, scale, b_tol, d_tol):
                 _, raw, az = b
                 c["bearing"] = raw
                 fwd = math.degrees(math.atan2(bx - ax, -(by - ay))) % 360
-                az_cands = score_run.dms_cands(raw) or [az]
+                eff = raw
+                p = read_parse.bearing_parts(raw)
+                if hints and p and p[0] and not p[4] and p[:4] in hints:
+                    eff = raw.rstrip() + hints[p[:4]]     # dropped E/W, known elsewhere
+                az_cands = score_run.dms_cands(eff) or [az]
                 cands = [
                     (abs(wrap360(cand_az - ((fwd + (0 if s == 1 else 180) + theta) % 360))),
                      s, cand_az)
@@ -547,6 +585,37 @@ def close_faces(faces, edges, nodes, courses):
     return rings, n_full
 
 
+def needs_human_reasons(n_courses, n_flagged, n_faces, faces_full, bad_rings,
+                        bad_links, n_inliers, n_bearings,
+                        flagged_max=FLAGGED_COURSE_FRACTION_MAX):
+    """Why (if at all) a human must check this assembly.  An empty list means
+    every face closed within tolerance and the reads were mostly clean.
+
+    Fires on ANY of: no courses read; no closed face found; any face not fully
+    coursed (so its traverse cannot close); a ring / link beyond tolerance; a
+    poor sheet-rotation fit; or a flagged-course fraction above
+    ``flagged_max``.  The closure test alone was not enough: a sheet with zero
+    closed rings and 53/54 flagged courses reported needs_human=False because
+    nothing was *measured* to misclose."""
+    reasons = []
+    if n_courses == 0:
+        reasons.append("no_courses_read")
+    if n_faces == 0:
+        reasons.append("no_faces_found")
+    elif faces_full < n_faces:
+        reasons.append(f"faces_not_fully_coursed:{faces_full}/{n_faces}")
+    if bad_rings:
+        reasons.append(f"rings_beyond_tolerance:{bad_rings}")
+    if bad_links:
+        reasons.append(f"links_beyond_tolerance:{bad_links}")
+    if n_bearings > 0 and n_inliers / n_bearings < 0.7:
+        reasons.append(f"rotation_inliers_low:{n_inliers}/{n_bearings}")
+    if n_courses and n_flagged / n_courses > flagged_max:
+        reasons.append(
+            f"flagged_courses:{n_flagged}/{n_courses}>{flagged_max:.0%}")
+    return reasons
+
+
 def validate_links(links, edges, nodes, courses, theta):
     """Forward-compute optional paths between independently known controls.
 
@@ -694,7 +763,7 @@ def main():
         per_edge = assign_courses_to_edges(per_seg, edges, scale, halfwin)
     faces = extract_faces(nodes, edges)
     courses = build_courses(per_edge, edges, nodes, theta, scale,
-                            a.bearing_tol, a.dist_tol)
+                            a.bearing_tol, a.dist_tol, hints=ew_hints(per_seg))
     rings, faces_full = close_faces(faces, edges, nodes, courses)
     link_reports = validate_links(links, edges, nodes, courses, theta)
     # Emit plan lines in north-up world units (matching plat2json.py, plan2dxf.py,
@@ -713,6 +782,10 @@ def main():
                  and (r["misclosure"] / max(r["perimeter"], 1e-9)) > 1e-4]
     bad_links = [r for r in link_reports
                  if r["status"] == "evaluated" and r["beyond_tolerance"]]
+
+    reasons = needs_human_reasons(
+        len(courses), len(flagged), len(faces), faces_full, len(bad_rings),
+        len(bad_links), n_in, n_b)
 
     plan = {
         "schema": "plan2/assoc-v1",
@@ -749,8 +822,10 @@ def main():
             "links_evaluated": sum(r["status"] == "evaluated" for r in link_reports),
             "links_not_evaluable": sum(r["status"] == "not_evaluable" for r in link_reports),
             "links_beyond_tolerance": len(bad_links),
-            "needs_human": bool(bad_rings or bad_links)
-            or (n_b > 0 and n_in / n_b < 0.7),
+            "flagged_course_fraction": round(len(flagged) / len(courses), 3)
+                                       if courses else None,
+            "needs_human_reasons": reasons,
+            "needs_human": bool(reasons),
         },
     }
     out = a.out or a.reads.replace("_assoc_reads", "_plan_assoc")\
@@ -775,7 +850,8 @@ def main():
                   f"{a.unit}, misclosure {link['misclosure']} -> {link['precision']}")
         else:
             print(f"    link {link['id']}: not evaluable ({link['reason']})")
-    print(f"  needs_human: {r['needs_human']}")
+    print(f"  needs_human: {r['needs_human']}"
+          + (f"  ({', '.join(r['needs_human_reasons'])})" if r["needs_human_reasons"] else ""))
 
 
 if __name__ == "__main__":
