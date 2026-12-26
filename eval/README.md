@@ -26,12 +26,14 @@ other scorers still read the `_sources/` layout.
 ## Headline finding (`results/RESULTS.md`)
 A synthetic degradation sweep suggested "reading cliffs at ~7–8 px glyph
 height." Three genuine-scan tests (1892–2025, public domain) **revise that**:
-reading degrades *gracefully* with resolution alone — high-entropy bearings hold
-~90% down to 7 px — and the cliff appears only under combined image-quality loss
-(blur/noise/compression), which is also where the fail-safe weakens. The
-operative variables are glyph **SNR/sharpness** and **crop-to-content**
-presentation, not DPI. A high-entropy 1892 mineral-survey read is validated for
-free by the claim's own geometry (`56°09' + 33°51' = 90°00'`, no answer key).
+reading degrades *steadily* with resolution alone — on the real-scan sweep,
+bearing recall stays at 90% or better down to the 7 px level (`L_07`) and is
+80% one level further — and no cliff appears once image-quality loss
+(blur/noise/compression) is added either. That loss makes the decline steeper
+and is where more readings are wrong. The operative variables are glyph
+**SNR/sharpness** and **crop-to-content** presentation, not DPI. A
+high-entropy 1892 mineral-survey read is validated for free by the claim's own
+geometry (`56°09' + 33°51' = 90°00'`, no answer key).
 
 ## Layout
 ```

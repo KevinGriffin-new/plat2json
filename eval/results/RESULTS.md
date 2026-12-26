@@ -26,9 +26,9 @@ noise + JPEG + skew + uneven lighting), blind-reading vs that golden:
 | knee | ~7 | 21% | 14% | 71–77% |
 | severe | ~6 | 0% | 0% | — |
 
-Read literally this says "a cliff at ~7–8 px." The real-scan tests below show
-that reading is **misattributed** — the cliff is driven by the bundled
-*quality* degradations, not the pixel count.
+Read literally this says "a cliff at ~7–8 px." The real-scan tests below do not
+reproduce a cliff: reading falls steadily as resolution drops, and faster once
+scan degradations are added (R-CLIFF).
 
 ---
 
@@ -280,9 +280,9 @@ mis-read as distances, page-selection risk) and are the scoped next reader work.
 
 ## Net
 Three independent real-scan points revise the synthetic "cliff at 7–8 px" to:
-**reading degrades gracefully with resolution; the cliff appears only under
-combined image-quality loss, and that corner is also where the fail-safe
-weakens.** The operative deployment variables are glyph SNR/sharpness and
+**reading degrades steadily with resolution, with no cliff; blur, noise and
+compression make the decline steeper, and there more readings are wrong.**
+The operative deployment variables are glyph SNR/sharpness and
 crop-to-content presentation, with a confidence gate for the low-DPI∩low-SNR
 corner. What plat2json's *geometry* recovers is scored separately (`score.py`);
 this file is the *reading* (label) reliability envelope.
