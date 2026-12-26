@@ -1,0 +1,14 @@
+# Dependencies of the test suite only (what `python -m pytest` imports at the
+# repo root). Deliberately excludes the heavy OCR experiments in
+# requirements.txt (easyocr pulls in PyTorch) and pytesseract.
+#
+# Used by .github/workflows/tests.yml; locally:
+#     pip install -r requirements-test.txt
+#     python -m pytest
+pytest>=8
+PyMuPDF>=1.24
+numpy>=1.26
+opencv-python>=4.9
+scikit-image>=0.22
+Pillow>=10
+ezdxf>=1.0
