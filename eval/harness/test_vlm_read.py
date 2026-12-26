@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Unit tests for eval/harness/vlm_read.py (Wave 1: schema, salvage, autocontrast,
 retry; resumable reads)."""
+import argparse
 import base64
 import contextlib
 import io
@@ -289,6 +290,20 @@ class RetryTests(unittest.TestCase):
 class ReadAllTests(unittest.TestCase):
     """Tile results are saved as they arrive and reused by the next run."""
 
+    def test_saved_results_depend_on_the_server_address(self):
+        def args(url):
+            return argparse.Namespace(url=url, model="qwen2.5-vl", max_side=896, temp=0.0,
+                                      max_tokens=1536, repeat_penalty=1.08,
+                                      presence_penalty=0.0, autocontrast=False)
+
+        same = "http://192.168.50.219:8080"
+        one = vlm_read.read_settings(args(same), "read {tile}")
+        self.assertEqual(one, vlm_read.read_settings(args(same + "/"), "read {tile}"))
+        for other in (args("http://192.168.50.219:8091"),          # another model, same name
+                      argparse.Namespace(**{**vars(args(same)), "model": "qwen2.5-vl-32b"})):
+            self.assertNotEqual(one, vlm_read.read_settings(other, "read {tile}"))
+        self.assertNotEqual(one, vlm_read.read_settings(args(same), "read the {tile}"))
+
     def setUp(self):
         self._td = tempfile.TemporaryDirectory()
         self.addCleanup(self._td.cleanup)
@@ -422,9 +437,9 @@ class MainTests(unittest.TestCase):
                 return _reply("[]")
             return _reply('[{"raw":"1.00","kind":"distance"}]')
 
-        def run():
+        def run(*extra):
             with mock.patch.object(vlm_read, "HERE", td.name), \
-                    mock.patch.object(sys, "argv", ["vlm_read.py", "sheet"]), \
+                    mock.patch.object(sys, "argv", ["vlm_read.py", "sheet", *extra]), \
                     mock.patch.object(vlm_read, "_post_chat", side_effect=fake_post), \
                     contextlib.redirect_stdout(io.StringIO()), \
                     contextlib.redirect_stderr(io.StringIO()):
@@ -463,6 +478,14 @@ class MainTests(unittest.TestCase):
 
         run()                                                # nothing left to read
         self.assertEqual(len(sent), 2)
+
+    def test_a_rerun_against_another_server_reads_every_tile_again(self):
+        base, sent, state, run = self._stage()
+        state["fail"] = False
+        run()
+        self.assertEqual(len(sent), 2)
+        run("--url", "http://192.168.50.219:8091")      # another model under the same name
+        self.assertEqual(len(sent), 4)                 # nothing read by the first server is reused
 
 
 if __name__ == "__main__":

@@ -17,8 +17,8 @@ a failed or interrupted run costs only the tiles that were not read. A dropped
 connection, a timeout, or a busy server is tried twice more before a tile counts
 as failed. The combined reads file is rewritten only when every tile succeeded,
 so a partial run never replaces a complete one. Saved results are reused only
-while the tile files and the read settings (prompt, model, image size) are the
-same; change either and the sheet is read again from the start.
+while the tile files and the read settings (server, prompt, model, image size)
+are the same; change either and the sheet is read again from the start.
 
     # 1. stage tiles (existing step)
     python harness/prep_plan.py <plan.pdf|.png> <slug>
@@ -281,9 +281,10 @@ def read_tile(path, prompt_tmpl, url, model, max_side, temp, timeout, *,
 
 def read_settings(args, prompt_tmpl):
     """What a saved tile result depends on. Results are reused only while this
-    is unchanged, so a different prompt, model or image size never mixes reads
-    from two instruments on one sheet."""
+    is unchanged, so a different prompt, model, server or image size never mixes
+    reads from two instruments on one sheet."""
     return {
+        "url": args.url.rstrip("/"),
         "prompt_sha1": hashlib.sha1(prompt_tmpl.encode("utf-8")).hexdigest(),
         "model": args.model,
         "max_side": args.max_side,
