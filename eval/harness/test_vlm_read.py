@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Unit tests for eval/harness/vlm_read.py (Wave 1: schema, salvage, autocontrast, retry)."""
+"""Unit tests for eval/harness/vlm_read.py (Wave 1: schema, salvage, autocontrast,
+retry; resumable reads)."""
 import base64
 import contextlib
 import io
+import json
 import os
 import sys
 import tempfile
+import threading
 import unittest
 import urllib.error
 from unittest import mock
@@ -17,6 +20,11 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 import vlm_read  # noqa: E402
+
+
+def _reply(content):
+    """A llama-server chat completion carrying `content`."""
+    return {"choices": [{"finish_reason": "stop", "message": {"content": content}}]}
 
 
 class ExtractArrayTests(unittest.TestCase):
@@ -190,6 +198,271 @@ class ReadTileTests(unittest.TestCase):
         self.assertEqual(items, [{"raw": "50.00", "kind": "distance"}])
         self.assertIn("finish='length'", err.getvalue())
         self.assertIn("salvaged=True", err.getvalue())
+
+
+class RetryTests(unittest.TestCase):
+    """A dropped connection, a timeout or a busy server gets more attempts;
+    a refused connection or a rejected request does not."""
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory()
+        self.addCleanup(self._td.cleanup)
+        self.tile = os.path.join(self._td.name, "tile_00.png")
+        Image.new("RGB", (32, 32), (240, 240, 240)).save(self.tile)
+
+    def _read(self, outcomes):
+        """Answer the server with `outcomes` in order (an exception to raise, or
+        a reply to return), recording every call. Returns (calls, items or None,
+        stderr text, the RuntimeError raised or None)."""
+        calls = []
+        answers = iter(outcomes)
+
+        def fake_post(url, payload, timeout):
+            calls.append(dict(payload))
+            answer = next(answers)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer
+
+        failure = None
+        err = io.StringIO()
+        with mock.patch.object(vlm_read, "_post_chat", side_effect=fake_post), \
+                contextlib.redirect_stderr(err):
+            try:
+                items = vlm_read.read_tile(
+                    self.tile, "read {tile}", "http://127.0.0.1:8080",
+                    "qwen2.5-vl", 896, 0.0, 180, retries=2, backoff=0,
+                )[1]
+            except RuntimeError as e:
+                items, failure = None, e
+        return calls, items, err.getvalue(), failure
+
+    def test_dropped_connection_and_timeouts_are_retried(self):
+        reply = _reply('[{"raw":"100.50","kind":"distance"}]')
+        dropped = ConnectionResetError("reset by peer")
+        for trouble in (dropped, TimeoutError("timed out"),
+                        urllib.error.URLError(TimeoutError("timed out"))):
+            with self.subTest(error=type(trouble).__name__):
+                calls, items, err, failure = self._read([trouble, reply])
+                self.assertIsNone(failure)
+                self.assertEqual(items, [{"raw": "100.50", "kind": "distance"}])
+                self.assertEqual(len(calls), 2)
+                self.assertIn("retrying (1/2)", err)
+
+    def test_busy_server_statuses_are_retried(self):
+        reply = _reply('[{"raw":"100.50","kind":"distance"}]')
+        for code in (429, 502, 503, 504):
+            with self.subTest(code=code):
+                busy = urllib.error.HTTPError(
+                    "http://127.0.0.1:8080", code, "busy", {}, io.BytesIO(b"server busy"))
+                calls, items, err, failure = self._read([busy, reply])
+                self.assertIsNone(failure)
+                self.assertEqual(items, [{"raw": "100.50", "kind": "distance"}])
+                self.assertEqual(len(calls), 2)
+                self.assertIn(f"HTTP {code}; retrying (1/2)", err)
+
+    def test_gives_up_after_the_configured_retries(self):
+        dropped = ConnectionResetError("reset by peer")
+        calls, items, err, failure = self._read([dropped, dropped, dropped])
+        self.assertIsNotNone(failure)
+        self.assertIsNone(items)
+        self.assertEqual(len(calls), 3)
+        self.assertIn("retrying (2/2)", err)
+        self.assertIn("ConnectionResetError", str(failure))
+
+    def test_refused_connection_is_not_retried(self):
+        refused = urllib.error.URLError(ConnectionRefusedError(61, "Connection refused"))
+        calls, items, err, failure = self._read([refused])
+        self.assertEqual(len(calls), 1)
+        self.assertIsNone(items)
+        self.assertIn("Connection refused", str(failure))
+        self.assertNotIn("retrying", err)
+
+    def test_rejected_request_is_not_retried(self):
+        missing = urllib.error.HTTPError(
+            "http://127.0.0.1:8080", 404, "not found", {}, io.BytesIO(b"no route"))
+        calls, items, err, failure = self._read([missing])
+        self.assertEqual(len(calls), 1)
+        self.assertIn("HTTP 404", str(failure))
+
+
+class ReadAllTests(unittest.TestCase):
+    """Tile results are saved as they arrive and reused by the next run."""
+
+    def setUp(self):
+        self._td = tempfile.TemporaryDirectory()
+        self.addCleanup(self._td.cleanup)
+        self.tiles = []
+        for i in range(3):
+            path = os.path.join(self._td.name, f"tile_r0c{i}.png")
+            Image.new("RGB", (40 + i, 32), (200, 200, 200)).save(path)
+            self.tiles.append(path)
+        self.ckpt = os.path.join(self._td.name, "reads_by_tile.json")
+        self.settings = {"model": "qwen2.5-vl", "max_side": 896}
+
+    def _saved(self):
+        with open(self.ckpt, encoding="utf-8") as fh:
+            return json.load(fh)["tiles"]
+
+    def _names(self, tile):
+        return [{"raw": os.path.basename(tile), "kind": "distance"}]
+
+    def test_failed_tile_is_read_again_and_finished_tiles_are_not(self):
+        def flaky(tile):
+            if tile == self.tiles[1]:
+                raise RuntimeError("server hiccup")
+            return self._names(tile)
+
+        results, failed, attempted = vlm_read.read_all(
+            self.tiles, flaky, self.ckpt, self.settings, workers=1, every=1)
+        self.assertEqual((attempted, list(failed)), (3, ["tile_r0c1.png"]))
+        self.assertEqual(sorted(results), ["tile_r0c0.png", "tile_r0c2.png"])
+        self.assertEqual(sorted(self._saved()), sorted(results))
+
+        sent = []
+
+        def fine(tile):
+            sent.append(tile)
+            return [{"raw": "1.00", "kind": "distance"}]
+
+        results, failed, attempted = vlm_read.read_all(
+            self.tiles, fine, self.ckpt, self.settings, workers=1)
+        self.assertEqual((attempted, sent, failed), (1, [self.tiles[1]], {}))
+        union = vlm_read.union_in_order(results, self.tiles)
+        self.assertEqual([x["raw"] for x in union],
+                         ["tile_r0c0.png", "1.00", "tile_r0c2.png"])
+
+    def test_interrupted_run_keeps_finished_tiles_and_drops_the_rest(self):
+        started, release = threading.Event(), threading.Event()
+
+        def worker(tile):
+            if tile != self.tiles[0]:
+                started.set()
+                release.wait(5)        # in flight until the test lets it finish
+            return self._names(tile)
+
+        def progress(name, items, error, done, total):
+            if done == 1:              # Ctrl+C while the next tile is being read
+                started.wait(5)
+                threading.Timer(0.2, release.set).start()
+                raise KeyboardInterrupt
+
+        with self.assertRaises(KeyboardInterrupt):
+            vlm_read.read_all(self.tiles, worker, self.ckpt, self.settings,
+                              workers=1, progress=progress)
+        # the first tile and the one in flight are kept; the queued one is not
+        self.assertEqual(sorted(self._saved()), ["tile_r0c0.png", "tile_r0c1.png"])
+
+        sent = []
+
+        def remaining(tile):
+            sent.append(tile)
+            return self._names(tile)
+
+        results, failed, attempted = vlm_read.read_all(
+            self.tiles, remaining, self.ckpt, self.settings, workers=1)
+        self.assertEqual((attempted, sent), (1, [self.tiles[2]]))
+        self.assertEqual(len(vlm_read.union_in_order(results, self.tiles)), 3)
+
+    def test_results_are_reused_only_for_the_same_tiles_and_settings(self):
+        sent = []
+
+        def worker(tile):
+            sent.append(tile)
+            return [{"raw": "2.00", "kind": "distance"}]
+
+        vlm_read.read_all(self.tiles, worker, self.ckpt, self.settings, workers=1)
+        self.assertEqual(len(sent), 3)
+
+        # same tiles, same settings: nothing is sent
+        _, _, attempted = vlm_read.read_all(self.tiles, worker, self.ckpt,
+                                            self.settings, workers=1)
+        self.assertEqual(attempted, 0)
+
+        # other read settings: every tile is read again
+        _, _, attempted = vlm_read.read_all(self.tiles, worker, self.ckpt,
+                                            {**self.settings, "max_side": 512},
+                                            workers=1)
+        self.assertEqual(attempted, 3)
+
+        # a re-staged tile: only that one is read again
+        del sent[:]
+        Image.new("RGB", (300, 300), (10, 10, 10)).save(self.tiles[2])
+        _, _, attempted = vlm_read.read_all(
+            self.tiles, worker, self.ckpt, {**self.settings, "max_side": 512},
+            workers=1)
+        self.assertEqual((attempted, sent), (1, [self.tiles[2]]))
+
+
+class MainTests(unittest.TestCase):
+    def _stage(self):
+        """A staged sheet directory with two tiles, and a fake server that
+        refuses the connection for the second tile while `state["fail"]` is set."""
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        base = os.path.join(td.name, "_sources", "sheet")
+        os.makedirs(base)
+        tiles = []
+        for i in range(2):
+            path = os.path.join(base, f"tile_r0c{i}.png")
+            Image.new("RGB", (32, 32), (200, 200, 200)).save(path)
+            tiles.append(path)
+        with open(os.path.join(base, "_readplan.json"), "w", encoding="utf-8") as fh:
+            json.dump({"tiles": tiles, "read_prompt_template": "read {tile}"}, fh)
+        sent = []
+        state = {"fail": True}
+
+        def fake_post(url, payload, timeout):
+            prompt = payload["messages"][0]["content"][0]["text"]
+            sent.append(prompt)
+            if "tile_r0c1" in prompt:
+                if state["fail"]:
+                    raise urllib.error.URLError(
+                        ConnectionRefusedError(61, "Connection refused"))
+                return _reply("[]")
+            return _reply('[{"raw":"1.00","kind":"distance"}]')
+
+        def run():
+            with mock.patch.object(vlm_read, "HERE", td.name), \
+                    mock.patch.object(sys, "argv", ["vlm_read.py", "sheet"]), \
+                    mock.patch.object(vlm_read, "_post_chat", side_effect=fake_post), \
+                    contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                return vlm_read.main()
+
+        return base, sent, state, run
+
+    def test_failed_run_keeps_the_reads_file_and_a_rerun_reads_only_the_failed_tile(self):
+        base, sent, state, run = self._stage()
+        reads_path = os.path.join(base, "_vlm_reads.json")
+        earlier = [{"raw": "9.99", "kind": "distance"}]
+        with open(reads_path, "w", encoding="utf-8") as fh:
+            json.dump(earlier, fh)
+
+        with self.assertRaises(SystemExit) as stopped:
+            run()
+        self.assertEqual(stopped.exception.code, 1)
+        with open(reads_path, encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh), earlier)       # not replaced by a partial read
+        with open(os.path.join(base, "_vlm_reads_by_tile.json"), encoding="utf-8") as fh:
+            self.assertEqual(list(json.load(fh)["tiles"]), ["tile_r0c0.png"])
+        self.assertEqual(len(sent), 2)
+
+        state["fail"] = False
+        run()
+        self.assertEqual(len(sent), 3)                     # only the failed tile was sent again
+        with open(reads_path, encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh), [{"raw": "1.00", "kind": "distance"}])
+
+    def test_complete_run_exits_normally_and_writes_the_reads_file(self):
+        base, sent, state, run = self._stage()
+        state["fail"] = False
+        self.assertIsNone(run())
+        with open(os.path.join(base, "_vlm_reads.json"), encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh), [{"raw": "1.00", "kind": "distance"}])
+
+        run()                                                # nothing left to read
+        self.assertEqual(len(sent), 2)
 
 
 if __name__ == "__main__":
