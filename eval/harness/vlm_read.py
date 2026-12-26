@@ -11,9 +11,18 @@ the OpenAI-compatible /v1/chat/completions endpoint, and writes the UNION of the
 per-tile JSON arrays to _sources/<slug>/_vlm_reads.json - the exact file
 score_run.py consumes. Nothing else in the repo changes.
 
+Resumable: each tile's result is saved to _sources/<slug>/_vlm_reads_by_tile.json
+as it finishes, and a re-run reads only the tiles that have no saved result, so
+a failed or interrupted run costs only the tiles that were not read. A dropped
+connection, a timeout, or a busy server is tried twice more before a tile counts
+as failed. The combined reads file is rewritten only when every tile succeeded,
+so a partial run never replaces a complete one. Saved results are reused only
+while the tile files and the read settings (server, prompt, model, image size)
+are the same; change either and the sheet is read again from the start.
+
     # 1. stage tiles (existing step)
     python harness/prep_plan.py <plan.pdf|.png> <slug>
-    # 2. blind read on the local VLM (this script)
+    # 2. blind read on the local VLM (this script); re-run to resume
     python harness/vlm_read.py <slug> --url http://127.0.0.1:8080
     # 3. score (existing step)
     python score/score_run.py <slug>
@@ -24,15 +33,28 @@ BLIND - it is never given any answer key - so the recall numbers stay honest.
 import argparse
 import base64
 import concurrent.futures as cf
+import hashlib
+import http.client
 import io
 import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+# HTTP statuses that mean "busy or unavailable, try again" rather than a
+# request the server will always reject.
+RETRY_HTTP = frozenset({429, 500, 502, 503, 504})
+# Socket-level failures raised (possibly wrapped in URLError) by urlopen.
+NET_ERRORS = (urllib.error.URLError, TimeoutError, ConnectionError,
+              http.client.HTTPException)
+DEFAULT_RETRIES = 2
+DEFAULT_BACKOFF = 1.0
+CHECKPOINT_EVERY = 25
 
 
 def load_readplan(slug):
@@ -170,9 +192,23 @@ def _post_chat(url, payload, timeout):
         return json.load(r)
 
 
+def _is_transient(err):
+    """True for a failure worth another attempt: a connection that dropped or
+    timed out, or a server that answered busy/unavailable. A refused connection
+    (the server is not running) and other HTTP errors are not."""
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in RETRY_HTTP
+    if isinstance(err, urllib.error.URLError):
+        err = err.reason                       # urlopen wraps the socket error
+    if isinstance(err, ConnectionRefusedError):
+        return False
+    return isinstance(err, (TimeoutError, ConnectionError, http.client.HTTPException))
+
+
 def read_tile(path, prompt_tmpl, url, model, max_side, temp, timeout, *,
               max_tokens=1536, repeat_penalty=1.08, presence_penalty=0.0,
-              autocontrast=False, use_schema=True):
+              autocontrast=False, use_schema=True,
+              retries=DEFAULT_RETRIES, backoff=DEFAULT_BACKOFF):
     prompt = prompt_tmpl.replace("{tile}", os.path.basename(path))
     b64 = encode_tile(path, max_side, autocontrast=autocontrast)
     payload = {
@@ -189,25 +225,43 @@ def read_tile(path, prompt_tmpl, url, model, max_side, temp, timeout, *,
     }
     if use_schema:
         payload["response_format"] = RESPONSE_SCHEMA
-    try:
-        out = _post_chat(url, payload, timeout)
-    except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")[:300].replace("\n", " ")
-        if use_schema and e.code in (400, 500):
-            sys.stderr.write(
-                f"  WARN {os.path.basename(path)} HTTP {e.code} with "
-                f"response_format ({detail}); retrying without schema\n"
-            )
-            payload.pop("response_format", None)
-            try:
-                out = _post_chat(url, payload, timeout)
-            except urllib.error.HTTPError as e2:
-                detail2 = e2.read().decode("utf-8", "replace")[:300].replace("\n", " ")
-                raise RuntimeError(f"HTTP {e2.code}: {detail2}") from None
-        else:
-            # surface the server's actual reason (e.g. "model has no vision encoder",
-            # CUDA OOM) instead of a bare "500 Internal Server Error"
-            raise RuntimeError(f"HTTP {e.code}: {detail}") from None
+    attempt = 0
+    while True:
+        try:
+            out = _post_chat(url, payload, timeout)
+            break
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:300].replace("\n", " ")
+            if use_schema and e.code in (400, 500) and "response_format" in payload:
+                # a server that rejects response_format says so on the first
+                # attempt; the same request without it is what works
+                sys.stderr.write(
+                    f"  WARN {os.path.basename(path)} HTTP {e.code} with "
+                    f"response_format ({detail}); retrying without schema\n"
+                )
+                payload.pop("response_format", None)
+                try:
+                    out = _post_chat(url, payload, timeout)
+                    break
+                except urllib.error.HTTPError as e2:
+                    e = e2
+                    detail = e2.read().decode("utf-8", "replace")[:300].replace("\n", " ")
+            err, reason = e, f"HTTP {e.code}"
+        except NET_ERRORS as e:
+            detail = None
+            err, reason = e, type(e).__name__
+        if attempt >= retries or not _is_transient(err):
+            # surface the server's actual reason (e.g. "model has no vision
+            # encoder", CUDA OOM) instead of a bare "500 Internal Server Error"
+            raise RuntimeError(f"HTTP {err.code}: {detail}" if detail is not None
+                              else f"{type(err).__name__}: {err}") from None
+        sys.stderr.write(
+            f"  WARN {os.path.basename(path)} {reason}; "
+            f"retrying ({attempt + 1}/{retries})\n"
+        )
+        if backoff:
+            time.sleep(backoff * 2 ** attempt)
+        attempt += 1
     choice = out["choices"][0]
     finish_reason = choice.get("finish_reason")
     txt = choice["message"]["content"] or ""
@@ -223,6 +277,130 @@ def read_tile(path, prompt_tmpl, url, model, max_side, temp, timeout, *,
             f"salvaged={salvaged} items={len(clean)}\n"
         )
     return path, clean
+
+
+def read_settings(args, prompt_tmpl):
+    """What a saved tile result depends on. Results are reused only while this
+    is unchanged, so a different prompt, model, server or image size never mixes
+    reads from two instruments on one sheet."""
+    return {
+        "url": args.url.rstrip("/"),
+        "prompt_sha1": hashlib.sha1(prompt_tmpl.encode("utf-8")).hexdigest(),
+        "model": args.model,
+        "max_side": args.max_side,
+        "temp": args.temp,
+        "max_tokens": args.max_tokens,
+        "repeat_penalty": args.repeat_penalty,
+        "presence_penalty": args.presence_penalty,
+        "autocontrast": bool(args.autocontrast),
+    }
+
+
+def load_checkpoint(path, sizes, settings):
+    """Per-tile results saved by earlier runs, as {tile basename: items}.
+
+    A saved result counts only for the same tile file (same size) and the same
+    read settings; anything else was read from a different image or with a
+    different instrument and is left for a fresh read."""
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            saved = json.load(fh)
+    except (OSError, ValueError) as e:
+        sys.stderr.write(f"  WARN ignoring unreadable {os.path.basename(path)}: "
+                         f"{type(e).__name__}\n")
+        return {}
+    tiles = saved.get("tiles") if isinstance(saved, dict) else None
+    if not isinstance(tiles, dict) or saved.get("settings") != settings:
+        return {}
+    usable = {}
+    for name, entry in tiles.items():
+        if (isinstance(entry, dict) and isinstance(entry.get("items"), list)
+                and entry.get("size") is not None and entry["size"] == sizes.get(name)):
+            usable[name] = entry
+    return usable
+
+
+def save_checkpoint(path, results, settings):
+    """Write the per-tile results through a temp file, so an interrupted write
+    never leaves a half-written checkpoint."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"version": 1, "settings": settings, "tiles": results}, fh,
+                  ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def union_in_order(results, tiles):
+    """The flat reads list score_run.py consumes, in tile order (not completion
+    order), so the same tiles always give the same file."""
+    return [item for t in tiles for item in results[os.path.basename(t)]["items"]]
+
+
+def read_all(tiles, worker, checkpoint_path, settings, workers=1,
+             every=CHECKPOINT_EVERY, progress=None):
+    """Call worker(tile) for every tile without a saved result, saving as
+    results arrive (every `every` tiles, and at the end even when tiles fail or
+    the run is interrupted), so the next run reads only what is missing.
+
+    `progress(name, items_or_None, error, done, total)` is called for each tile
+    attempted this run. Returns (results, failed, attempted): results maps tile
+    basename -> {"size", "items"}; failed maps tile basename -> error text.
+    """
+    sizes = {}
+    for t in tiles:
+        try:
+            sizes[os.path.basename(t)] = os.path.getsize(t)
+        except OSError:
+            sizes[os.path.basename(t)] = None
+    results = load_checkpoint(checkpoint_path, sizes, settings)
+    todo = [t for t in tiles if os.path.basename(t) not in results]
+    failed = {}
+    since_save = 0
+    done = 0
+    futs = {}
+    interrupted = False
+
+    def flush():
+        nonlocal since_save
+        save_checkpoint(checkpoint_path, results, settings)
+        since_save = 0
+
+    try:
+        with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+            for t in todo:
+                futs[ex.submit(worker, t)] = t
+            try:
+                for fut in cf.as_completed(futs):
+                    name = os.path.basename(futs[fut])
+                    items, error = None, None
+                    try:
+                        items = fut.result()
+                        results[name] = {"size": sizes[name], "items": items}
+                    except Exception as e:  # noqa: BLE001
+                        error = failed[name] = f"{type(e).__name__}: {e}"
+                    done += 1
+                    since_save += 1
+                    if since_save >= every:
+                        flush()
+                    if progress:
+                        progress(name, items, error, done, len(todo))
+            except KeyboardInterrupt:
+                interrupted = True
+                for fut in futs:      # tiles not started yet are dropped; the
+                    fut.cancel()      # with-block waits for tiles in flight
+    finally:
+        if todo:
+            for fut, t in futs.items():   # keep what a tile in flight returned
+                if (fut.done() and not fut.cancelled() and fut.exception() is None
+                        and os.path.basename(t) not in results):
+                    results[os.path.basename(t)] = {"size": sizes[os.path.basename(t)],
+                                                    "items": fut.result()}
+            flush()
+    if interrupted:
+        raise KeyboardInterrupt
+    return results, failed, len(todo)
 
 
 def main():
@@ -249,6 +427,9 @@ def main():
     ap.add_argument("--autocontrast", action="store_true",
                     help="apply PIL ImageOps.autocontrast(cutoff=1) for faded scans")
     ap.add_argument("--timeout", type=int, default=180)
+    ap.add_argument("--retries", type=int, default=DEFAULT_RETRIES,
+                    help="extra attempts per tile after a dropped connection, a "
+                         "timeout, or a busy server (default %(default)s)")
     ap.add_argument("--limit", type=int, default=0,
                     help="only the first N tiles (smoke test)")
     ap.add_argument("--prompt-file", default=None,
@@ -269,34 +450,48 @@ def main():
         prompt_tmpl = plan.get("read_prompt_template") or \
             open(os.path.join(HERE, "..", "read_prompt.txt"), encoding="utf-8").read()
     out_path = a.out or os.path.join(base, "_vlm_reads.json")
+    # per-tile results live beside the combined reads file
+    ckpt_path = os.path.splitext(out_path)[0] + "_by_tile.json"
+    settings = read_settings(a, prompt_tmpl)
+
+    def read_one(t):
+        return read_tile(t, prompt_tmpl, a.url, a.model, a.max_side, a.temp,
+                        a.timeout, max_tokens=a.max_tokens,
+                        repeat_penalty=a.repeat_penalty,
+                        presence_penalty=a.presence_penalty,
+                        autocontrast=a.autocontrast, retries=a.retries)[1]
+
+    def show(name, items, error, done, total):
+        if error is None:
+            print(f"  ok   {name:22s} +{len(items):3d}  ({done}/{total})")
+        else:
+            print(f"  FAIL {name:22s} {error}")
 
     print(f"[{a.slug}] {len(tiles)} tiles -> {a.url}  "
           f"(model={a.model}, max_side={a.max_side}, workers={a.workers})")
-    union, done, failed = [], 0, 0
-    with cf.ThreadPoolExecutor(max_workers=a.workers) as ex:
-        futs = {ex.submit(read_tile, t, prompt_tmpl, a.url, a.model,
-                          a.max_side, a.temp, a.timeout,
-                          max_tokens=a.max_tokens,
-                          repeat_penalty=a.repeat_penalty,
-                          presence_penalty=a.presence_penalty,
-                          autocontrast=a.autocontrast): t for t in tiles}
-        for fut in cf.as_completed(futs):
-            t = futs[fut]
-            try:
-                _, items = fut.result()
-                union.extend(items)
-                done += 1
-                print(f"  ok   {os.path.basename(t):22s} +{len(items):3d}  "
-                      f"({done}/{len(tiles)})")
-            except Exception as e:  # noqa: BLE001
-                failed += 1
-                print(f"  FAIL {os.path.basename(t):22s} {type(e).__name__}: {e}")
+    try:
+        results, failed, attempted = read_all(tiles, read_one, ckpt_path, settings,
+                                              workers=a.workers, progress=show)
+    except KeyboardInterrupt:
+        sys.exit(f"\ninterrupted; results read so far are kept in {ckpt_path} - "
+                f"re-run the same command to continue")
+    if attempted < len(tiles):
+        print(f"  {len(tiles) - attempted} of {len(tiles)} tiles were already read "
+              f"(same tiles and settings); {attempted} read this run")
 
-    json.dump(union, open(out_path, "w", encoding="utf-8"), ensure_ascii=False)
+    if failed:
+        print(f"\n-> {len(failed)} of {attempted} tile(s) failed; {out_path} was NOT rewritten.")
+        print(f"   Results for the other tiles are kept in {ckpt_path}; "
+              f"re-run the same command to retry only the failed tiles.")
+        sys.exit(1)
+
+    union = union_in_order(results, tiles)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(union, fh, ensure_ascii=False)
     nb = sum(1 for x in union if x["kind"] == "bearing")
     nd = sum(1 for x in union if x["kind"] == "distance")
     print(f"\n-> {out_path}: {len(union)} labels "
-          f"({nb} bearings, {nd} distances) from {done} tiles, {failed} failed")
+          f"({nb} bearings, {nd} distances) from {len(tiles)} tiles, 0 failed")
     print(f"   next: python {os.path.join('score', 'score_run.py')} {a.slug}")
 
 

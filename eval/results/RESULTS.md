@@ -53,42 +53,59 @@ Took the genuine scan, cropped the densest figure (a rotated mineral-survey lot
 group with non-cardinal bearings), and swept the glyph-px ladder **two ways**:
 (A) resolution only — downsample the real scan, real artifacts carried down;
 (B) the same levels **+ a realistic scan stack** (blur + noise + JPEG). Blind
-read each, scored vs the clean (24 px) read.
+read each, scored against the clean read, the first level of the fixture
+(`L_27`: 10 bearings, 18 distinct distances).
 
 **A) resolution only**
 
-| glyph | bearing recall | distance recall | non-ref errors |
-|-------|----------------|-----------------|----------------|
-| 24 px | 100% | 100% | 0 |
-| 14 px | 100% | 90% | 1 |
-| 10 px | 100% | 85% | 1 |
-| 8 px | 100% | 71% | 2 |
-| 7 px | 90% | 57% | 2 |
+| level | bearing recall | distance recall | errors |
+|-------|----------------|-----------------|--------|
+| `L_27` (clean) | 100% | 100% | 0 |
+| `L_14` | 100% | 89% | 5 |
+| `L_10` | 100% | 89% | 2 |
+| `L_08` | 90% | 78% | 3 |
+| `L_07` | 100% | 72% | 3 |
+| `L_06` | 80% | 56% | 2 |
 
 **B) + realistic scan degradation**
 
-| glyph | bearing recall | distance recall | non-ref errors |
-|-------|----------------|-----------------|----------------|
-| 10 px | 100% | 80% | 1 |
-| 9 px | 90% | 66% | 4 |
-| 8 px | 80% | 52% | 8 |
+| level | bearing recall | distance recall | errors |
+|-------|----------------|-----------------|--------|
+| `D_10` | 100% | 78% | 2 |
+| `D_08` | 90% | 67% | 5 |
+| `D_07` | 80% | 56% | 7 |
+
+Errors are the distinct values a level read that the clean read does not hold.
+Levels are named as in the fixture: `L_` levels were downsampled only, `D_`
+levels also carry the scan stack.
 
 Findings:
-1. **No cliff from resolution alone.** Reading degrades as a graceful slope;
-   high-entropy bearings hold ~90% to 7 px. The synthetic 8→7 px collapse
-   (83→21%) does not reproduce.
-2. **The cliff is image QUALITY (blur/noise/SNR), not pixel count.** Adding the
-   realistic stack steepens the decline.
-3. **Fail-safe is conditional.** Pure-resolution loss keeps errors ≤3 (omission).
-   Small glyphs **+ noise** breaks it: errors jump 2→8 at 8 px, including a
-   plausible-wrong misread (`N.89°30'W`→`N.69°30'W`).
+1. **No cliff from resolution alone.** Reading degrades as a graceful slope.
+   Bearing recall stays at 90% or better through `L_07` and is 80% at `L_06`;
+   distance recall falls steadily from 100% to 56%. The synthetic 8→7 px
+   collapse (83→21%) does not reproduce.
+2. **The scan stack lowers distance recall at every level.** Comparing the
+   levels whose names share a number, adding blur, noise and JPEG takes
+   distance recall from 89% to 78% (10) and from 78% to 67% (8). Bearing
+   recall gives way at the lowest level (`D_07`, 80%).
+3. **Errors rise with the scan stack, not with resolution alone.** Resolution
+   alone leaves at most 5 errors at any level. With the stack the count rises
+   from 2 to 7 across the three levels, and `D_07` contains a plausible-wrong
+   misread (`N.89°30'W`→`N.69°30'W`).
 4. **Tight-crop presentation lowers the floor.** The synthetic test tiled the
    full sheet (glyph = tiny fraction of a big tile → under-sampled); cropping to
    content keeps glyphs densely sampled. Crop-to-content / zoom is a real
    deployment lever, not just DPI.
 
-Fixtures: `reads/glo_t28nr71w_cliff/reads.json` (9 blind reads), scored by
-`score/score_level.py`.
+Fixtures: `reads/glo_t28nr71w_cliff/reads.json` (9 blind reads), scored against
+its first level by `score/score_level.py`:
+
+    python score/score_level.py reads/glo_t28nr71w_cliff/reads.json
+
+These numbers replace an earlier table that could not be reproduced from the
+committed reads. That table labelled its rows by glyph height (24, 14, 10, 8 and
+7 px for A; 10, 9 and 8 px for B); the fixture records levels by name and does
+not store those measurements.
 
 ---
 

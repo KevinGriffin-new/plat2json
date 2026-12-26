@@ -1,4 +1,23 @@
-import json, re
+#!/usr/bin/env python3
+"""score_county.py - the county_test scan-robustness read, scored against its golden.
+
+The READ below is the concatenation of six blind page-0 tile reads of the
+rasterized Boise County final plat. The key is the plat's own vector text layer,
+goldens/county_test.key_p0.json, so no working copy of the plan is needed.
+
+Besides recall and precision it prints the key's azimuth spread. A reader can
+score well on a key whose bearings all point the same way, so the spread shows
+how much the score is worth.
+
+    python score/score_county.py
+
+Scoring rules and label parsing are score_level.py's.
+"""
+import json
+import sys
+
+import score_level
+
 # --- read blob: concatenation of all 6 blind-subagent raw outputs (page-0 tiles) ---
 READ = r"""
 R=1372.39' Δ=11°56'37" L=286.08' S42°46'04"E CH=285.56' R=2914.79' Δ=1°04'47" L=54.93' S69°30'32"W CH=54.92'
@@ -25,35 +44,29 @@ S19°34'38"E 225.35' R1: S20°08'08"E 225.33' 217.26' N34°08'44"W 230.78' R1: N
 S63°55'09"W 74.95' R1: S63°17'26"W 74.88' N0°38'32"E 1317.39' R1: N00°38'32"E 1319.61' R7: N00°23'26"E 1317.39'
 N89°01'28"W 4.52'
 """
-def az(b):
-    m=re.match(r'([NS])\s*(\d+)°\s*(\d+)\'\s*(\d+)"\s*([EW])',b)
-    ns,dd,mm,ss,ew=m[1],int(m[2]),int(m[3]),int(m[4]),m[5]
-    a=dd+mm/60+ss/3600
-    return {('N','E'):a,('S','E'):180-a,('S','W'):180+a,('N','W'):360-a}[(ns,ew)]%360
-BRG=re.compile(r'[NS]\s*\d{1,2}°\s*\d{1,2}\'\s*\d{1,2}"\s*[EW]')
-DIST=re.compile(r"(?<![\d.])\d{1,4}\.\d{2}'")
-read_az=sorted({round(az(b),4) for b in BRG.findall(READ)})
-read_d =sorted({round(float(x.strip("'")),2) for x in DIST.findall(READ)})
-key=json.load(open('_sources/county_test/_key_p0.json'))
-key_az=sorted({round(az(b),4) for b in key['bearings_dms']})
-key_d =sorted(key['distances_ft'])
-def match(A,B,tol):  # count of A found in B (greedy, no reuse)
-    pool=list(B); h=0
-    for a in A:
-        bi,bd=None,tol
-        for i,g in enumerate(pool):
-            dd=abs(g-a)
-            if dd<bd: bd,bi=dd,i
-        if bi is not None: h+=1; pool.pop(bi)
-    return h
-TB,TD=0.02,0.10   # ~1.2 arcmin, 0.1 ft
-print(f'KEY (page0 vector text): {len(key_az)} bearings, {len(key_d)} distances')
-print(f'READ (blind raster VLM):  {len(read_az)} bearings, {len(read_d)} distances')
-rb=match(key_az,read_az,TB); pb=match(read_az,key_az,TB)
-rd=match(key_d,read_d,TD);  pd=match(read_d,key_d,TD)
-print()
-print(f'BEARINGS  recall {rb}/{len(key_az)} = {100*rb/len(key_az):.0f}%   precision {pb}/{len(read_az)} = {100*pb/len(read_az):.0f}%')
-print(f'DISTANCES recall {rd}/{len(key_d)} = {100*rd/len(key_d):.0f}%   precision {pd}/{len(read_d)} = {100*pd/len(read_d):.0f}%')
-# entropy proof: azimuth spread
-import statistics
-print(f'\nkey bearing azimuth spread: min {min(key_az):.0f} max {max(key_az):.0f}, distinct {len(set(round(a) for a in key_az))} integer-degree buckets')
+
+
+def main():
+    with open(score_level.DEFAULT_KEY, encoding="utf-8") as fh:
+        key = json.load(fh)
+    target = score_level.key_values(key)
+    s = score_level.score(score_level.values(score_level.harvest(READ)),
+                          target, target[2])
+    b, d = s["b"], s["d"]
+
+    print(f"KEY (page0 vector text): {b['target']} bearings, {d['target']} distances")
+    print(f"READ (blind raster VLM):  {b['read']} bearings, {d['read']} distances")
+    print()
+    print(f"BEARINGS  recall {b['found']}/{b['target']} = {100 * b['found'] / b['target']:.0f}%"
+          f"   precision {b['kept']}/{b['read']} = {100 * b['kept'] / b['read']:.0f}%")
+    print(f"DISTANCES recall {d['found']}/{d['target']} = {100 * d['found'] / d['target']:.0f}%"
+          f"   precision {d['kept']}/{d['read']} = {100 * d['kept'] / d['read']:.0f}%")
+
+    # entropy proof: azimuth spread
+    key_az = target[0]
+    print(f"\nkey bearing azimuth spread: min {min(key_az):.0f} max {max(key_az):.0f}, "
+          f"distinct {len({round(a) for a in key_az})} integer-degree buckets")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -73,6 +73,13 @@ Two server scripts are provided:
 | `--max-side N` | downscale tile long side | the resolution/VRAM dial; **1536** is the 8 GB sweet spot |
 | `--prompt-file P` | override the read prompt | use `eval/read_prompt_local.txt` (see Tuning #5) |
 | `--limit N` | only first N tiles | smoke test |
+| `--retries N` | extra attempts per tile | for a dropped connection, a timeout, or a busy server (HTTP 429, 5xx); default 2 |
+
+A run can be stopped and picked up: each tile's result is saved as it arrives
+(`_vlm_reads_by_tile.json`, beside `_vlm_reads.json`), and re-running the same
+command reads only the tiles that have no result yet. `_vlm_reads.json` is
+rewritten only when every tile succeeded. Change the tiles, the prompt, the
+server address, or any read setting and the sheet is read again from the start.
 
 ## How it was tuned for 8 GB (the journey, so you don't repeat it)
 

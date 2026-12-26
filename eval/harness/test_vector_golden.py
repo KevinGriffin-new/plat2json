@@ -62,7 +62,8 @@ def make_pdf(path):
     doc.close()
 
 
-def main():
+def check():
+    """Harvest from a synthetic plat PDF; return a list of failures (empty = pass)."""
     with tempfile.TemporaryDirectory() as td:
         pdf = os.path.join(td, "synthetic_plat.pdf")
         make_pdf(pdf)
@@ -72,26 +73,35 @@ def main():
         distances = vg.harvest_distances(text)
         unit = vg.guess_unit(text)
 
-        fails = []
-        if set(bearings) != set(EXPECTED_BEARINGS):
-            fails.append(f"bearings: got {sorted(bearings)}\n"
-                         f"          want {sorted(EXPECTED_BEARINGS)}")
-        if set(distances) != set(EXPECTED_DISTANCES):
-            fails.append(f"distances: got {distances}\n"
-                         f"           want {sorted(EXPECTED_DISTANCES)}")
-        leaked = DECOY_VALUES & set(distances)
-        if leaked:
-            fails.append(f"decoys leaked into distances: {sorted(leaked)}")
-        if unit != "ft":
-            fails.append(f"unit: got {unit!r}, want 'ft'")
+    fails = []
+    if set(bearings) != set(EXPECTED_BEARINGS):
+        fails.append(f"bearings: got {sorted(bearings)}\n"
+                     f"          want {sorted(EXPECTED_BEARINGS)}")
+    if set(distances) != set(EXPECTED_DISTANCES):
+        fails.append(f"distances: got {distances}\n"
+                     f"           want {sorted(EXPECTED_DISTANCES)}")
+    leaked = DECOY_VALUES & set(distances)
+    if leaked:
+        fails.append(f"decoys leaked into distances: {sorted(leaked)}")
+    if unit != "ft":
+        fails.append(f"unit: got {unit!r}, want 'ft'")
+    return fails
 
-        if fails:
-            print("FAIL")
-            for f in fails:
-                print(" -", f)
-            sys.exit(1)
-        print(f"PASS  {len(bearings)} bearings, {len(distances)} distances, "
-              f"unit={unit}, all {len(DECOYS)} decoys rejected")
+
+def test_planted_courses_are_harvested_and_every_decoy_rejected():
+    # also collected by pytest, so CI (.github/workflows/tests.yml) runs it
+    assert check() == []
+
+
+def main():
+    fails = check()
+    if fails:
+        print("FAIL")
+        for f in fails:
+            print(" -", f)
+        sys.exit(1)
+    print(f"PASS  {len(EXPECTED_BEARINGS)} bearings, {len(EXPECTED_DISTANCES)} distances, "
+          f"unit=ft, all {len(DECOYS)} decoys rejected")
 
 
 if __name__ == "__main__":

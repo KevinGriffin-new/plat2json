@@ -8,9 +8,10 @@ layer, against **license-free goldens**, so no CAD license is ever needed to
 know the answer.
 
 The committed `reads/` + `goldens/` are the **auditable record** — every number
-in `results/RESULTS.md` can be checked by reading them directly. (Wiring the
-scorers to consume those fixtures in-place, so they re-run with no working dir,
-is a small natural next step toward a turnkey regression harness.)
+in `results/RESULTS.md` can be checked by reading them directly. `score/score_level.py`
+scores a committed read with no working dir, against another read or against a
+golden (`python score/score_level.py reads/glo_t28nr71w_cliff/reads.json`); the
+other scorers still read the `_sources/` layout.
 
 ## What it measures (the axes)
 - **Geometry recall** — do plat2json's recovered legs match the plan's shape?
