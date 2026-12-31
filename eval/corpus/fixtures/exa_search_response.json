@@ -1,0 +1,49 @@
+{
+  "requestId": "fixture-0001",
+  "resolvedSearchType": "neural",
+  "results": [
+    {
+      "title": "Preliminary Subdivision Plan - Example Estates",
+      "url": "https://pub-exampletown.escribemeetings.com/filestream.ashx?DocumentId=1001",
+      "publishedDate": "2025-03-04T00:00:00.000Z",
+      "highlights": [
+        "Preliminary subdivision plan for Lot 1, Plan EPP12345, Example Estates."
+      ]
+    },
+    {
+      "title": "Preliminary Subdivision Plan - Example Estates (duplicate link)",
+      "url": "https://pub-exampletown.escribemeetings.com/FileStream.ashx?DocumentId=1001#page=1",
+      "highlights": []
+    },
+    {
+      "id": "https://example-city.example/agenda/2025-04-15",
+      "title": "Regular Council Meeting Agenda - April 15, 2025",
+      "url": "https://example-city.example/agenda/2025-04-15",
+      "publishedDate": "2025-04-15T00:00:00.000Z",
+      "highlights": [
+        "Item 7.2 subdivision application."
+      ],
+      "extras": {
+        "links": [
+          "/files/staff-report.pdf",
+          "/agenda/2025-04-15",
+          "https://example-city.example/files/subdivision-plan-KAP98765.pdf"
+        ]
+      }
+    },
+    {
+      "title": "Subdivision Plan Maple Ridge",
+      "url": "https://www.mapleridge.ca/sites/default/files/2025-06/subdivision%20plan.pdf",
+      "highlights": [
+        "Plan dated June 3, 2025"
+      ]
+    },
+    {
+      "title": "Result without a URL",
+      "highlights": []
+    }
+  ],
+  "costDollars": {
+    "total": 0.005
+  }
+}

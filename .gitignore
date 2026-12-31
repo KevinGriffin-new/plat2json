@@ -21,3 +21,6 @@ _*.png
 *.user
 Thumbs.db
 .DS_Store
+
+# Corpus finder download cache (PDFs are never committed; URL + sha256 only).
+eval/corpus/_cache/

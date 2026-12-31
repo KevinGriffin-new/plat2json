@@ -10,3 +10,6 @@ _work/
 *.pdf
 __pycache__/
 *.pyc
+
+# Exa response fixture for the offline corpus-finder tests (synthetic).
+!corpus/fixtures/*.json
