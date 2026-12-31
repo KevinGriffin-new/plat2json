@@ -1,0 +1,12 @@
+# Exa queries for the optional corpus finder (eval/corpus/find_plans.py).
+# One query per line; blank lines and '#' comments are ignored.
+# Exa has no PDF file-type filter, so "PDF" goes in the query text and results
+# are filtered afterwards by URL / content type.
+# Runs are credit-limited: find_plans.py sends at most --max-queries (default 3)
+# queries per run, each with --max-results (default 10).
+preliminary subdivision plan PDF council agenda British Columbia
+eScribe agenda subdivision plan Maple Ridge PDF
+subdivision plan PDF council agenda Vernon BC
+Pollard Street subdivision plan Coquitlam council agenda PDF
+proposed subdivision plan PDF public hearing agenda BC municipality
+preliminary layout approval subdivision plan PDF staff report BC
